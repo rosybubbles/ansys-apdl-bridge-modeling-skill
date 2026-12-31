@@ -1,0 +1,722 @@
+
+ ANSYS Multiphysics                                
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *            ANSYS Release 18.0     LEGAL NOTICES             *
+ ***************************************************************
+ *                                                             *
+ * Copyright 2016 SAS IP, Inc.  All rights reserved.           *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of ANSYS, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the ANSYS, Inc. online documentation or the ANSYS, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * ANSYS, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * ANSYS, Inc. is a UL registered                              *
+ * ISO 9001:2008 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the ANSYS, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the ANSYS, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ Release 18.0
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. Products Release 18.0   
+ ANSYS Mechanical Products Release 18.0  
+ ANSYS Autodyn Release 18.0  
+ ANSYS LS-DYNA Release 18.0  
+ ANSYS AIM Release 18.0  
+ ANSYS CFX (includes ANSYS CFD-Post) Release 18.0
+ ANSYS Fluent (includes ANSYS CFD-Post) Release 18.0 
+ ANSYS TurboGrid Release 18.0
+ ANSYS FENSAP-ICE Release 18.0   
+ ANSYS Polyflow (includes ANSYS CFD-Post) Release 18.0   
+ ANSYS Forte Release 18.0
+ ANSYS Chemkin Release 18.0  
+ ANSYS ICEM CFD Release 18.0 
+ ANSYS Aqwa Release 18.0 
+ ANSYS Icepak (includes ANSYS CFD-Post) Release 18.0 
+ AutoCAD Release 18.0
+ ACIS Release 18.0   
+ Catia, Version 4 Release 18.0   
+ Catia, Version 6 Release 18.0   
+ Creo Elements/Direct Modeling Release 18.0  
+ Inventor Release 18.0   
+ JTOpen Release 18.0 
+ NX Release 18.0 
+ Parasolid Release 18.0  
+ Creo Parametric (formerly Pro/ENGINEER) Release 18.0
+ Solid Edge Release 18.0 
+ SolidWorks Release 18.0 
+ ANSYS, Inc. License Manager Release 18.0
+
+
+          *****  ANSYS COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = 08_pier_buckling                                                                                                                                                                                                                                        
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+
+ RELEASE= Release 18.0         BUILD= 18.0      UP20161219   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=08_pier_buckling  10:43:38  DEC 31, 2026 CP=      0.062
+
+     1  /BATCH  
+     2  ! ============================================================================  
+     3  ! 08_pier_buckling.inp  
+     4  ! Bridge pier eigen-buckling verification: cantilever BEAM188 column
+     5  ! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified) 
+     6  ! Axes: X, Y (vertical up), Z   
+     7  ! Geometry: 30 m tall, 1.2 m x 1.2 m square concrete pier, fixed base, free top.
+     8  ! Reference load: 1.0 MN downward at the top. The first buckling load factor
+     9  ! should approach the Euler cantilever value pi^2*EI/(4*H^2) ~ 16.34.   
+    10  ! ============================================================================  
+    11  /TITLE, BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER 
+    12  /PREP7  
+    13      
+    14  ! ---------------------------- 1. Parameters --------------------------------   
+    15  H_PIER  = 30.0  
+    16  NSEG    = 10
+    17  B_PIER  = 1.2   
+    18  H_SEC   = 1.2   
+    19  EC      = 3.45E10   
+    20  NUC     = 0.20  
+    21  RHOC    = 2500.0
+    22  P_REF   = 1.0E6 
+    23      
+    24  ! ---------------------------- 2. Attributes --------------------------------   
+    25  ET,1,BEAM188
+    26  KEYOPT,1,3,3
+    27  SECTYPE,1,BEAM,RECT 
+    28  SECDATA,B_PIER,H_SEC
+    29  MP,EX,1,EC  
+    30  MP,PRXY,1,NUC   
+    31  MP,DENS,1,RHOC  
+    32      
+    33  ! ---------------------------- 3. Nodes and elements ------------------------   
+    34  DX = H_PIER/NSEG
+    35  *DO,II,0,NSEG   
+    36    N, II+1, 0, II*DX, 0  
+    37  *ENDDO  
+    38  TYPE,1  
+    39  MAT,1   
+    40  SECNUM,1
+    41  *DO,II,1,NSEG   
+    42    E, II, II+1   
+    43  *ENDDO  
+    44      
+    45  ! ---------------------------- 4. Support and reference load ---------------
+    46  D,1,ALL,0   
+    47  F,NSEG+1,FY,-P_REF  
+    48      
+    49  ALLSEL,ALL  
+    50  FINISH  
+    51      
+    52  ! ---------------------------- 5. Static prestress pass ---------------------   
+    53  ! ANSYS 18.0 requires a static solution with PSTRES,ON before eigen-buckling.   
+    54  /SOLU   
+    55  ANTYPE,STATIC   
+    56  PSTRES,ON   
+    57  SOLVE   
+    58  FINISH  
+    59      
+    60  ! ---------------------------- 6. Eigen-buckling ----------------------------   
+    61  /SOLU   
+    62  ANTYPE,BUCKLE   
+    63  BUCOPT,LANB,3   
+    64  MXPAND,3,,,YES  
+    65  SOLVE   
+    66  FINISH  
+    67      
+    68  /POST1  
+    69  SET,1,1 
+    70  *GET,BUCK1,MODE,1,FREQ  
+    71  SET,1,2 
+    72  *GET,BUCK2,MODE,2,FREQ  
+    73  *STATUS,BUCK1   
+    74  *STATUS,BUCK2   
+    75  FINISH  
+    76  ! End of 08_pier_buckling.inp   
+
+ RUN SETUP PROCEDURE FROM FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:38  DEC 31, 2026 CP=      0.078
+
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+
+          ***** ANSYS ANALYSIS DEFINITION (PREP7) *****
+
+ PARAMETER H_PIER =     30.00000000    
+
+ PARAMETER NSEG =     10.00000000    
+
+ PARAMETER B_PIER =     1.200000000    
+
+ PARAMETER H_SEC =     1.200000000    
+
+ PARAMETER EC =    0.3450000000E+11
+
+ PARAMETER NUC =    0.2000000000    
+
+ PARAMETER RHOC =     2500.000000    
+
+ PARAMETER P_REF =     1000000.000    
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+                                   
+   INPUT SECTION ID NUMBER                1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         1
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 =  1.4400    
+    Iyy                  = 0.17280    
+    Iyz                  =-0.26021E-17
+    Izz                  = 0.17280    
+    Warping Constant     = 0.28757E-03
+    Torsion Constant     = 0.29575    
+    Centroid Y           =-0.36140E-17
+    Centroid Z           =-0.24093E-16
+    Shear Center Y       = 0.15058E-16
+    Shear Center Z       = 0.26666E-17
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  =-0.66887E-15
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+
+ MATERIAL         1     EX   =  0.3450000E+11  
+
+ MATERIAL         1     PRXY =  0.2000000      
+
+ MATERIAL         1     DENS =   2500.000      
+
+ PARAMETER DX =     3.000000000    
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  10.000     BY  1.0000    
+
+ NODE         1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ *ENDDO  INDEX= II                              
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  10.000     BY  1.0000    
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= II                              
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES        11 TO       11 BY        1
+  REAL= -1000000.00       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.078
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+
+ CALCULATE PRESTRESS EFFECTS FOR A SUBSEQUENT PRESTRESSED ANALYSIS
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:38  DEC 31, 2026 CP=      0.078
+
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   PRESTRESS EFFECTS CALCULATED. . . . . . . . . .YES
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.078   TIME= 10:43:38
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.078   TIME= 10:43:38
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.078   TIME= 10:43:38
+ Internal nodes from 12 to 31 are created.                               
+ 20 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 08_pier_buckling.mntr                                                                                                                                                                                                                                               
+
+ *** NOTE ***                            CP =       0.078   TIME= 10:43:38
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.10800E+06    0.0000        0.0000     |     0.0000        0.0000      -0.16200E+07
+         0.0000       0.10800E+06    0.0000     |     0.0000        0.0000        0.0000    
+         0.0000        0.0000       0.10800E+06 |    0.16200E+07    0.0000        0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.32413E+08    0.0000      -0.19516E-12
+                                                |     0.0000        25920.        0.0000    
+                                                |   -0.19516E-12    0.0000       0.32413E+08
+
+   TOTAL MASS = 0.10800E+06
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    0.0000        15.000        0.0000    
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.81130E+07    0.0000      -0.19516E-12
+         0.0000        25920.        0.0000    
+       -0.19516E-12    0.0000       0.81130E+07
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   108000.    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.78848E+11 at element 9.                                     
+ Minimum = 1.78848E+11 at element 1.                                     
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        10  BEAM188       0.000   0.000000
+ Time at end of element matrix formulation CP = 7.8125E-02.              
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         180,    Maximum wavefront =     36
+  Memory allocated for solver              =     0.205 MB
+  Memory required for in-core solution     =     0.198 MB
+  Memory required for out-of-core solution =     0.160 MB
+
+ *** NOTE ***                            CP =       0.078   TIME= 10:43:38
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 3.312E+10 at node 5 UY.                    
+ Sparse solver minimum pivot= 5138387.56 at node 9 UZ.                   
+ Sparse solver minimum pivot in absolute value= 5138387.56 at node 9 UZ. 
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        10  BEAM188       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        10  BEAM188       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: 08_pier_buckling.full
+        0.312 MB WRITTEN ON RESULTS FILE: 08_pier_buckling.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.109
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A BUCKLING ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            CP =       0.109   TIME= 10:43:38
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+
+ USE SYM. BLOCK LANCZOS METHOD TO EXTRACT       3 MODES
+  EXTRACT EIGENVALUES CENTERED ABOUT   0.0000    
+
+
+ NUMBER OF MODES TO EXPAND=     3
+  CALCULATE ELEMENT RESULTS AND NODAL DOF SOLUTION
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:38  DEC 31, 2026 CP=      0.109
+
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .BUCKLING             
+      EXTRACTION METHOD. . . . . . . . . . . . . .BLOCK LANCZOS
+   PRESTRESS EFFECTS INCLUDED IF AVAILABLE . . . .YES
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.109   TIME= 10:43:38
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.109   TIME= 10:43:38
+ Internal nodes from 12 to 31 are created.                               
+ 20 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+
+
+  BLOCK LANCZOS CALCULATION OF UP TO    3 EIGENVECTORS.
+  NUMBER OF EQUATIONS              =          180
+  MAXIMUM WAVEFRONT                =           36
+  MAXIMUM MODES STORED             =            3
+  MINIMUM EIGENVALUE               = -0.10000E+31
+  MAXIMUM EIGENVALUE               =  0.10000E+31
+  CENTER EIGENVALUE                =  0.00000E+00
+
+
+  LANCZOS CYCLE NUMBER =   1
+
+     new shift: -9.6531D-01     modes still needed:        3
+
+  EIGENVALUES AT CURRENT LANCZOS CYCLE
+     1  0.16328754E+02     2  0.16328754E+02     3  0.14586568E+03
+
+     number of steps      :      8
+     eigenvalues found    :      3
+     total no. eigenvalues:      3
+
+  LANCZOS CYCLE NUMBER =   2
+
+     new shift: -1.4596D+03     modes still needed:        3
+
+  EIGENVALUES AT CURRENT LANCZOS CYCLE
+     1  0.16328754E+02     2  0.16328754E+02     3  0.14586568E+03
+
+     number of steps      :     10
+     eigenvalues found    :      0
+     total no. eigenvalues:      3
+
+  LANCZOS CYCLE NUMBER =   3
+
+     new shift:  1.4587D+02     modes still needed:        0
+
+  EIGENVALUES AT CURRENT LANCZOS CYCLE
+     1  0.16328754E+02     2  0.16328754E+02     3  0.14586568E+03
+     4  0.14586568E+03
+
+     number of steps      :      1
+     eigenvalues found    :      1
+     total no. eigenvalues:      4
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:38  DEC 31, 2026 CP=      0.156
+
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+
+  ***** EIGENVALUES (LOAD MULTIPLIERS FOR BUCKLING) *****
+            *** FROM BLOCK LANCZOS ITERATION ***
+
+      SHAPE NUMBER   LOAD MULTIPLIER
+
+            1            16.328754    
+            2            16.328754    
+            3            145.86568    
+
+
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        10  BEAM188       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        10  BEAM188       0.000   0.000000
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: 08_pier_buckling.full
+        0.062 MB WRITTEN ON MODAL MATRIX FILE: 08_pier_buckling.mode
+        0.375 MB WRITTEN ON RESULTS FILE: 08_pier_buckling.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.156
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:38  DEC 31, 2026 CP=      0.156
+
+  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                              
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:38
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LOAD STEP     1  SUBSTEP     1  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  16.329    
+ TITLE=  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                        
+
+ *GET  BUCK1     FROM  MODE      1  ITEM=FREQ       VALUE=  16.3287542    
+
+
+ USE LOAD STEP     1  SUBSTEP     2  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     2  CUMULATIVE ITERATION=     2
+   TIME/FREQUENCY=  16.329    
+ TITLE=  BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER                        
+
+ *GET  BUCK2     FROM  MODE      2  ITEM=FREQ       VALUE=  16.3287542    
+
+ PARAMETER STATUS- BUCK1  (     14 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ BUCK1                             16.3287542                  SCALAR
+
+ PARAMETER STATUS- BUCK2  (     14 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ BUCK2                             16.3287542                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.156
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 08_pier_buckling.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- A N S Y S   S T A T I S T I C S ------------------------+
+
+Release: Release 18.0       Build: 18.0       Update: UP20161219   Platform: WINDOWS x64 
+Date Run: 12/31/2026   Time: 10:43     Process ID: 11588
+Operating System: Windows 10  (Build: 26200)
+
+Processor Model: Intel(R) Core(TM) Ultra 7 270K Plus
+
+Compiler: Intel(R) FORTRAN Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) C/C++ Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) Math Kernel Library Version 11.3.3 Product Build 20160413
+
+Number of machines requested            :    1
+Total number of cores available         :   24
+Number of physical cores available      :   24
+Number of processes requested           :    1
+Number of threads per process requested :    2
+Total number of cores requested         :    2 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: 08_pier_buckling
+Working Directory: D:\personally_developed_program\ANSYS_skill\tools\_ansys_probe\08_pier_buckling
+
+Total CPU time for main thread                    :        0.1 seconds
+Total CPU time summed for all threads             :        0.5 seconds
+
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Eigensolver used                                  :            Block Lanczos
+
+Maximum total memory used                         :       22.0 MB
+Maximum total memory allocated                    :     2112.0 MB
+Total physical memory available                   :         63 GB
+
++------------------ E N D   A N S Y S   S T A T I S T I C S -------------------+
+
+
+ *---------------------------------------------------------------------------*
+ |                                                                           |
+ |                            ANSYS RUN COMPLETED                            |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Ansys Release 18.0          Build 18.0         UP20161219     WINDOWS x64 |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Database Requested(-db)  1024 MB    Scratch Memory Requested      1024 MB |
+ | Maximum Database Used       1 MB    Maximum Scratch Memory Used     21 MB |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ |        CP Time      (sec) =          0.500       Time  =  10:43:39        |
+ |        Elapsed Time (sec) =          5.000       Date  =  12/31/2026      |
+ |                                                                           |
+ *---------------------------------------------------------------------------*

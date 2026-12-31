@@ -1,0 +1,65 @@
+[
+  {
+    "input": "01_simply_supported_grillage.inp",
+    "status": "verified",
+    "sha256": "e3d87b4051f51fc920e57c1104af3033c3bd84ab4aae0f18e6eb2bac25b77596",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "02_continuous_box_girder_shell.inp",
+    "status": "verified",
+    "sha256": "3116a284e9d17dc8ccf83bd76465ec1bac1e15f833075c44ef62cf8291316a74",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "03_cable_stayed_bridge.inp",
+    "status": "verified",
+    "sha256": "bd7f071b06bf4125d80df7a0af4a96ec1bec143d865c9600ab3bf09e1d4c40f2",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "04_arch_bridge.inp",
+    "status": "verified",
+    "sha256": "ec33cc2a593be0b23062789c3878bd1c3d1b658f4e233a831c6e212aab7f0b98",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "05_suspension_bridge.inp",
+    "status": "verified",
+    "sha256": "6b7903c5e1db50ac96b7f7a40589045215b85d52c2069f33748ee6be3142a5fe",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "06_truss_bridge.inp",
+    "status": "verified",
+    "sha256": "674919bf1cd2e00f5cab96c45863914667b7d4006d940a25ff2f0d998278f07c",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "07_elastomeric_bearing_springs.inp",
+    "status": "verified",
+    "sha256": "6ef72284bbc91428850a28d4ae123f639112f7e3729b6994107a74acb0e87826",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "08_pier_buckling.inp",
+    "status": "verified",
+    "sha256": "f1333c5b122b0f54085095109fc9459b6ef852265542bdfa46a9a2b9bc274027",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "input": "09_moving_load_influence.inp",
+    "status": "verified",
+    "sha256": "ce56b2d3626685cb397ce7f73cd51d4d70e3c7715fad9aa0f408f626e8dc06c8",
+    "errors": 0,
+    "warnings": 0
+  }
+]

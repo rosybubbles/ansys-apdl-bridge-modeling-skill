@@ -1,0 +1,183 @@
+/BATCH
+! ============================================================================
+! 07_elastomeric_bearing_springs.inp
+! Two-girder bridge on four elastomeric bearings: COMBIN14 verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! Idealisation: two concrete T-girders with diaphragms, four bearings. Each
+!               bearing = three coincident-node COMBIN14 springs (UX, UY, UZ).
+! Scope: demonstrate bearing stiffness idealisation and its effect on global
+!        deformation. For nonlinear bearing behaviour use COMBIN39 / CONTAC.
+! ============================================================================
+/TITLE, TWO-GIRDER BRIDGE ON ELASTOMERIC BEARINGS - COMBIN14 MODEL
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+L       = 30.0
+NG      = 2
+S_G     = 6.0
+NSEG    = 12
+D_G     = 1.50
+B_BOT   = 0.60
+T_BOT   = 0.20
+B_TOP   = 2.50
+T_TOP   = 0.18
+T_WEB   = 0.25
+D_DIA   = 1.10
+B_DIA   = 0.25
+EC      = 3.45E10
+NUC     = 0.20
+RHOC    = 2500.0
+GRAV    = 9.81
+P_POINT = 2.5E5         ! additional point load at each girder midspan (N)
+
+K_H     = 2.0E7         ! bearing longitudinal stiffness per bearing (N/m)
+K_V     = 2.0E9         ! bearing vertical stiffness per bearing (N/m)
+K_T     = 2.0E7         ! bearing transverse stiffness per bearing (N/m)
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3
+SECTYPE,1,BEAM,I
+SECDATA,B_BOT,B_TOP,D_G,T_BOT,T_TOP,T_WEB
+SECTYPE,2,BEAM,RECT
+SECDATA,D_DIA,B_DIA
+
+! Bearing springs: KEYOPT(2) selects the single active DOF; nodes are
+! coincident, so KEYOPT(2) > 0 is required. KEYOPT(3)=0 -> translational.
+ET,2,COMBIN14
+KEYOPT,2,2,1            ! UX
+KEYOPT,2,3,0
+ET,3,COMBIN14
+KEYOPT,3,2,2            ! UY
+KEYOPT,3,3,0
+ET,4,COMBIN14
+KEYOPT,4,2,3            ! UZ
+KEYOPT,4,3,0
+R,1,K_H
+R,2,K_V
+R,3,K_T
+
+MP,EX,1,EC
+MP,PRXY,1,NUC
+MP,DENS,1,RHOC
+
+! ---------------------------- 3. Girder nodes ------------------------------
+Z0 = -0.5*(NG-1)*S_G
+DX = L/NSEG
+*DO,JJ,1,NG
+  ZG = Z0 + (JJ-1)*S_G
+  *DO,II,0,NSEG
+    N, (JJ-1)*(NSEG+1)+II+1, II*DX, 0, ZG
+  *ENDDO
+*ENDDO
+NNODES = NG*(NSEG+1)
+
+! ---------------------------- 4. Girders and diaphragms --------------------
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,JJ,1,NG
+  *DO,II,0,NSEG-1
+    N1 = (JJ-1)*(NSEG+1)+II+1
+    E, N1, N1+1
+  *ENDDO
+*ENDDO
+SECNUM,2
+*DO,JJ,1,NG-1
+  *DO,KK,0,2
+    IDX = KK*NSEG/2
+    N1 = (JJ-1)*(NSEG+1)+IDX+1
+    E, N1, N1+(NSEG+1)
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 5. Bearings ----------------------------------
+! Bottom nodes (NNODES+1..NNODES+4) are fixed; top nodes are girder end nodes.
+! Bearing order: 1 left-girder1, 2 left-girder2, 3 right-girder1, 4 right-girder2.
+*DO,JJ,1,NG
+  NLEFT  = (JJ-1)*(NSEG+1)+1
+  NRIGHT = (JJ-1)*(NSEG+1)+NSEG+1
+  NB = NNODES + 2*(JJ-1) + 1
+  N, NB,   0, 0, Z0+(JJ-1)*S_G
+  N, NB+1, L, 0, Z0+(JJ-1)*S_G
+  D, NB,   ALL, 0
+  D, NB+1, ALL, 0
+  ! left bearing
+  TYPE,2
+  REAL,1
+  E, NLEFT, NB
+  TYPE,3
+  REAL,2
+  E, NLEFT, NB
+  TYPE,4
+  REAL,3
+  E, NLEFT, NB
+  ! right bearing
+  TYPE,2
+  REAL,1
+  E, NRIGHT, NB+1
+  TYPE,3
+  REAL,2
+  E, NRIGHT, NB+1
+  TYPE,4
+  REAL,3
+  E, NRIGHT, NB+1
+*ENDDO
+
+! ---------------------------- 6. Loads -------------------------------------
+*DO,JJ,1,NG
+  NMID = (JJ-1)*(NSEG+1)+NSEG/2+1
+  F, NMID, FY, -P_POINT
+*ENDDO
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 7. Static solution ---------------------------
+/SOLU
+ANTYPE,STATIC
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+NMID1 = NSEG/2+1                 ! girder 1 midspan (x=15, z=-3)
+*GET,UY_MID,NODE,NMID1,U,Y
+*GET,UY_BEAR,NODE,1,U,Y          ! left bearing top node (girder 1)
+*GET,UX_BEAR,NODE,1,U,X
+! Spring reactions are recovered at the fixed bottom nodes 27..30.
+*GET,RFY1,NODE,27,RF,FY
+*GET,RFY2,NODE,28,RF,FY
+*GET,RFY3,NODE,29,RF,FY
+*GET,RFY4,NODE,30,RF,FY
+RY_SUM = RFY1+RFY2+RFY3+RFY4
+ETABLE,EVOL,VOLU
+SSUM
+*GET,TVOL,SSUM,0,ITEM,EVOL
+*STATUS,UY_MID
+*STATUS,UY_BEAR
+*STATUS,UX_BEAR
+*STATUS,RY_SUM
+*STATUS,TVOL
+FINISH
+
+! ---------------------------- 8. Modal solution ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,10
+MXPAND,10,,,YES
+ACEL,0,0,0
+FDELE,ALL,ALL
+SOLVE
+FINISH
+
+/POST1
+*DO,MM,1,3
+  SET,1,MM
+  *GET,FREQ,MODE,MM,FREQ
+  *STATUS,FREQ
+*ENDDO
+FINISH
+! End of 07_elastomeric_bearing_springs.inp

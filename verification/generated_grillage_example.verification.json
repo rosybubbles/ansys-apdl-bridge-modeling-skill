@@ -1,0 +1,44 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:36:14",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\verification\\generated_grillage_example.inp",
+  "sha256": "acdd8c415ef9941180734777f6c184b08cd578998e6d293db8200ec9b7add741",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "generated_grillage_example",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_MID": [
+        "-5.332960056E-002"
+      ],
+      "RY_LEFT": [
+        "1988057.81"
+      ],
+      "RY_RIGHT": [
+        "1988057.81"
+      ],
+      "TVOL": [
+        "162.124995"
+      ],
+      "F1": [
+        "2.04544410"
+      ],
+      "F2": [
+        "2.37321402"
+      ],
+      "F3": [
+        "2.68508403"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

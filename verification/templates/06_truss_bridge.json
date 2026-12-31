@@ -1,0 +1,40 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:26",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\06_truss_bridge.inp",
+  "sha256": "674919bf1cd2e00f5cab96c45863914667b7d4006d940a25ff2f0d998278f07c",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "06_truss_bridge",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_MID": [
+        "-8.259957747E-002"
+      ],
+      "UY_QTR": [
+        "-5.358103889E-002"
+      ],
+      "RY_SUM": [
+        "1928872.57"
+      ],
+      "TVOL": [
+        "12.0619487"
+      ],
+      "FREQ": [
+        "1.94865353",
+        "3.16780301",
+        "4.16372155"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

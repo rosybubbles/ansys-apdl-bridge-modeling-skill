@@ -1,0 +1,43 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:22",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\05_suspension_bridge.inp",
+  "sha256": "6b7903c5e1db50ac96b7f7a40589045215b85d52c2069f33748ee6be3142a5fe",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "05_suspension_bridge",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_MID_L": [
+        "-0.730646762"
+      ],
+      "UY_MID_R": [
+        "-0.730646762"
+      ],
+      "UY_QTR": [
+        "-0.394547605"
+      ],
+      "UX_TOP": [
+        "9.166155730E-002"
+      ],
+      "RY_SUM": [
+        "228023873."
+      ],
+      "FREQ": [
+        "0.172537623",
+        "0.228277080",
+        "0.230915887"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

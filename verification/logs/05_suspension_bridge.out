@@ -1,0 +1,2344 @@
+
+ ANSYS Multiphysics                                
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *            ANSYS Release 18.0     LEGAL NOTICES             *
+ ***************************************************************
+ *                                                             *
+ * Copyright 2016 SAS IP, Inc.  All rights reserved.           *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of ANSYS, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the ANSYS, Inc. online documentation or the ANSYS, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * ANSYS, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * ANSYS, Inc. is a UL registered                              *
+ * ISO 9001:2008 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the ANSYS, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the ANSYS, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ Release 18.0
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. Products Release 18.0   
+ ANSYS Mechanical Products Release 18.0  
+ ANSYS Autodyn Release 18.0  
+ ANSYS LS-DYNA Release 18.0  
+ ANSYS AIM Release 18.0  
+ ANSYS CFX (includes ANSYS CFD-Post) Release 18.0
+ ANSYS Fluent (includes ANSYS CFD-Post) Release 18.0 
+ ANSYS TurboGrid Release 18.0
+ ANSYS FENSAP-ICE Release 18.0   
+ ANSYS Polyflow (includes ANSYS CFD-Post) Release 18.0   
+ ANSYS Forte Release 18.0
+ ANSYS Chemkin Release 18.0  
+ ANSYS ICEM CFD Release 18.0 
+ ANSYS Aqwa Release 18.0 
+ ANSYS Icepak (includes ANSYS CFD-Post) Release 18.0 
+ AutoCAD Release 18.0
+ ACIS Release 18.0   
+ Catia, Version 4 Release 18.0   
+ Catia, Version 6 Release 18.0   
+ Creo Elements/Direct Modeling Release 18.0  
+ Inventor Release 18.0   
+ JTOpen Release 18.0 
+ NX Release 18.0 
+ Parasolid Release 18.0  
+ Creo Parametric (formerly Pro/ENGINEER) Release 18.0
+ Solid Edge Release 18.0 
+ SolidWorks Release 18.0 
+ ANSYS, Inc. License Manager Release 18.0
+
+
+          *****  ANSYS COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = 05_suspension_bridge                                                                                                                                                                                                                                    
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+
+ RELEASE= Release 18.0         BUILD= 18.0      UP20161219   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=05_suspension_bridge  10:43:25  DEC 31, 2026 CP=      0.125
+
+     1  /BATCH  
+     2  ! ============================================================================  
+     3  ! 05_suspension_bridge.inp  
+     4  ! Three-span suspension bridge: 3D beam / link verification model   
+     5  ! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified) 
+     6  ! Axes: X = bridge axis, Y = vertical up, Z = transverse
+     7  ! Idealisation: two main cable planes (parabolic main span, straight side   
+     8  !               spans), vertical hangers, two edge girders + cross beams,   
+     9  !               two portal towers fixed at base, deck supported at towers.  
+    10  ! Scope: global static / modal behaviour. Cables are linear LINK180 members;
+    11  !        slackening, cable sag modes and wind flutter are outside this model.   
+    12  ! ============================================================================  
+    13  /TITLE, THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL  
+    14  /PREP7  
+    15      
+    16  ! ---------------------------- 1. Parameters --------------------------------   
+    17  L_MAIN  = 200.0         ! main span between towers (m)  
+    18  L_SIDE  = 60.0          ! side span (m) 
+    19  X_ANCH  = 0.5*L_MAIN + L_SIDE   
+    20  DX      = 10.0          ! station spacing (m)   
+    21  NS      = 32            ! 2*NS + 1 = 33 stations from -160 to +160  
+    22  Z_CAB   = 6.0           ! cable plane offset (m)
+    23  Y_DECK  = 20.0  
+    24  Y_TOWER = 80.0  
+    25  F_SAG   = 20.0          ! main cable sag (m)
+    26  Y_ANCH  = 10.0          ! anchorage elevation (m)   
+    27  A_CABLE = 0.200         ! main cable area (m2)  
+    28  A_HANG  = 0.0150        ! hanger area (m2)  
+    29      
+    30  D_EDGE  = 1.4           ! edge girder depth (m) 
+    31  B_EDGE  = 0.5           ! edge girder width (m) 
+    32  D_XB    = 0.9           ! cross beam depth (m)  
+    33  B_XB    = 0.35           ! cross beam width (m) 
+    34  D_LEG   = 5.0           ! tower leg depth (m)   
+    35  B_LEG   = 4.0           ! tower leg width (m)   
+    36  D_TB    = 3.5           ! tower cross beam depth (m)
+    37  B_TB    = 3.0           ! tower cross beam width (m)
+    38      
+    39  E_STEEL = 2.10E11   
+    40  NU_S    = 0.30  
+    41  RHO_S   = 7850.0
+    42  E_CAB   = 1.95E11   
+    43  NU_CAB  = 0.30  
+    44  RHO_CAB = 7850.0
+    45  E_CONC  = 3.45E10   
+    46  NU_C    = 0.20  
+    47  RHO_C   = 2500.0
+    48  GRAV    = 9.81  
+    49      
+    50  ! ---------------------------- 2. Attributes --------------------------------   
+    51  ET,1,BEAM188
+    52  KEYOPT,1,3,3
+    53  SECTYPE,1,BEAM,RECT      ! deck edge girder 
+    54  SECDATA,D_EDGE,B_EDGE   
+    55  SECTYPE,2,BEAM,RECT      ! deck cross beam  
+    56  SECDATA,D_XB,B_XB   
+    57  SECTYPE,3,BEAM,RECT      ! tower leg
+    58  SECDATA,D_LEG,B_LEG 
+    59  SECTYPE,4,BEAM,RECT      ! tower cross beam 
+    60  SECDATA,D_TB,B_TB   
+    61  ET,2,LINK180             ! main cables and hangers (ANSYS 18.0: area via R) 
+    62  R,10,A_CABLE
+    63  R,11,A_HANG 
+    64      
+    65  MP,EX,1,E_STEEL 
+    66  MP,PRXY,1,NU_S  
+    67  MP,DENS,1,RHO_S 
+    68  MP,EX,2,E_CAB   
+    69  MP,PRXY,2,NU_CAB
+    70  MP,DENS,2,RHO_CAB   
+    71  MP,EX,3,E_CONC  
+    72  MP,PRXY,3,NU_C  
+    73  MP,DENS,3,RHO_C 
+    74      
+    75  ! ---------------------------- 3. Cable nodes -------------------------------   
+    76  ! Node (P,K) = (P-1)*33 + K + 1, P=1 left plane z=-Z_CAB, P=2 right plane.  
+    77  ! K=0..32 -> x = -160 + 10*K. K=6 and K=26 are tower tops (x=-/+100).   
+    78  *DO,P,1,2   
+    79    ZC = -Z_CAB   
+    80    *IF,P,EQ,2,THEN   
+    81      ZC = Z_CAB  
+    82    *ENDIF
+    83    *DO,K,0,NS
+    84      X = -X_ANCH + K*DX  
+    85      *IF,K,LE,6,THEN 
+    86        YC = Y_TOWER - (Y_TOWER-Y_ANCH)*((ABS(X)-100.0)/L_SIDE)   
+    87      *ELSEIF,K,GE,26,THEN
+    88        YC = Y_TOWER - (Y_TOWER-Y_ANCH)*((ABS(X)-100.0)/L_SIDE)   
+    89      *ELSE   
+    90        YC = (Y_TOWER-F_SAG) + F_SAG*(X/100.0)**2 
+    91      *ENDIF  
+    92      N, (P-1)*33+K+1, X, YC, ZC  
+    93    *ENDDO
+    94  *ENDDO  
+    95      
+    96  ! ---------------------------- 4. Tower lower nodes -------------------------   
+    97  ! Tower legs: 67..82 at y=0,20,40,60; top nodes are cable nodes 7,40,27,60. 
+    98  *DO,TT,1,2  
+    99    XT = -100.0   
+   100    *IF,TT,EQ,2,THEN  
+   101      XT = 100.0  
+   102    *ENDIF
+   103    *DO,P,1,2 
+   104      ZT = -Z_CAB 
+   105      *IF,P,EQ,2,THEN 
+   106        ZT = Z_CAB
+   107      *ENDIF  
+   108      NB = 67 + (TT-1)*8 + (P-1)*4
+   109      N, NB+0, XT, 0.0,  ZT   
+   110      N, NB+1, XT, 20.0, ZT   
+   111      N, NB+2, XT, 40.0, ZT   
+   112      N, NB+3, XT, 60.0, ZT   
+   113    *ENDDO
+   114  *ENDDO  
+   115      
+   116  ! ---------------------------- 5. Deck nodes --------------------------------   
+   117  ! Left edge 83..115, right edge 116..148 (33 stations each).
+   118  *DO,P,1,2   
+   119    ZD = -Z_CAB   
+   120    *IF,P,EQ,2,THEN   
+   121      ZD = Z_CAB  
+   122    *ENDIF
+   123    *DO,K,0,NS
+   124      N, 83+(P-1)*33+K, -X_ANCH+K*DX, Y_DECK, ZD  
+   125    *ENDDO
+   126  *ENDDO  
+   127      
+   128  ! ---------------------------- 6. Main cables -------------------------------   
+   129  TYPE,2  
+   130  MAT,2   
+   131  REAL,10 
+   132  *DO,P,1,2   
+   133    *DO,K,0,NS-1  
+   134      NC1 = (P-1)*33+K+1  
+   135      NC2 = NC1+1 
+   136      E, NC1, NC2 
+   137    *ENDDO
+   138  *ENDDO  
+   139      
+   140  ! ---------------------------- 7. Hangers -----------------------------------   
+   141  ! Vertical hangers at every station except tower stations K=6 and K=26. 
+   142  REAL,11 
+   143  *DO,P,1,2   
+   144    *DO,K,1,NS-1  
+   145      *IF,K,NE,6,THEN 
+   146        *IF,K,NE,26,THEN  
+   147          NC = (P-1)*33+K+1   
+   148          ND = 83+(P-1)*33+K  
+   149          E, NC, ND   
+   150        *ENDIF
+   151      *ENDIF  
+   152    *ENDDO
+   153  *ENDDO  
+   154      
+   155  ! ---------------------------- 8. Deck elements -----------------------------   
+   156  TYPE,1  
+   157  MAT,1   
+   158  SECNUM,1
+   159  *DO,P,1,2   
+   160    *DO,K,0,NS-1  
+   161      ND1 = 83+(P-1)*33+K 
+   162      ND2 = ND1+1 
+   163      E, ND1, ND2 
+   164    *ENDDO
+   165  *ENDDO  
+   166  SECNUM,2
+   167  *DO,K,0,NS  
+   168    E, 83+K, 116+K
+   169  *ENDDO  
+   170      
+   171  ! ---------------------------- 9. Towers ------------------------------------   
+   172  MAT,3   
+   173  SECNUM,3
+   174  ! Tower 1 (x=-100): left leg 67-68-69-70-7, right leg 71-72-73-74-40.   
+   175  E, 67, 68   
+   176  E, 68, 69   
+   177  E, 69, 70   
+   178  E, 70, 7
+   179  E, 71, 72   
+   180  E, 72, 73   
+   181  E, 73, 74   
+   182  E, 74, 40   
+   183  ! Tower 2 (x=+100): left leg 75-76-77-78-27, right leg 79-80-81-82-60.  
+   184  E, 75, 76   
+   185  E, 76, 77   
+   186  E, 77, 78   
+   187  E, 78, 27   
+   188  E, 79, 80   
+   189  E, 80, 81   
+   190  E, 81, 82   
+   191  E, 82, 60   
+   192  ! Tower cross beams at y=40 and y=80.   
+   193  SECNUM,4
+   194  E, 69, 73   
+   195  E, 77, 81   
+   196  E, 7, 40
+   197  E, 27, 60   
+   198      
+   199  ! ---------------------------- 10. Supports --------------------------------
+   200  ! Anchorages fixed. 
+   201  D,1,ALL,0   
+   202  D,33,ALL,0  
+   203  D,34,ALL,0  
+   204  D,66,ALL,0  
+   205  ! Tower bases fixed.
+   206  D,67,ALL,0  
+   207  D,71,ALL,0  
+   208  D,75,ALL,0  
+   209  D,79,ALL,0  
+   210  ! Deck supported vertically and transversely at both towers (K=6, K=26).
+   211  ! Nodes: left edge 89,109; right edge 122,142. UX fixed at left tower only. 
+   212  D,89,UY,0   
+   213  D,89,UZ,0   
+   214  D,89,UX,0   
+   215  D,122,UY,0  
+   216  D,122,UZ,0  
+   217  D,122,UX,0  
+   218  D,109,UY,0  
+   219  D,109,UZ,0  
+   220  D,142,UY,0  
+   221  D,142,UZ,0  
+   222      
+   223  ALLSEL,ALL  
+   224  FINISH  
+   225      
+   226  ! ---------------------------- 11. Static solution --------------------------   
+   227  /SOLU   
+   228  ANTYPE,STATIC   
+   229  NLGEOM,ON               ! cable sag / stress stiffening requires large deflection   
+   230  NSUBST,20,100,10
+   231  AUTOTS,ON   
+   232  ACEL,0,GRAV,0   
+   233  SOLVE   
+   234  FINISH  
+   235      
+   236  /POST1  
+   237  SET,LAST
+   238  *GET,UY_MID_L,NODE,99,U,Y       ! left edge girder at x=0   
+   239  *GET,UY_MID_R,NODE,132,U,Y      ! right edge girder at x=0  
+   240  *GET,UY_QTR,NODE,94,U,Y         ! left edge girder at x=-50 
+   241  *GET,UX_TOP,NODE,7,U,X          ! tower 1 top longitudinal movement 
+   242  *GET,UX_TOP2,NODE,27,U,X        ! tower 2 top longitudinal movement 
+   243  ! Sum vertical reactions at 12 restrained nodes.
+   244  RY_SUM = 0  
+   245  *GET,RFY,NODE,1,RF,FY   
+   246  RY_SUM = RY_SUM + RFY   
+   247  *GET,RFY,NODE,33,RF,FY  
+   248  RY_SUM = RY_SUM + RFY   
+   249  *GET,RFY,NODE,34,RF,FY  
+   250  RY_SUM = RY_SUM + RFY   
+   251  *GET,RFY,NODE,66,RF,FY  
+   252  RY_SUM = RY_SUM + RFY   
+   253  *GET,RFY,NODE,67,RF,FY  
+   254  RY_SUM = RY_SUM + RFY   
+   255  *GET,RFY,NODE,71,RF,FY  
+   256  RY_SUM = RY_SUM + RFY   
+   257  *GET,RFY,NODE,75,RF,FY  
+   258  RY_SUM = RY_SUM + RFY   
+   259  *GET,RFY,NODE,79,RF,FY  
+   260  RY_SUM = RY_SUM + RFY   
+   261  *GET,RFY,NODE,89,RF,FY  
+   262  RY_SUM = RY_SUM + RFY   
+   263  *GET,RFY,NODE,122,RF,FY 
+   264  RY_SUM = RY_SUM + RFY   
+   265  *GET,RFY,NODE,109,RF,FY 
+   266  RY_SUM = RY_SUM + RFY   
+   267  *GET,RFY,NODE,142,RF,FY 
+   268  RY_SUM = RY_SUM + RFY   
+   269  ! Cable and hanger axial forces (LINK180 SMISC 1; positive = tension).  
+   270  ETABLE,CAX,SMISC,1  
+   271  ESEL,S,ENAME,,180   
+   272  PRETAB,CAX  
+   273  ALLSEL,ALL  
+   274  *STATUS,UY_MID_L
+   275  *STATUS,UY_MID_R
+   276  *STATUS,UY_QTR  
+   277  *STATUS,UX_TOP  
+   278  *STATUS,RY_SUM  
+   279  FINISH  
+   280      
+   281  ! ---------------------------- 12. Prestress pass for modal -----------------   
+   282  ! A prestressed modal solve is not allowed directly after NLGEOM,ON in ANSYS
+   283  ! 18.0. Re-solve a linear static case with PSTRES,ON to store the stress
+   284  ! stiffness, then run the prestressed modal analysis.   
+   285  /SOLU   
+   286  ANTYPE,STATIC   
+   287  NLGEOM,OFF  
+   288  PSTRES,ON   
+   289  ACEL,0,GRAV,0   
+   290  SOLVE   
+   291  FINISH  
+   292      
+   293  ! ---------------------------- 13. Modal solution ---------------------------   
+   294  /SOLU   
+   295  ANTYPE,MODAL
+   296  PSTRES,ON               ! prestressed modal: cable tension stiffens lateral DOFs
+   297  MODOPT,LANB,12  
+   298  MXPAND,12,,,YES 
+   299  ACEL,0,0,0  
+   300  SOLVE   
+   301  FINISH  
+   302      
+   303  /POST1  
+   304  *DO,MM,1,3  
+   305    SET,1,MM  
+   306    *GET,FREQ,MODE,MM,FREQ
+   307    *STATUS,FREQ  
+   308  *ENDDO  
+   309  FINISH  
+   310  ! End of 05_suspension_bridge.inp   
+
+ RUN SETUP PROCEDURE FROM FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:25  DEC 31, 2026 CP=      0.156
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+          ***** ANSYS ANALYSIS DEFINITION (PREP7) *****
+
+ PARAMETER L_MAIN =     200.0000000    
+
+ PARAMETER L_SIDE =     60.00000000    
+
+ PARAMETER X_ANCH =     160.0000000    
+
+ PARAMETER DX =     10.00000000    
+
+ PARAMETER NS =     32.00000000    
+
+ PARAMETER Z_CAB =     6.000000000    
+
+ PARAMETER Y_DECK =     20.00000000    
+
+ PARAMETER Y_TOWER =     80.00000000    
+
+ PARAMETER F_SAG =     20.00000000    
+
+ PARAMETER Y_ANCH =     10.00000000    
+
+ PARAMETER A_CABLE =    0.2000000000    
+
+ PARAMETER A_HANG =    0.1500000000E-01
+
+ PARAMETER D_EDGE =     1.400000000    
+
+ PARAMETER B_EDGE =    0.5000000000    
+
+ PARAMETER D_XB =    0.9000000000    
+
+ PARAMETER B_XB =    0.3500000000    
+
+ PARAMETER D_LEG =     5.000000000    
+
+ PARAMETER B_LEG =     4.000000000    
+
+ PARAMETER D_TB =     3.500000000    
+
+ PARAMETER B_TB =     3.000000000    
+
+ PARAMETER E_STEEL =    0.2100000000E+12
+
+ PARAMETER NU_S =    0.3000000000    
+
+ PARAMETER RHO_S =     7850.000000    
+
+ PARAMETER E_CAB =    0.1950000000E+12
+
+ PARAMETER NU_CAB =    0.3000000000    
+
+ PARAMETER RHO_CAB =     7850.000000    
+
+ PARAMETER E_CONC =    0.3450000000E+11
+
+ PARAMETER NU_C =    0.2000000000    
+
+ PARAMETER RHO_C =     2500.000000    
+
+ PARAMETER GRAV =     9.810000000    
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+                                   
+   INPUT SECTION ID NUMBER                1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         1
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.70000    
+    Iyy                  = 0.14583E-01
+    Iyz                  =-0.65052E-18
+    Izz                  = 0.11433    
+    Warping Constant     = 0.13996E-02
+    Torsion Constant     = 0.46394E-01
+    Centroid Y           = 0.74345E-17
+    Centroid Z           = 0.24782E-17
+    Shear Center Y       =-0.10501E-15
+    Shear Center Z       =-0.39887E-16
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  =-0.31694E-14
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+                                   
+   INPUT SECTION ID NUMBER                2
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         2
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.31500    
+    Iyy                  = 0.32156E-02
+    Iyz                  =-0.16263E-18
+    Izz                  = 0.21263E-01
+    Warping Constant     = 0.11595E-03
+    Torsion Constant     = 0.99493E-02
+    Centroid Y           =-0.13768E-16
+    Centroid Z           =-0.27535E-17
+    Shear Center Y       = 0.68487E-16
+    Shear Center Z       = 0.23902E-18
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.25915E-14
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+                                   
+   INPUT SECTION ID NUMBER                3
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         3
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 =  20.000    
+    Iyy                  =  26.667    
+    Iyz                  = 0.22204E-15
+    Izz                  =  41.667    
+    Warping Constant     =  3.3220    
+    Torsion Constant     =  55.785    
+    Centroid Y           =-0.16653E-16
+    Centroid Z           =-0.22204E-16
+    Shear Center Y       =-0.12906E-15
+    Shear Center Z       =-0.27844E-15
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.29473E-15
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+                                   
+   INPUT SECTION ID NUMBER                4
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         4
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 =  10.500    
+    Iyy                  =  7.8750    
+    Iyz                  = 0.61062E-15
+    Izz                  =  10.719    
+    Warping Constant     = 0.29071    
+    Torsion Constant     =  15.556    
+    Centroid Y           =-0.79302E-16
+    Centroid Z           = 0.21147E-16
+    Shear Center Y       = 0.12160E-15
+    Shear Center Z       = 0.31073E-16
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.28115E-14
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+
+ ELEMENT TYPE       2 IS LINK180      3-D SPAR                    
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ REAL CONSTANT SET      10  ITEMS   1 TO   6
+   0.20000       0.0000       0.0000       0.0000       0.0000       0.0000    
+
+ REAL CONSTANT SET      11  ITEMS   1 TO   6
+   0.15000E-01   0.0000       0.0000       0.0000       0.0000       0.0000    
+
+ MATERIAL         1     EX   =  0.2100000E+12  
+
+ MATERIAL         1     PRXY =  0.3000000      
+
+ MATERIAL         1     DENS =   7850.000      
+
+ MATERIAL         2     EX   =  0.1950000E+12  
+
+ MATERIAL         2     PRXY =  0.3000000      
+
+ MATERIAL         2     DENS =   7850.000      
+
+ MATERIAL         3     EX   =  0.3450000E+11  
+
+ MATERIAL         3     PRXY =  0.2000000      
+
+ MATERIAL         3     DENS =   2500.000      
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER ZC =    -6.000000000    
+
+ *IF  P                                 ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *DO LOOP ON PARAMETER= K FROM  0.0000     TO  32.000     BY  1.0000    
+
+ PARAMETER X =    -160.0000000    
+
+ *IF  K                                 ( =   0.00000     )  LE  
+      6                                 ( =   6.00000     )  THEN    
+
+ PARAMETER YC =     10.00000000    
+
+ *ELSEIF  K                                 ( =   0.00000     )  GE  
+          26                                ( =   26.0000     )  THEN    
+
+ *ELSE
+
+ *ENDIF
+
+ NODE         1  KCS=      0  X,Y,Z= -160.00       10.000      -6.0000     
+
+ *ENDDO  INDEX= K                               
+
+ *ENDDO  INDEX= P                               
+
+ *DO LOOP ON PARAMETER= TT FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER XT =    -100.0000000    
+
+ *IF  TT                                ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER ZT =    -6.000000000    
+
+ *IF  P                                 ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER NB =     67.00000000    
+
+ NODE        67  KCS=      0  X,Y,Z= -100.00       0.0000      -6.0000     
+
+ NODE        68  KCS=      0  X,Y,Z= -100.00       20.000      -6.0000     
+
+ NODE        69  KCS=      0  X,Y,Z= -100.00       40.000      -6.0000     
+
+ NODE        70  KCS=      0  X,Y,Z= -100.00       60.000      -6.0000     
+
+ *ENDDO  INDEX= P                               
+
+ *ENDDO  INDEX= TT                              
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER ZD =    -6.000000000    
+
+ *IF  P                                 ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *DO LOOP ON PARAMETER= K FROM  0.0000     TO  32.000     BY  1.0000    
+
+ NODE        83  KCS=      0  X,Y,Z= -160.00       20.000      -6.0000     
+
+ *ENDDO  INDEX= K                               
+
+ *ENDDO  INDEX= P                               
+
+ ELEMENT TYPE SET TO         2
+
+ MATERIAL NUMBER SET TO         2
+
+ REAL CONSTANT NUMBER=       10
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= K FROM  0.0000     TO  31.000     BY  1.0000    
+
+ PARAMETER NC1 =     1.000000000    
+
+ PARAMETER NC2 =     2.000000000    
+
+ ELEMENT      1       1      2
+
+ *ENDDO  INDEX= K                               
+
+ *ENDDO  INDEX= P                               
+
+ REAL CONSTANT NUMBER=       11
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= K FROM  1.0000     TO  31.000     BY  1.0000    
+
+ *IF  K                                 ( =   1.00000     )  NE  
+      6                                 ( =   6.00000     )  THEN    
+
+ *IF  K                                 ( =   1.00000     )  NE  
+      26                                ( =   26.0000     )  THEN    
+
+ PARAMETER NC =     2.000000000    
+
+ PARAMETER ND =     84.00000000    
+
+ ELEMENT     65       2     84
+
+ *ENDIF
+
+ *ENDIF
+
+ *ENDDO  INDEX= K                               
+
+ *ENDDO  INDEX= P                               
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= P FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= K FROM  0.0000     TO  31.000     BY  1.0000    
+
+ PARAMETER ND1 =     83.00000000    
+
+ PARAMETER ND2 =     84.00000000    
+
+ ELEMENT    123      83     84      0
+
+ *ENDDO  INDEX= K                               
+
+ *ENDDO  INDEX= P                               
+
+ SECTION ID NUMBER=        2
+
+ *DO LOOP ON PARAMETER= K FROM  0.0000     TO  32.000     BY  1.0000    
+
+ ELEMENT    187      83    116      0
+
+ *ENDDO  INDEX= K                               
+
+ MATERIAL NUMBER SET TO         3
+
+ SECTION ID NUMBER=        3
+
+ ELEMENT    220      67     68      0
+
+ ELEMENT    221      68     69      0
+
+ ELEMENT    222      69     70      0
+
+ ELEMENT    223      70      7      0
+
+ ELEMENT    224      71     72      0
+
+ ELEMENT    225      72     73      0
+
+ ELEMENT    226      73     74      0
+
+ ELEMENT    227      74     40      0
+
+ ELEMENT    228      75     76      0
+
+ ELEMENT    229      76     77      0
+
+ ELEMENT    230      77     78      0
+
+ ELEMENT    231      78     27      0
+
+ ELEMENT    232      79     80      0
+
+ ELEMENT    233      80     81      0
+
+ ELEMENT    234      81     82      0
+
+ ELEMENT    235      82     60      0
+
+ SECTION ID NUMBER=        4
+
+ ELEMENT    236      69     73      0
+
+ ELEMENT    237      77     81      0
+
+ ELEMENT    238       7     40      0
+
+ ELEMENT    239      27     60      0
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           33 TO          33 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           34 TO          34 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           66 TO          66 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           67 TO          67 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           71 TO          71 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           75 TO          75 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           79 TO          79 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           89 TO          89 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES           89 TO          89 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           89 TO          89 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES          122 TO         122 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES          122 TO         122 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES          122 TO         122 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES          109 TO         109 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES          109 TO         109 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES          142 TO         142 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES          142 TO         142 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.172
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ LARGE DEFORMATION ANALYSIS
+
+ USE      20 SUBSTEPS INITIALLY THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+ FOR AUTOMATIC TIME STEPPING:
+   USE    100 SUBSTEPS AS A MAXIMUM
+   USE     10 SUBSTEPS AS A MINIMUM
+
+ USE AUTOMATIC TIME STEPPING THIS LOAD STEP
+
+ ACEL=    0.0000      9.8100      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:25  DEC 31, 2026 CP=      0.172
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   NONLINEAR GEOMETRIC EFFECTS . . . . . . . . . .ON
+   NEWTON-RAPHSON OPTION . . . . . . . . . . . . .PROGRAM CHOSEN   
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.172   TIME= 10:43:25
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.172   TIME= 10:43:25
+ This nonlinear analysis defaults to using the full Newton-Raphson       
+ solution procedure.  This can be modified using the NROPT command.      
+
+ SOLCONTROL,ON uses sparse matrix direct solver
+
+ *** NOTE ***                            CP =       0.172   TIME= 10:43:25
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.172   TIME= 10:43:25
+ Internal nodes from 149 to 382 are created.                             
+ 234 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   AUTOMATIC TIME STEPPING . . . . . . . . . . . .    ON
+      INITIAL NUMBER OF SUBSTEPS . . . . . . . . .    20
+      MAXIMUM NUMBER OF SUBSTEPS . . . . . . . . .   100
+      MINIMUM NUMBER OF SUBSTEPS . . . . . . . . .    10
+   MAXIMUM NUMBER OF EQUILIBRIUM ITERATIONS. . . .    15
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   STRESS-STIFFENING . . . . . . . . . . . . . . .    ON
+   TERMINATE ANALYSIS IF NOT CONVERGED . . . . . .YES (EXIT)  
+   CONVERGENCE CONTROLS. . . . . . . . . . . . . .USE DEFAULTS
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      9.8100      0.0000    
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 05_suspension_bridge.mntr                                                                                                                                                                                                                                           
+ MAXIMUM NUMBER OF EQUILIBRIUM ITERATIONS HAS BEEN MODIFIED              
+  TO BE, NEQIT = 22, BY SOLUTION CONTROL LOGIC.                          
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:25
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.23244E+08    0.0000        0.0000     |     0.0000       0.58208E-10  -0.88579E+09
+         0.0000       0.23244E+08    0.0000     |    0.72760E-11    0.0000       0.27195E-06
+         0.0000        0.0000       0.23244E+08 |    0.88579E+09  -0.15646E-06    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.46608E+11  -0.62436E-05    0.0000    
+                                                |   -0.70035E-05   0.22602E+12  -0.98953E-09
+                                                |    0.83819E-08  -0.83819E-08   0.27102E+12
+
+   TOTAL MASS = 0.23244E+08
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.11700E-13    38.108       0.25042E-17
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.12852E+11  -0.28111E-06  -0.85126E-25
+       -0.28111E-06   0.22602E+12   0.12287E-08
+       -0.85126E-25   0.12287E-08   0.23726E+12
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.217560E+08
+     2  0.148802E+07
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 2.328594766E+12 at element 234.                               
+ Minimum = 52046263.3 at element 117.                                    
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.1875.                  
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 05_suspension_bridge.rdb
+  FOR POSSIBLE RESUME FROM THIS POINT
+     FORCE CONVERGENCE VALUE  =  0.1171E+07  CRITERION=   5972.    
+     MOMENT CONVERGENCE VALUE =  0.6276E-01  CRITERION=  0.5102E-04
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        2002,    Maximum wavefront =     60
+  Memory allocated for solver              =     9.519 MB
+  Memory required for in-core solution     =     1.834 MB
+  Memory required for out-of-core solution =     1.380 MB
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:25
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 5.09792211E+11 at node 70 ROTZ.            
+ Sparse solver minimum pivot= 1559307.08 at node 133 UZ.                 
+ Sparse solver minimum pivot in absolute value= 1559307.08 at node 133   
+ UZ.                                                                     
+     DISP CONVERGENCE VALUE   =  0.6351      CRITERION=  0.3240E-01
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.6350    
+     FORCE CONVERGENCE VALUE  =  0.5396E+09  CRITERION=  0.5419E+06
+     MOMENT CONVERGENCE VALUE =  0.6554E+06  CRITERION=  0.2381E+05
+     DISP CONVERGENCE VALUE   =  0.1502      CRITERION=  0.3306E-01
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1502    
+     FORCE CONVERGENCE VALUE  =  0.1716E+08  CRITERION=  0.4266E+05
+     MOMENT CONVERGENCE VALUE =  0.2223E+06  CRITERION=  0.2070E+06
+     DISP CONVERGENCE VALUE   =  0.3430E-01  CRITERION=  0.3374E-01
+    EQUIL ITER   3 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.3430E-01
+     FORCE CONVERGENCE VALUE  =  0.2059E+07  CRITERION=  0.4546E+05
+     MOMENT CONVERGENCE VALUE =   1430.      CRITERION=  0.2474E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1258      CRITERION=  0.3443E-01
+    EQUIL ITER   4 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1258    
+     FORCE CONVERGENCE VALUE  =  0.2885E+08  CRITERION=  0.5862E+05
+     MOMENT CONVERGENCE VALUE =   1005.      CRITERION=  0.1257E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1407E-01  CRITERION=  0.3513E-01 <<< CONVERGED
+    EQUIL ITER   5 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1407E-01
+     FORCE CONVERGENCE VALUE  =  0.1963E+06  CRITERION=  0.4380E+05
+     MOMENT CONVERGENCE VALUE =   343.8      CRITERION=  0.1353E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1354      CRITERION=  0.3585E-01
+    EQUIL ITER   6 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1354    
+     FORCE CONVERGENCE VALUE  =  0.3188E+08  CRITERION=  0.6191E+05
+     MOMENT CONVERGENCE VALUE =   2014.      CRITERION=  0.3098E+05 <<< CONVERGED
+    >>> SOLUTION PATTERNS SHOW DIVERGENCE AT ITERATION =   7
+ *** LOAD STEP     1   SUBSTEP     1  NOT COMPLETED.  CUM ITER =      7
+ *** BEGIN BISECTION NUMBER   1    NEW TIME INCREMENT=  0.22500E-01
+
+ *** NOTE ***                            CP =       0.312   TIME= 10:43:25
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 2.328594766E+12 at element 234.                               
+ Minimum = 52046263.3 at element 117.                                    
+     FORCE CONVERGENCE VALUE  =  0.5268E+06  CRITERION=   2688.    
+     MOMENT CONVERGENCE VALUE =  0.6276E-01  CRITERION=  0.5102E-04
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        2002,    Maximum wavefront =     60
+  Memory allocated for solver              =     1.889 MB
+  Memory required for in-core solution     =     1.834 MB
+  Memory required for out-of-core solution =     1.380 MB
+
+ *** NOTE ***                            CP =       0.312   TIME= 10:43:25
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 5.09792211E+11 at node 70 ROTZ.            
+ Sparse solver minimum pivot= 1559307.08 at node 133 UZ.                 
+ Sparse solver minimum pivot in absolute value= 1559307.08 at node 133   
+ UZ.                                                                     
+     DISP CONVERGENCE VALUE   =  0.2858      CRITERION=  0.1458E-01
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.2858    
+     FORCE CONVERGENCE VALUE  =  0.1179E+09  CRITERION=  0.1129E+06
+     MOMENT CONVERGENCE VALUE =  0.6541E+05  CRITERION=  0.1071E+05
+     DISP CONVERGENCE VALUE   =  0.3205E-01  CRITERION=  0.1488E-01
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3205E-01
+     FORCE CONVERGENCE VALUE  =  0.7507E+06  CRITERION=  0.1695E+05
+     MOMENT CONVERGENCE VALUE =   8625.      CRITERION=  0.3896E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1977      CRITERION=  0.1518E-01
+    EQUIL ITER   3 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1977    
+     FORCE CONVERGENCE VALUE  =  0.6460E+08  CRITERION=  0.7022E+05
+     MOMENT CONVERGENCE VALUE =  0.1269E+05  CRITERION=  0.4357E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1832E-01  CRITERION=  0.1549E-01
+    EQUIL ITER   4 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1832E-01
+     FORCE CONVERGENCE VALUE  =  0.2430E+06  CRITERION=  0.1856E+05
+     MOMENT CONVERGENCE VALUE =   1392.      CRITERION=  0.1377E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1491      CRITERION=  0.1581E-01
+    EQUIL ITER   5 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.1491    
+     FORCE CONVERGENCE VALUE  =  0.3460E+08  CRITERION=  0.4313E+05
+     MOMENT CONVERGENCE VALUE =   9040.      CRITERION=   5341.    
+     DISP CONVERGENCE VALUE   =  0.9468E-02  CRITERION=  0.1613E-01 <<< CONVERGED
+    EQUIL ITER   6 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.9468E-02
+     FORCE CONVERGENCE VALUE  =  0.6365E+05  CRITERION=  0.1841E+05
+     MOMENT CONVERGENCE VALUE =   684.9      CRITERION=  0.2160E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.3087E-02  CRITERION=  0.1646E-01 <<< CONVERGED
+    EQUIL ITER   7 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3087E-02
+     FORCE CONVERGENCE VALUE  =  0.1554E+05  CRITERION=  0.1880E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   2.661      CRITERION=  0.2092E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   7
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =     13
+ *** TIME =  0.225000E-01     TIME INC =  0.225000E-01
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.22500E-01  UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.1453E+09  CRITERION=  0.1467E+06
+     MOMENT CONVERGENCE VALUE =  0.7991E+05  CRITERION=  0.3633E+05
+     DISP CONVERGENCE VALUE   =  0.3965E-01  CRITERION=  0.1458E-01
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3965E-01
+     FORCE CONVERGENCE VALUE  =  0.1135E+07  CRITERION=  0.3571E+05
+     MOMENT CONVERGENCE VALUE =  0.1215E+05  CRITERION=  0.9737E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.3209      CRITERION=  0.1488E-01
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.3209    
+     FORCE CONVERGENCE VALUE  =  0.1711E+09  CRITERION=  0.1791E+06
+     MOMENT CONVERGENCE VALUE =  0.3586E+05  CRITERION=  0.1094E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.5054E-01  CRITERION=  0.1518E-01
+    EQUIL ITER   3 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.5054E-01
+     FORCE CONVERGENCE VALUE  =  0.1700E+07  CRITERION=  0.3696E+05
+     MOMENT CONVERGENCE VALUE =   9123.      CRITERION=  0.2928E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =   1.064      CRITERION=  0.5134E-01
+    EQUIL ITER   4 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  -1.064    
+     FORCE CONVERGENCE VALUE  =  0.1322E+10  CRITERION=  0.1659E+07
+     MOMENT CONVERGENCE VALUE =  0.2827E+07  CRITERION=  0.1392E+06
+     DISP CONVERGENCE VALUE   =  0.4668      CRITERION=  0.5239E-01
+    EQUIL ITER   5 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.4668    
+     FORCE CONVERGENCE VALUE  =  0.1219E+09  CRITERION=  0.5988E+05
+     MOMENT CONVERGENCE VALUE =  0.1788E+07  CRITERION=  0.7311E+06
+     DISP CONVERGENCE VALUE   =  0.4164E-01  CRITERION=  0.5345E-01 <<< CONVERGED
+    EQUIL ITER   6 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.4158E-01
+     FORCE CONVERGENCE VALUE  =  0.1142E+07  CRITERION=  0.6135E+05
+     MOMENT CONVERGENCE VALUE =  0.1884E+05  CRITERION=  0.8255E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.3953      CRITERION=  0.5455E-01
+    EQUIL ITER   7 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3953    
+     FORCE CONVERGENCE VALUE  =  0.2860E+09  CRITERION=  0.2754E+06
+     MOMENT CONVERGENCE VALUE =  0.5979E+05  CRITERION=  0.1153E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1066      CRITERION=  0.5566E-01
+    EQUIL ITER   8 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1066    
+     FORCE CONVERGENCE VALUE  =  0.5747E+07  CRITERION=  0.4445E+05
+     MOMENT CONVERGENCE VALUE =  0.2041E+05  CRITERION=  0.2658E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.4221      CRITERION=  0.5679E-01
+    EQUIL ITER   9 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.4221    
+     FORCE CONVERGENCE VALUE  =  0.2187E+09  CRITERION=  0.2694E+06
+     MOMENT CONVERGENCE VALUE =  0.4113E+05  CRITERION=  0.5957E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.9291E-01  CRITERION=  0.5795E-01
+    EQUIL ITER  10 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.9291E-01
+     FORCE CONVERGENCE VALUE  =  0.4117E+07  CRITERION=  0.5833E+05
+     MOMENT CONVERGENCE VALUE =  0.1925E+05  CRITERION=  0.6896E+06 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =   1.977      CRITERION=  0.1692    
+    EQUIL ITER  11 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  -1.977    
+     FORCE CONVERGENCE VALUE  =  0.2273E+10  CRITERION=  0.5641E+07
+     MOMENT CONVERGENCE VALUE =  0.2086E+07  CRITERION=  0.3770E+07 <<< CONVERGED
+    >>> SOLUTION PATTERNS SHOW DIVERGENCE AT ITERATION =  12
+ *** LOAD STEP     1   SUBSTEP     2  NOT COMPLETED.  CUM ITER =     25
+ *** BEGIN BISECTION NUMBER   1    NEW TIME INCREMENT=  0.10000E-01
+
+     FORCE CONVERGENCE VALUE  =  0.4739E+08  CRITERION=  0.5511E+05
+     MOMENT CONVERGENCE VALUE =  0.1948E+05  CRITERION=  0.2624E+05
+     DISP CONVERGENCE VALUE   =  0.1279E-01  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1279E-01
+     FORCE CONVERGENCE VALUE  =  0.1187E+06  CRITERION=  0.2481E+05
+     MOMENT CONVERGENCE VALUE =   1275.      CRITERION=  0.4618E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.4647E-01  CRITERION=  0.1488E-01
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.4647E-01
+     FORCE CONVERGENCE VALUE  =  0.3652E+07  CRITERION=  0.2655E+05
+     MOMENT CONVERGENCE VALUE =   109.2      CRITERION=  0.2527E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.1226E-02  CRITERION=  0.1518E-01 <<< CONVERGED
+    EQUIL ITER   3 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1226E-02
+     FORCE CONVERGENCE VALUE  =   2828.      CRITERION=  0.2575E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   3.041      CRITERION=  0.2794E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   3
+ *** LOAD STEP     1   SUBSTEP     2  COMPLETED.    CUM ITER =     27
+ *** TIME =  0.325000E-01     TIME INC =  0.100000E-01
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000E-01  UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.7109E+07  CRITERION=  0.3491E+05
+     MOMENT CONVERGENCE VALUE =   3881.      CRITERION=  0.3444E+05
+     DISP CONVERGENCE VALUE   =  0.3117E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3117E-02
+     FORCE CONVERGENCE VALUE  =   8176.      CRITERION=  0.3294E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   37.68      CRITERION=  0.3733E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP     3  COMPLETED.    CUM ITER =     28
+ *** TIME =  0.425000E-01     TIME INC =  0.100000E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.15000E-01  INCREASED (FACTOR = 1.5000)
+
+     FORCE CONVERGENCE VALUE  =  0.1230E+08  CRITERION=  0.4940E+05
+     MOMENT CONVERGENCE VALUE =   6775.      CRITERION=  0.5200E+05
+     DISP CONVERGENCE VALUE   =  0.7711E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.7711E-02
+     FORCE CONVERGENCE VALUE  =  0.6949E+05  CRITERION=  0.4546E+05
+     MOMENT CONVERGENCE VALUE =   143.4      CRITERION=  0.5498E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.3537E-01  CRITERION=  0.1488E-01
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3537E-01
+     FORCE CONVERGENCE VALUE  =  0.2141E+07  CRITERION=  0.4687E+05
+     MOMENT CONVERGENCE VALUE =   81.42      CRITERION=  0.3628E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.8996E-03  CRITERION=  0.1518E-01 <<< CONVERGED
+    EQUIL ITER   3 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.8996E-03
+     FORCE CONVERGENCE VALUE  =   696.0      CRITERION=  0.4710E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   3.951      CRITERION=  0.3775E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   3
+ *** LOAD STEP     1   SUBSTEP     4  COMPLETED.    CUM ITER =     31
+ *** TIME =  0.575000E-01     TIME INC =  0.150000E-01
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.15000E-01  UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.1924E+07  CRITERION=  0.5701E+05
+     MOMENT CONVERGENCE VALUE =   2967.      CRITERION=  0.3448E+05
+     DISP CONVERGENCE VALUE   =  0.2312E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.2312E-02
+     FORCE CONVERGENCE VALUE  =   8713.      CRITERION=  0.5755E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   8.104      CRITERION=  0.3481E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP     5  COMPLETED.    CUM ITER =     32
+ *** TIME =  0.725000E-01     TIME INC =  0.150000E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.22500E-01  INCREASED (FACTOR = 1.5000)
+
+     FORCE CONVERGENCE VALUE  =  0.2993E+07  CRITERION=  0.7551E+05
+     MOMENT CONVERGENCE VALUE =   5042.      CRITERION=  0.3199E+05
+     DISP CONVERGENCE VALUE   =  0.7231E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.7231E-02
+     FORCE CONVERGENCE VALUE  =  0.8876E+05  CRITERION=  0.7606E+05
+     MOMENT CONVERGENCE VALUE =   34.44      CRITERION=  0.2978E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.6695E-02  CRITERION=  0.1488E-01 <<< CONVERGED
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.6695E-02
+     FORCE CONVERGENCE VALUE  =  0.7677E+05  CRITERION=  0.7756E+05 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   23.31      CRITERION=  0.2659E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   2
+ *** LOAD STEP     1   SUBSTEP     6  COMPLETED.    CUM ITER =     34
+ *** TIME =  0.950000E-01     TIME INC =  0.225000E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.33750E-01  INCREASED (FACTOR = 1.5000)
+
+     FORCE CONVERGENCE VALUE  =  0.2355E+07  CRITERION=  0.1023E+06
+     MOMENT CONVERGENCE VALUE =   8159.      CRITERION=  0.1268E+05
+     DISP CONVERGENCE VALUE   =  0.6037E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.6037E-02
+     FORCE CONVERGENCE VALUE  =  0.6214E+05  CRITERION=  0.1036E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   33.33      CRITERION=  0.1039E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP     7  COMPLETED.    CUM ITER =     35
+ *** TIME =  0.128750         TIME INC =  0.337500E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.50625E-01  INCREASED (FACTOR = 1.5000)
+
+     FORCE CONVERGENCE VALUE  =  0.3042E+07  CRITERION=  0.1431E+06
+     MOMENT CONVERGENCE VALUE =  0.1687E+05  CRITERION=  0.1291E+05
+     DISP CONVERGENCE VALUE   =  0.1268E-01  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1268E-01
+     FORCE CONVERGENCE VALUE  =  0.2769E+06  CRITERION=  0.1451E+06
+     MOMENT CONVERGENCE VALUE =   102.3      CRITERION=  0.1981E+05 <<< CONVERGED
+     DISP CONVERGENCE VALUE   =  0.6514E-02  CRITERION=  0.1488E-01 <<< CONVERGED
+    EQUIL ITER   2 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.6514E-02
+     FORCE CONVERGENCE VALUE  =  0.7319E+05  CRITERION=  0.1479E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   42.60      CRITERION=  0.2413E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   2
+ *** LOAD STEP     1   SUBSTEP     8  COMPLETED.    CUM ITER =     37
+ *** TIME =  0.179375         TIME INC =  0.506250E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.75938E-01  INCREASED (FACTOR = 1.5000)
+
+     FORCE CONVERGENCE VALUE  =  0.1205E+07  CRITERION=  0.2031E+06
+     MOMENT CONVERGENCE VALUE =  0.3597E+05  CRITERION=  0.7315E+05
+     DISP CONVERGENCE VALUE   =  0.4951E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.4951E-02
+     FORCE CONVERGENCE VALUE  =  0.4312E+05  CRITERION=  0.2068E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   55.08      CRITERION=  0.7696E+05 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP     9  COMPLETED.    CUM ITER =     38
+ *** TIME =  0.255312         TIME INC =  0.759375E-01
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.10000      INCREASED (FACTOR = 1.3169)
+
+     FORCE CONVERGENCE VALUE  =  0.1156E+07  CRITERION=  0.2828E+06
+     MOMENT CONVERGENCE VALUE =  0.6486E+05  CRITERION=  0.1442E+06
+     DISP CONVERGENCE VALUE   =  0.7517E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.7517E-02
+     FORCE CONVERGENCE VALUE  =  0.1000E+06  CRITERION=  0.2880E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   125.6      CRITERION=  0.1510E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    10  COMPLETED.    CUM ITER =     39
+ *** TIME =  0.355313         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.6832E+06  CRITERION=  0.3620E+06
+     MOMENT CONVERGENCE VALUE =  0.7271E+05  CRITERION=  0.2205E+06
+     DISP CONVERGENCE VALUE   =  0.3978E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC= -0.3978E-02
+     FORCE CONVERGENCE VALUE  =  0.2859E+05  CRITERION=  0.3690E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   101.5      CRITERION=  0.2266E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    11  COMPLETED.    CUM ITER =     40
+ *** TIME =  0.455313         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.3357E+06  CRITERION=  0.4411E+06
+     MOMENT CONVERGENCE VALUE =  0.7113E+05  CRITERION=  0.2961E+06
+     DISP CONVERGENCE VALUE   =  0.1407E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1407E-02
+     FORCE CONVERGENCE VALUE  =   2708.      CRITERION=  0.4499E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   84.33      CRITERION=  0.3022E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    12  COMPLETED.    CUM ITER =     41
+ *** TIME =  0.555312         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.3040E+06  CRITERION=  0.5201E+06
+     MOMENT CONVERGENCE VALUE =  0.6925E+05  CRITERION=  0.3702E+06
+     DISP CONVERGENCE VALUE   =  0.1373E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1373E-02
+     FORCE CONVERGENCE VALUE  =   1215.      CRITERION=  0.5305E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   82.74      CRITERION=  0.3775E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    13  COMPLETED.    CUM ITER =     42
+ *** TIME =  0.655312         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.2842E+06  CRITERION=  0.5990E+06
+     MOMENT CONVERGENCE VALUE =  0.6751E+05  CRITERION=  0.4439E+06
+     DISP CONVERGENCE VALUE   =  0.1288E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1288E-02
+     FORCE CONVERGENCE VALUE  =   800.8      CRITERION=  0.6110E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   81.89      CRITERION=  0.4526E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    14  COMPLETED.    CUM ITER =     43
+ *** TIME =  0.755312         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.2641E+06  CRITERION=  0.6777E+06
+     MOMENT CONVERGENCE VALUE =  0.6594E+05  CRITERION=  0.5171E+06
+     DISP CONVERGENCE VALUE   =  0.1221E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1221E-02
+     FORCE CONVERGENCE VALUE  =   464.4      CRITERION=  0.6913E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   81.53      CRITERION=  0.5273E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    15  COMPLETED.    CUM ITER =     44
+ *** TIME =  0.855312         TIME INC =  0.100000    
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+     FORCE CONVERGENCE VALUE  =  0.2485E+06  CRITERION=  0.7562E+06
+     MOMENT CONVERGENCE VALUE =  0.6451E+05  CRITERION=  0.5900E+06
+     DISP CONVERGENCE VALUE   =  0.1150E-02  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.1150E-02
+     FORCE CONVERGENCE VALUE  =   312.6      CRITERION=  0.7715E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   81.28      CRITERION=  0.6016E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    16  COMPLETED.    CUM ITER =     45
+ *** TIME =  0.955312         TIME INC =  0.100000    
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.44688E-01  DECREASED (FACTOR = 0.4469)
+
+     FORCE CONVERGENCE VALUE  =  0.7634E+05  CRITERION=  0.7911E+06
+     MOMENT CONVERGENCE VALUE =  0.2043E+05  CRITERION=  0.6221E+06
+     DISP CONVERGENCE VALUE   =  0.3544E-03  CRITERION=  0.1458E-01 <<< CONVERGED
+    EQUIL ITER   1 COMPLETED.  NEW TRIANG MATRIX.  MAX DOF INC=  0.3544E-03
+     FORCE CONVERGENCE VALUE  =   35.79      CRITERION=  0.8072E+06 <<< CONVERGED
+     MOMENT CONVERGENCE VALUE =   24.00      CRITERION=  0.6347E+06 <<< CONVERGED
+    >>> SOLUTION CONVERGED AFTER EQUILIBRIUM ITERATION   1
+ *** LOAD STEP     1   SUBSTEP    17  COMPLETED.    CUM ITER =     46
+ *** TIME =   1.00000         TIME INC =  0.446875E-01
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        1.938 MB WRITTEN ON ELEMENT SAVED DATA FILE: 05_suspension_bridge.esav
+        0.562 MB WRITTEN ON ASSEMBLED MATRIX FILE: 05_suspension_bridge.full
+        0.750 MB WRITTEN ON RESULTS FILE: 05_suspension_bridge.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.203
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.203
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       1.203   TIME= 10:43:26
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=    17  CUMULATIVE ITERATION=    46
+   TIME/FREQUENCY=  1.0000    
+ TITLE=  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                         
+
+ *GET  UY_MID_L  FROM  NODE     99  ITEM=U    Y     VALUE=-0.730646762    
+
+ *GET  UY_MID_R  FROM  NODE    132  ITEM=U    Y     VALUE=-0.730646762    
+
+ *GET  UY_QTR    FROM  NODE     94  ITEM=U    Y     VALUE=-0.394547605    
+
+ *GET  UX_TOP    FROM  NODE      7  ITEM=U    X     VALUE= 0.916615573E-01
+
+ *GET  UX_TOP2   FROM  NODE     27  ITEM=U    X     VALUE=-0.914472807E-01
+
+ PARAMETER RY_SUM =     0.000000000    
+
+ *GET  RFY       FROM  NODE       1  ITEM=RF   FY    VALUE= -19773704.8     
+
+ PARAMETER RY_SUM =    -19773704.79    
+
+ *GET  RFY       FROM  NODE      33  ITEM=RF   FY    VALUE= -19779612.1     
+
+ PARAMETER RY_SUM =    -39553316.88    
+
+ *GET  RFY       FROM  NODE      34  ITEM=RF   FY    VALUE= -19773704.8     
+
+ PARAMETER RY_SUM =    -59327021.67    
+
+ *GET  RFY       FROM  NODE      66  ITEM=RF   FY    VALUE= -19779612.1     
+
+ PARAMETER RY_SUM =    -79106633.76    
+
+ *GET  RFY       FROM  NODE      67  ITEM=RF   FY    VALUE=  72784665.4     
+
+ PARAMETER RY_SUM =    -6321968.396    
+
+ *GET  RFY       FROM  NODE      71  ITEM=RF   FY    VALUE=  72784665.4     
+
+ PARAMETER RY_SUM =     66462696.97    
+
+ *GET  RFY       FROM  NODE      75  ITEM=RF   FY    VALUE=  72789642.8     
+
+ PARAMETER RY_SUM =     139252339.8    
+
+ *GET  RFY       FROM  NODE      79  ITEM=RF   FY    VALUE=  72789642.8     
+
+ PARAMETER RY_SUM =     212041982.6    
+
+ *GET  RFY       FROM  NODE      89  ITEM=RF   FY    VALUE=  3994745.86     
+
+ PARAMETER RY_SUM =     216036728.4    
+
+ *GET  RFY       FROM  NODE     122  ITEM=RF   FY    VALUE=  3994745.86     
+
+ PARAMETER RY_SUM =     220031474.3    
+
+ *GET  RFY       FROM  NODE     109  ITEM=RF   FY    VALUE=  3996199.39     
+
+ PARAMETER RY_SUM =     224027673.7    
+
+ *GET  RFY       FROM  NODE     142  ITEM=RF   FY    VALUE=  3996199.39     
+
+ PARAMETER RY_SUM =     228023873.1    
+
+ STORE CAX      FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ SELECT       FOR ITEM=ENAM COMPONENT=    
+  IN RANGE       180 TO        180 STEP          1
+
+        122  ELEMENTS (OF        239  DEFINED) SELECTED BY  ESEL  COMMAND.
+
+ PRINT ELEMENT TABLE ITEMS PER ELEMENT
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.219
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     CAX     
+       1  0.27144E+008
+       2  0.29631E+008
+       3  0.29557E+008
+       4  0.29718E+008
+       5  0.29818E+008
+       6  0.29752E+008
+       7  0.21239E+008
+       8  0.21032E+008
+       9  0.20812E+008
+      10  0.20600E+008
+      11  0.20406E+008
+      12  0.20236E+008
+      13  0.20097E+008
+      14  0.19989E+008
+      15  0.19917E+008
+      16  0.19880E+008
+      17  0.19880E+008
+      18  0.19917E+008
+      19  0.19990E+008
+      20  0.20097E+008
+      21  0.20237E+008
+      22  0.20406E+008
+      23  0.20601E+008
+      24  0.20813E+008
+      25  0.21033E+008
+      26  0.21240E+008
+      27  0.29758E+008
+      28  0.29824E+008
+      29  0.29724E+008
+      30  0.29564E+008
+      31  0.29634E+008
+      32  0.27158E+008
+      33  0.27144E+008
+      34  0.29631E+008
+      35  0.29557E+008
+      36  0.29718E+008
+      37  0.29818E+008
+      38  0.29752E+008
+      39  0.21239E+008
+      40  0.21032E+008
+      41  0.20812E+008
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.219
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     CAX     
+      42  0.20600E+008
+      43  0.20406E+008
+      44  0.20236E+008
+      45  0.20097E+008
+      46  0.19989E+008
+      47  0.19917E+008
+      48  0.19880E+008
+      49  0.19880E+008
+      50  0.19917E+008
+      51  0.19990E+008
+      52  0.20097E+008
+      53  0.20237E+008
+      54  0.20406E+008
+      55  0.20601E+008
+      56  0.20813E+008
+      57  0.21033E+008
+      58  0.21240E+008
+      59  0.29758E+008
+      60  0.29824E+008
+      61  0.29724E+008
+      62  0.29564E+008
+      63  0.29634E+008
+      64  0.27158E+008
+      65  0.25593E+007
+      66 -0.33282E+006
+      67  -40625.     
+      68 -0.12623E+006
+      69 -0.34958E+006
+      70  0.41317E+006
+      71  0.51620E+006
+      72  0.57109E+006
+      73  0.60863E+006
+      74  0.63456E+006
+      75  0.65226E+006
+      76  0.66405E+006
+      77  0.67150E+006
+      78  0.67560E+006
+      79  0.67691E+006
+      80  0.67560E+006
+      81  0.67149E+006
+      82  0.66404E+006
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.219
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     CAX     
+      83  0.65223E+006
+      84  0.63452E+006
+      85  0.60856E+006
+      86  0.57098E+006
+      87  0.51603E+006
+      88  0.41292E+006
+      89 -0.35016E+006
+      90 -0.12679E+006
+      91  -41045.     
+      92 -0.32696E+006
+      93  0.25516E+007
+      94  0.25593E+007
+      95 -0.33282E+006
+      96  -40625.     
+      97 -0.12623E+006
+      98 -0.34958E+006
+      99  0.41317E+006
+     100  0.51620E+006
+     101  0.57109E+006
+     102  0.60863E+006
+     103  0.63456E+006
+     104  0.65226E+006
+     105  0.66405E+006
+     106  0.67150E+006
+     107  0.67560E+006
+     108  0.67691E+006
+     109  0.67560E+006
+     110  0.67149E+006
+     111  0.66404E+006
+     112  0.65223E+006
+     113  0.63452E+006
+     114  0.60856E+006
+     115  0.57098E+006
+     116  0.51603E+006
+     117  0.41292E+006
+     118 -0.35016E+006
+     119 -0.12679E+006
+     120  -41045.     
+     121 -0.32696E+006
+     122  0.25516E+007
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.219
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     CAX     
+
+ MINIMUM VALUES
+ ELEM         89
+ VALUE  -0.35016E+006
+
+ MAXIMUM VALUES
+ ELEM         28
+ VALUE   0.29824E+008
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ PARAMETER STATUS- UY_MID_L  (     55 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_MID_L                        -0.730646762                  SCALAR
+
+ PARAMETER STATUS- UY_MID_R  (     55 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_MID_R                        -0.730646762                  SCALAR
+
+ PARAMETER STATUS- UY_QTR  (     55 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_QTR                          -0.394547605                  SCALAR
+
+ PARAMETER STATUS- UX_TOP  (     55 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UX_TOP                           9.166155730E-002             SCALAR
+
+ PARAMETER STATUS- RY_SUM  (     55 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RY_SUM                            228023873.                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.234
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+
+ CALCULATE PRESTRESS EFFECTS FOR A SUBSEQUENT PRESTRESSED ANALYSIS
+
+ ACEL=    0.0000      9.8100      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.234
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   PRESTRESS EFFECTS CALCULATED. . . . . . . . . .YES
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       1.234   TIME= 10:43:26
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       1.234   TIME= 10:43:26
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       1.234   TIME= 10:43:26
+ Internal nodes from 149 to 382 are created.                             
+ 234 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   AUTOMATIC TIME STEPPING . . . . . . . . . . . .    ON
+      INITIAL NUMBER OF SUBSTEPS . . . . . . . . .    20
+      MAXIMUM NUMBER OF SUBSTEPS . . . . . . . . .   100
+      MINIMUM NUMBER OF SUBSTEPS . . . . . . . . .    10
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      9.8100      0.0000    
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 05_suspension_bridge.mntr                                                                                                                                                                                                                                           
+
+ *** NOTE ***                            CP =       1.234   TIME= 10:43:26
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.23244E+08    0.0000        0.0000     |     0.0000       0.58208E-10  -0.88579E+09
+         0.0000       0.23244E+08    0.0000     |    0.72760E-11    0.0000       0.26450E-06
+         0.0000        0.0000       0.23244E+08 |    0.88579E+09  -0.14901E-06    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.46608E+11  -0.61244E-05    0.0000    
+                                                |   -0.67651E-05   0.22602E+12  -0.58208E-10
+                                                |    0.83819E-08  -0.93132E-08   0.27102E+12
+
+   TOTAL MASS = 0.23244E+08
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.11379E-13    38.108       0.25042E-17
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.12852E+11  -0.44583E-06  -0.82794E-25
+       -0.44583E-06   0.22602E+12   0.21600E-08
+       -0.82794E-25   0.21600E-08   0.23726E+12
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.217560E+08
+     2  0.148802E+07
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 2.328594766E+12 at element 234.                               
+ Minimum = 52046263.3 at element 117.                                    
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+ Time at end of element matrix formulation CP = 1.234375.                
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        2002,    Maximum wavefront =     60
+  Memory allocated for solver              =     1.889 MB
+  Memory required for in-core solution     =     1.834 MB
+  Memory required for out-of-core solution =     1.380 MB
+
+ *** NOTE ***                            CP =       1.250   TIME= 10:43:26
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 5.09792211E+11 at node 70 ROTZ.            
+ Sparse solver minimum pivot= 1559307.08 at node 133 UZ.                 
+ Sparse solver minimum pivot in absolute value= 1559307.08 at node 133   
+ UZ.                                                                     
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.000   0.000000
+        2       122  LINK180       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =  0.500000E-01     TIME INC =  0.500000E-01  NEW TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.50000E-01  UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     2  COMPLETED.    CUM ITER =      2
+ *** TIME =  0.100000         TIME INC =  0.500000E-01  OLD TRIANG MATRIX
+ *** AUTO TIME STEP:  NEXT TIME INC = 0.10000      INCREASED (FACTOR = 2.0000)
+
+ *** LOAD STEP     1   SUBSTEP     3  COMPLETED.    CUM ITER =      3
+ *** TIME =  0.200000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     4  COMPLETED.    CUM ITER =      4
+ *** TIME =  0.300000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     5  COMPLETED.    CUM ITER =      5
+ *** TIME =  0.400000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     6  COMPLETED.    CUM ITER =      6
+ *** TIME =  0.500000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     7  COMPLETED.    CUM ITER =      7
+ *** TIME =  0.600000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     8  COMPLETED.    CUM ITER =      8
+ *** TIME =  0.700000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP     9  COMPLETED.    CUM ITER =      9
+ *** TIME =  0.800000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP    10  COMPLETED.    CUM ITER =     10
+ *** TIME =  0.900000         TIME INC =  0.100000      OLD TRIANG MATRIX
+ *** AUTO STEP TIME:  NEXT TIME INC = 0.10000      UNCHANGED
+
+ *** LOAD STEP     1   SUBSTEP    11  COMPLETED.    CUM ITER =     11
+ *** TIME =   1.00000         TIME INC =  0.100000      OLD TRIANG MATRIX
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        1.938 MB WRITTEN ON ELEMENT SAVED DATA FILE: 05_suspension_bridge.esav
+        0.312 MB WRITTEN ON ASSEMBLED MATRIX FILE: 05_suspension_bridge.full
+        0.688 MB WRITTEN ON RESULTS FILE: 05_suspension_bridge.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.391
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A MODAL ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            CP =       1.391   TIME= 10:43:26
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+
+ INCLUDE PRESTRESS EFFECTS FROM A PREVIOUS ANALYSIS
+
+
+ USE SYM. BLOCK LANCZOS MODE EXTRACTION METHOD
+  EXTRACT   12 MODES
+  NORMALIZE THE MODE SHAPES TO THE MASS MATRIX
+
+
+ NUMBER OF MODES TO EXPAND=    12
+  CALCULATE ELEMENT RESULTS AND NODAL DOF SOLUTION
+
+ ACEL=    0.0000      0.0000      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.391
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .MODAL                
+      EXTRACTION METHOD. . . . . . . . . . . . . .BLOCK LANCZOS
+   PRESTRESS EFFECTS INCLUDED IF AVAILABLE . . . .YES
+   NUMBER OF MODES TO EXTRACT. . . . . . . . . . .    12
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+   NUMBER OF MODES TO EXPAND . . . . . . . . . . .    12
+   ELEMENT RESULTS CALCULATION . . . . . . . . . .ON 
+
+ *** NOTE ***                            CP =       1.391   TIME= 10:43:26
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   THERMAL STRAINS INCLUDED IN THE LOAD VECTOR . .   YES
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+
+
+  BLOCK LANCZOS CALCULATION OF UP TO   12 EIGENVECTORS.
+  NUMBER OF EQUATIONS              =         2060
+  MAXIMUM WAVEFRONT                =           60
+  MAXIMUM MODES STORED             =           12
+  MINIMUM EIGENVALUE               =  0.00000E+00
+  MAXIMUM EIGENVALUE               =  0.10000E+31
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.578
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+ *** FREQUENCIES FROM BLOCK LANCZOS ITERATION ***
+
+  MODE    FREQUENCY (HERTZ)      
+
+
+    1    0.1725376227681    
+    2    0.2282770797798    
+    3    0.2309158867124    
+    4    0.2531890971490    
+    5    0.2632159096101    
+    6    0.3574127508995    
+    7    0.3667222223853    
+    8    0.4190194510694    
+    9    0.4192697889466    
+   10    0.4912485249773    
+   11    0.5282655793636    
+   12    0.5365921299349    
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.016   0.000134
+        2       122  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       117  BEAM188       0.016   0.000134
+        2       122  LINK180       0.000   0.000000
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.672
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  X  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.172538        5.7958        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.228277        4.3806        0.0000        0.000000     0.00000         0.00000         0.00000    
+     3    0.230916        4.3306        0.0000        0.000000     0.00000         0.00000         0.00000    
+     4    0.253189        3.9496        0.0000        0.000000     0.00000         0.00000         0.00000    
+     5    0.263216        3.7992        0.0000        0.000000     0.00000         0.00000         0.00000    
+     6    0.357413        2.7979       -261.44        1.000000     68353.3        0.514489        0.294068E-02
+     7    0.366722        2.7269        0.0000        0.000000     0.00000        0.514489         0.00000    
+     8    0.419019        2.3865        0.0000        0.000000     0.00000        0.514489         0.00000    
+     9    0.419270        2.3851        0.0000        0.000000     0.00000        0.514489         0.00000    
+    10    0.491249        2.0356      -0.43226        0.001653    0.186852        0.514491        0.803870E-08
+    11    0.528266        1.8930       -253.97        0.971428     64503.2         1.00000        0.277504E-02
+    12    0.536592        1.8636        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             132857.                        0.571573E-02
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Y  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.172538        5.7958        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.228277        4.3806      -0.19606E-03    0.000000    0.384381E-07    0.248940E-13    0.165368E-14
+     3    0.230916        4.3306        0.0000        0.000000     0.00000        0.248940E-13     0.00000    
+     4    0.253189        3.9496        0.0000        0.000000     0.00000        0.248940E-13     0.00000    
+     5    0.263216        3.7992        0.0000        0.000000     0.00000        0.248940E-13     0.00000    
+     6    0.357413        2.7979      -0.35176E-02    0.000003    0.123735E-04    0.803844E-11    0.532329E-12
+     7    0.366722        2.7269        0.0000        0.000000     0.00000        0.803844E-11     0.00000    
+     8    0.419019        2.3865        0.0000        0.000000     0.00000        0.803844E-11     0.00000    
+     9    0.419270        2.3851        0.0000        0.000000     0.00000        0.803844E-11     0.00000    
+    10    0.491249        2.0356        1242.6        1.000000    0.154407E+07     1.00000        0.664286E-01
+    11    0.528266        1.8930       0.55667E-01    0.000045    0.309884E-02     1.00000        0.133318E-09
+    12    0.536592        1.8636        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.154407E+07                    0.664286E-01
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Z  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.172538        5.7958        1426.9        1.000000    0.203614E+07    0.365295        0.875982E-01
+     2    0.228277        4.3806        0.0000        0.000000     0.00000        0.365295         0.00000    
+     3    0.230916        4.3306        635.74        0.445530     404166.        0.437805        0.173880E-01
+     4    0.253189        3.9496        523.74        0.367039     274303.        0.487017        0.118010E-01
+     5    0.263216        3.7992        1103.3        0.773221    0.121734E+07    0.705416        0.523724E-01
+     6    0.357413        2.7979        0.0000        0.000000     0.00000        0.705416         0.00000    
+     7    0.366722        2.7269       -5.1501        0.003609     26.5236        0.705421        0.114109E-05
+     8    0.419019        2.3865        0.0000        0.000000     0.00000        0.705421         0.00000    
+     9    0.419270        2.3851       0.35680        0.000250    0.127308        0.705421        0.547702E-08
+    10    0.491249        2.0356        0.0000        0.000000     0.00000        0.705421         0.00000    
+    11    0.528266        1.8930        0.0000        0.000000     0.00000        0.705421         0.00000    
+    12    0.536592        1.8636        1281.4        0.898006    0.164197E+07     1.00000        0.706405E-01
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.557394E+07                    0.239801    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTX DIRECTION
+                                                                                  CUMULATIVE
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION
+
+     1    0.172538        5.7958        38458.        0.615104    0.147899E+10    0.183723    
+     2    0.228277        4.3806        0.0000        0.000000     0.00000        0.183723    
+     3    0.230916        4.3306        47742.        0.763595    0.227926E+10    0.466857    
+     4    0.253189        3.9496        7376.3        0.117979    0.544093E+08    0.473616    
+     5    0.263216        3.7992        18123.        0.289860    0.328430E+09    0.514414    
+     6    0.357413        2.7979        0.0000        0.000000     0.00000        0.514414    
+     7    0.366722        2.7269       -86.011        0.001376     7397.96        0.514415    
+     8    0.419019        2.3865        0.0000        0.000000     0.00000        0.514415    
+     9    0.419270        2.3851        4.8013        0.000077     23.0528        0.514415    
+    10    0.491249        2.0356        0.0000        0.000000     0.00000        0.514415    
+    11    0.528266        1.8930        0.0000        0.000000     0.00000        0.514415    
+    12    0.536592        1.8636        62522.        1.000000    0.390901E+10     1.00000    
+ ----------------------------------------------------------------------------------------------
+   sum                                                            0.805010E+10
+ ----------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTY DIRECTION
+                                                                                  CUMULATIVE
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION
+
+     1    0.172538        5.7958        5134.8        0.043719    0.263663E+08    0.875053E-03
+     2    0.228277        4.3806        0.0000        0.000000     0.00000        0.875053E-03
+     3    0.230916        4.3306       -6038.7        0.051415    0.364663E+08    0.208531E-02
+     4    0.253189        3.9496      -0.11745E+06    1.000000    0.137949E+11    0.459914    
+     5    0.263216        3.7992        52069.        0.443319    0.271113E+10    0.549892    
+     6    0.357413        2.7979        0.0000        0.000000     0.00000        0.549892    
+     7    0.366722        2.7269      -0.10697E+06    0.910750    0.114424E+11    0.929645    
+     8    0.419019        2.3865      -0.50535E-04    0.000000    0.255382E-08    0.929645    
+     9    0.419270        2.3851       -45908.        0.390869    0.210756E+10    0.999592    
+    10    0.491249        2.0356        0.0000        0.000000     0.00000        0.999592    
+    11    0.528266        1.8930        0.0000        0.000000     0.00000        0.999592    
+    12    0.536592        1.8636       -3507.1        0.029860    0.123001E+08     1.00000    
+ ----------------------------------------------------------------------------------------------
+   sum                                                            0.301311E+11
+ ----------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTZ DIRECTION
+                                                                                  CUMULATIVE
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION
+
+     1    0.172538        5.7958        0.0000        0.000000     0.00000         0.00000    
+     2    0.228277        4.3806        0.0000        0.000000     0.00000         0.00000    
+     3    0.230916        4.3306        0.0000        0.000000     0.00000         0.00000    
+     4    0.253189        3.9496        0.0000        0.000000     0.00000         0.00000    
+     5    0.263216        3.7992        0.0000        0.000000     0.00000         0.00000    
+     6    0.357413        2.7979        26673.        0.162895    0.711460E+09    0.258490E-01
+     7    0.366722        2.7269        0.0000        0.000000     0.00000        0.258490E-01
+     8    0.419019        2.3865      -0.39137E-01    0.000000    0.153167E-02    0.258490E-01
+     9    0.419270        2.3851        0.0000        0.000000     0.00000        0.258490E-01
+    10    0.491249        2.0356        15.636        0.000095     244.497        0.258490E-01
+    11    0.528266        1.8930      -0.16374E+06    1.000000    0.268122E+11     1.00000    
+    12    0.536592        1.8636        0.0000        0.000000     0.00000         1.00000    
+ ----------------------------------------------------------------------------------------------
+   sum                                                            0.275237E+11
+ ----------------------------------------------------------------------------------------------
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        1.938 MB WRITTEN ON ELEMENT SAVED DATA FILE: 05_suspension_bridge.esav
+        0.500 MB WRITTEN ON ASSEMBLED MATRIX FILE: 05_suspension_bridge.full
+        0.250 MB WRITTEN ON MODAL MATRIX FILE: 05_suspension_bridge.mode
+        4.625 MB WRITTEN ON RESULTS FILE: 05_suspension_bridge.rst
+
+ FINISH SOLUTION PROCESSING
+
+ RESULTS WRITTEN TO FILE: 05_suspension_bridge.mode
+    TOTAL SIZE =        2.500 MB
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.672
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:26  DEC 31, 2026 CP=      1.703
+
+  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                               
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *DO LOOP ON PARAMETER= MM FROM  1.0000     TO  3.0000     BY  1.0000    
+
+
+ USE LOAD STEP     1  SUBSTEP     1  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY= 0.17254    
+ TITLE=  THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL                         
+
+ *GET  FREQ      FROM  MODE      1  ITEM=FREQ       VALUE= 0.172537623    
+
+ PARAMETER STATUS- FREQ  (     57 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.172537623                  SCALAR
+
+ *ENDDO  INDEX= MM                              
+
+ PARAMETER STATUS- FREQ  (     57 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.228277080                  SCALAR
+
+ PARAMETER STATUS- FREQ  (     57 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.230915887                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.703
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 05_suspension_bridge.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- A N S Y S   S T A T I S T I C S ------------------------+
+
+Release: Release 18.0       Build: 18.0       Update: UP20161219   Platform: WINDOWS x64 
+Date Run: 12/31/2026   Time: 10:43     Process ID: 24488
+Operating System: Windows 10  (Build: 26200)
+
+Processor Model: Intel(R) Core(TM) Ultra 7 270K Plus
+
+Compiler: Intel(R) FORTRAN Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) C/C++ Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) Math Kernel Library Version 11.3.3 Product Build 20160413
+
+Number of machines requested            :    1
+Total number of cores available         :   24
+Number of physical cores available      :   24
+Number of processes requested           :    1
+Number of threads per process requested :    2
+Total number of cores requested         :    2 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: 05_suspension_bridge
+Working Directory: D:\personally_developed_program\ANSYS_skill\tools\_ansys_probe\05_suspension_bridge
+
+Total CPU time for main thread                    :        0.9 seconds
+Total CPU time summed for all threads             :        1.8 seconds
+
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.8 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Eigensolver used                                  :            Block Lanczos
+
+Maximum total memory used                         :       39.0 MB
+Maximum total memory allocated                    :     2112.0 MB
+Total physical memory available                   :         63 GB
+
++------------------ E N D   A N S Y S   S T A T I S T I C S -------------------+
+
+
+ *---------------------------------------------------------------------------*
+ |                                                                           |
+ |                            ANSYS RUN COMPLETED                            |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Ansys Release 18.0          Build 18.0         UP20161219     WINDOWS x64 |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Database Requested(-db)  1024 MB    Scratch Memory Requested      1024 MB |
+ | Maximum Database Used       2 MB    Maximum Scratch Memory Used     37 MB |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ |        CP Time      (sec) =          1.797       Time  =  10:43:26        |
+ |        Elapsed Time (sec) =          5.000       Date  =  12/31/2026      |
+ |                                                                           |
+ *---------------------------------------------------------------------------*

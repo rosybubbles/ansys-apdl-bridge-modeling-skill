@@ -1,0 +1,76 @@
+/BATCH
+! ============================================================================
+! 08_pier_buckling.inp
+! Bridge pier eigen-buckling verification: cantilever BEAM188 column
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X, Y (vertical up), Z
+! Geometry: 30 m tall, 1.2 m x 1.2 m square concrete pier, fixed base, free top.
+! Reference load: 1.0 MN downward at the top. The first buckling load factor
+! should approach the Euler cantilever value pi^2*EI/(4*H^2) ~ 16.34.
+! ============================================================================
+/TITLE, BRIDGE PIER EIGEN-BUCKLING - BEAM188 CANTILEVER
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+H_PIER  = 30.0
+NSEG    = 10
+B_PIER  = 1.2
+H_SEC   = 1.2
+EC      = 3.45E10
+NUC     = 0.20
+RHOC    = 2500.0
+P_REF   = 1.0E6
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3
+SECTYPE,1,BEAM,RECT
+SECDATA,B_PIER,H_SEC
+MP,EX,1,EC
+MP,PRXY,1,NUC
+MP,DENS,1,RHOC
+
+! ---------------------------- 3. Nodes and elements ------------------------
+DX = H_PIER/NSEG
+*DO,II,0,NSEG
+  N, II+1, 0, II*DX, 0
+*ENDDO
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,II,1,NSEG
+  E, II, II+1
+*ENDDO
+
+! ---------------------------- 4. Support and reference load ---------------
+D,1,ALL,0
+F,NSEG+1,FY,-P_REF
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 5. Static prestress pass ---------------------
+! ANSYS 18.0 requires a static solution with PSTRES,ON before eigen-buckling.
+/SOLU
+ANTYPE,STATIC
+PSTRES,ON
+SOLVE
+FINISH
+
+! ---------------------------- 6. Eigen-buckling ----------------------------
+/SOLU
+ANTYPE,BUCKLE
+BUCOPT,LANB,3
+MXPAND,3,,,YES
+SOLVE
+FINISH
+
+/POST1
+SET,1,1
+*GET,BUCK1,MODE,1,FREQ
+SET,1,2
+*GET,BUCK2,MODE,2,FREQ
+*STATUS,BUCK1
+*STATUS,BUCK2
+FINISH
+! End of 08_pier_buckling.inp

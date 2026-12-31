@@ -1,0 +1,22 @@
+# build artefacts
+atlas/node_modules/
+dist/
+tools/_ansys_probe/
+tools/_edge_profile*/
+tools/_dom.html
+tools/_dbg.html
+tools/_smoke.json
+tools/_app_backup.js
+docs/assets/_*.png
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

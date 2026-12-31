@@ -1,0 +1,1315 @@
+
+ ANSYS Multiphysics                                
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *            ANSYS Release 18.0     LEGAL NOTICES             *
+ ***************************************************************
+ *                                                             *
+ * Copyright 2016 SAS IP, Inc.  All rights reserved.           *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of ANSYS, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the ANSYS, Inc. online documentation or the ANSYS, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * ANSYS, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * ANSYS, Inc. is a UL registered                              *
+ * ISO 9001:2008 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the ANSYS, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the ANSYS, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ Release 18.0
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. Products Release 18.0   
+ ANSYS Mechanical Products Release 18.0  
+ ANSYS Autodyn Release 18.0  
+ ANSYS LS-DYNA Release 18.0  
+ ANSYS AIM Release 18.0  
+ ANSYS CFX (includes ANSYS CFD-Post) Release 18.0
+ ANSYS Fluent (includes ANSYS CFD-Post) Release 18.0 
+ ANSYS TurboGrid Release 18.0
+ ANSYS FENSAP-ICE Release 18.0   
+ ANSYS Polyflow (includes ANSYS CFD-Post) Release 18.0   
+ ANSYS Forte Release 18.0
+ ANSYS Chemkin Release 18.0  
+ ANSYS ICEM CFD Release 18.0 
+ ANSYS Aqwa Release 18.0 
+ ANSYS Icepak (includes ANSYS CFD-Post) Release 18.0 
+ AutoCAD Release 18.0
+ ACIS Release 18.0   
+ Catia, Version 4 Release 18.0   
+ Catia, Version 6 Release 18.0   
+ Creo Elements/Direct Modeling Release 18.0  
+ Inventor Release 18.0   
+ JTOpen Release 18.0 
+ NX Release 18.0 
+ Parasolid Release 18.0  
+ Creo Parametric (formerly Pro/ENGINEER) Release 18.0
+ Solid Edge Release 18.0 
+ SolidWorks Release 18.0 
+ ANSYS, Inc. License Manager Release 18.0
+
+
+          *****  ANSYS COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = 03_cable_stayed_bridge                                                                                                                                                                                                                                  
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+
+ RELEASE= Release 18.0         BUILD= 18.0      UP20161219   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=03_cable_stayed_bridge  10:43:17  DEC 31, 2026 CP=      0.109
+
+     1  /BATCH  
+     2  ! ============================================================================  
+     3  ! 03_cable_stayed_bridge.inp
+     4  ! Single-pylon cable-stayed bridge: single-spine verification model 
+     5  ! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified) 
+     6  ! Axes: X = bridge axis, Y = vertical up, Z = transverse
+     7  ! Idealisation: steel I-girder deck (spine), concrete pylon fixed at base,  
+     8  !               4 stay cables per side as LINK180, rigid deck-pylon joint.  
+     9  ! Limitation: one central cable plane cannot capture torsional wind response.   
+    10  !             Use a twin-girder or shell model for torsion / flutter studies.   
+    11  ! ============================================================================  
+    12  /TITLE, SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL  
+    13  /PREP7  
+    14      
+    15  ! ---------------------------- 1. Parameters --------------------------------   
+    16  L_DECK  = 200.0         ! total deck length (m) 
+    17  NDECK   = 20            ! deck elements (10 m each) 
+    18  X_MAX   = 0.5*L_DECK
+    19  H_PYL   = 65.0          ! pylon height above base (m)   
+    20  Y_DECK  = 12.0          ! deck elevation (m)
+    21  H_ANCH1 = 38.0          ! pylon anchor elevations for cable levels 1..4 
+    22  H_ANCH2 = 47.0  
+    23  H_ANCH3 = 56.0  
+    24  H_ANCH4 = 65.0  
+    25  D_CAB   = 0.10          ! cable diameter (m), area = pi*d^2/4   
+    26      
+    27  ! Deck equivalent steel I-section (global vertical bending) 
+    28  B_FL    = 6.0           ! flange width (m)  
+    29  H_DECK  = 3.0           ! deck depth (m)
+    30  T_FL    = 0.05          ! flange thickness (m)  
+    31  T_WEB   = 0.04          ! web thickness (m) 
+    32      
+    33  ! Pylon section (concrete)  
+    34  B_PYL   = 4.0   
+    35  H_PYL_S = 3.0   
+    36      
+    37  E_STEEL = 2.10E11   
+    38  NU_S    = 0.30  
+    39  RHO_S   = 7850.0
+    40  E_CAB   = 1.95E11   
+    41  NU_CAB  = 0.30  
+    42  RHO_CAB = 7850.0
+    43  E_CONC  = 3.45E10   
+    44  NU_C    = 0.20  
+    45  RHO_C   = 2500.0
+    46  GRAV    = 9.81  
+    47      
+    48  ! ---------------------------- 2. Attributes --------------------------------   
+    49  ET,1,BEAM188
+    50  KEYOPT,1,3,3
+    51  SECTYPE,1,BEAM,I
+    52  SECDATA,B_FL,B_FL,H_DECK,T_FL,T_FL,T_WEB
+    53  SECTYPE,2,BEAM,RECT 
+    54  SECDATA,B_PYL,H_PYL_S   
+    55  ET,2,LINK180
+    56  R,10,0.25*3.141592653589793*D_CAB*D_CAB 
+    57      
+    58  MP,EX,1,E_STEEL 
+    59  MP,PRXY,1,NU_S  
+    60  MP,DENS,1,RHO_S 
+    61  MP,EX,2,E_CAB   
+    62  MP,PRXY,2,NU_CAB
+    63  MP,DENS,2,RHO_CAB   
+    64  MP,EX,3,E_CONC  
+    65  MP,PRXY,3,NU_C  
+    66  MP,DENS,3,RHO_C 
+    67      
+    68  ! ---------------------------- 3. Deck nodes --------------------------------   
+    69  ! Nodes 1..21: x = -100, -90, ..., 0, ..., +100 at y = Y_DECK, z = 0.   
+    70  DX = L_DECK/NDECK   
+    71  *DO,SS,0,NDECK  
+    72    N, SS+1, -X_MAX + SS*DX, Y_DECK, 0
+    73  *ENDDO  
+    74      
+    75  ! ---------------------------- 4. Pylon nodes -------------------------------   
+    76  ! Node 11 (x=0, y=Y_DECK) is shared by deck and pylon -> rigid joint.   
+    77  ! Node 22 = base; 23 = intermediate; 24..27 = cable anchors at levels 1..4. 
+    78  N,22, 0, 0,     0   
+    79  N,23, 0, 26.0,  0   
+    80  N,24, 0, H_ANCH1, 0 
+    81  N,25, 0, H_ANCH2, 0 
+    82  N,26, 0, H_ANCH3, 0 
+    83  N,27, 0, H_ANCH4, 0 
+    84      
+    85  ! ---------------------------- 5. Deck elements -----------------------------   
+    86  TYPE,1  
+    87  MAT,1   
+    88  SECNUM,1
+    89  *DO,SS,1,NDECK  
+    90    E, SS, SS+1   
+    91  *ENDDO  
+    92      
+    93  ! ---------------------------- 6. Pylon elements ----------------------------   
+    94  MAT,3   
+    95  SECNUM,2
+    96  E, 22, 11   
+    97  E, 11, 23   
+    98  E, 23, 24   
+    99  E, 24, 25   
+   100  E, 25, 26   
+   101  E, 26, 27   
+   102      
+   103  ! ---------------------------- 7. Stay cables -------------------------------   
+   104  ! Cable level LV anchors at deck x = +/- (20*LV), pylon node 23+LV. 
+   105  TYPE,2  
+   106  MAT,2   
+   107  REAL,10 
+   108  *DO,SD,-1,1,2   
+   109    *DO,LV,1,4
+   110      NDECK_A = 11 + SD*2*LV  
+   111      NPYL_A  = 23 + LV   
+   112      E, NPYL_A, NDECK_A  
+   113    *ENDDO
+   114  *ENDDO  
+   115      
+   116  ! ---------------------------- 8. Supports -----------------------------------  
+   117  ! Pylon base fixed. Abutments: vertical and transverse support; one longitudinal.   
+   118  D,22,ALL,0  
+   119  D,1,UY,0
+   120  D,1,UZ,0
+   121  D,1,UX,0
+   122  D,21,UY,0   
+   123  D,21,UZ,0   
+   124      
+   125  ALLSEL,ALL  
+   126  FINISH  
+   127      
+   128  ! ---------------------------- 9. Static solution ---------------------------   
+   129  /SOLU   
+   130  ANTYPE,STATIC   
+   131  ACEL,0,GRAV,0   
+   132  SOLVE   
+   133  FINISH  
+   134      
+   135  /POST1  
+   136  SET,LAST
+   137  *GET,UY_X50,NODE,6,U,Y          ! deck at x = -50 m 
+   138  *GET,UY_X80,NODE,3,U,Y          ! deck at x = -80 m 
+   139  *GET,UX_TOP,NODE,27,U,X         ! pylon top longitudinal movement   
+   140  *GET,RFY_PYL,NODE,22,RF,FY      ! pylon base vertical reaction  
+   141  ! Sum abutment vertical reactions.  
+   142  *GET,RFY_L,NODE,1,RF,FY 
+   143  *GET,RFY_R,NODE,21,RF,FY
+   144  ! Optional cable-force table (LINK180 SMISC item 1); list with PRETAB.  
+   145  ETABLE,CAX,SMISC,1  
+   146  ESEL,S,ENAME,,180   
+   147  PRETAB,CAX  
+   148  ALLSEL,ALL  
+   149  ETABLE,EVOL,VOLU
+   150  SSUM
+   151  *GET,TVOL,SSUM,0,ITEM,EVOL  
+   152  *STATUS,UY_X50  
+   153  *STATUS,UY_X80  
+   154  *STATUS,UX_TOP  
+   155  *STATUS,RFY_PYL 
+   156  *STATUS,TVOL
+   157  FINISH  
+   158      
+   159  ! ---------------------------- 10. Modal solution ---------------------------   
+   160  /SOLU   
+   161  ANTYPE,MODAL
+   162  MODOPT,LANB,20  
+   163  MXPAND,20,,,YES 
+   164  ACEL,0,0,0  
+   165  SOLVE   
+   166  FINISH  
+   167      
+   168  /POST1  
+   169  *DO,MM,1,3  
+   170    SET,1,MM  
+   171    *GET,FREQ,MODE,MM,FREQ
+   172    *STATUS,FREQ  
+   173  *ENDDO  
+   174  FINISH  
+   175  ! End of 03_cable_stayed_bridge.inp 
+
+ RUN SETUP PROCEDURE FROM FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.125
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+          ***** ANSYS ANALYSIS DEFINITION (PREP7) *****
+
+ PARAMETER L_DECK =     200.0000000    
+
+ PARAMETER NDECK =     20.00000000    
+
+ PARAMETER X_MAX =     100.0000000    
+
+ PARAMETER H_PYL =     65.00000000    
+
+ PARAMETER Y_DECK =     12.00000000    
+
+ PARAMETER H_ANCH1 =     38.00000000    
+
+ PARAMETER H_ANCH2 =     47.00000000    
+
+ PARAMETER H_ANCH3 =     56.00000000    
+
+ PARAMETER H_ANCH4 =     65.00000000    
+
+ PARAMETER D_CAB =    0.1000000000    
+
+ PARAMETER B_FL =     6.000000000    
+
+ PARAMETER H_DECK =     3.000000000    
+
+ PARAMETER T_FL =    0.5000000000E-01
+
+ PARAMETER T_WEB =    0.4000000000E-01
+
+ PARAMETER B_PYL =     4.000000000    
+
+ PARAMETER H_PYL_S =     3.000000000    
+
+ PARAMETER E_STEEL =    0.2100000000E+12
+
+ PARAMETER NU_S =    0.3000000000    
+
+ PARAMETER RHO_S =     7850.000000    
+
+ PARAMETER E_CAB =    0.1950000000E+12
+
+ PARAMETER NU_CAB =    0.3000000000    
+
+ PARAMETER RHO_CAB =     7850.000000    
+
+ PARAMETER E_CONC =    0.3450000000E+11
+
+ PARAMETER NU_C =    0.2000000000    
+
+ PARAMETER RHO_C =     2500.000000    
+
+ PARAMETER GRAV =     9.810000000    
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+                                   
+   INPUT SECTION ID NUMBER                1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         I Section       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         1
+   BEAM SECTION TYPE IS:     I Section       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.71600    
+    Iyy                  =  1.3868    
+    Iyz                  = 0.17764E-14
+    Izz                  =  1.8000    
+    Warping Constant     =  3.9146    
+    Torsion Constant     = 0.56918E-03
+    Centroid Y           = 0.15118E-14
+    Centroid Z           =  1.5000    
+    Shear Center Y       = 0.72986E-12
+    Shear Center Z       =  1.5000    
+    Shear Correction-yy  = 0.71277    
+    Shear Correction-yz  =-0.14592E-11
+    Shear Correction-zz  = 0.13491    
+                 
+    Beam Section is offset to CENTROID of cross section
+                                   
+   INPUT SECTION ID NUMBER                2
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         2
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 =  12.000    
+    Iyy                  =  9.0000    
+    Iyz                  =-0.11102E-15
+    Izz                  =  16.000    
+    Warping Constant     =  1.0633    
+    Torsion Constant     =  19.791    
+    Centroid Y           =-0.27756E-16
+    Centroid Z           =-0.27756E-16
+    Shear Center Y       = 0.46259E-17
+    Shear Center Z       =-0.36906E-15
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.49466E-15
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+
+ ELEMENT TYPE       2 IS LINK180      3-D SPAR                    
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ REAL CONSTANT SET      10  ITEMS   1 TO   6
+   0.78540E-02   0.0000       0.0000       0.0000       0.0000       0.0000    
+
+ MATERIAL         1     EX   =  0.2100000E+12  
+
+ MATERIAL         1     PRXY =  0.3000000      
+
+ MATERIAL         1     DENS =   7850.000      
+
+ MATERIAL         2     EX   =  0.1950000E+12  
+
+ MATERIAL         2     PRXY =  0.3000000      
+
+ MATERIAL         2     DENS =   7850.000      
+
+ MATERIAL         3     EX   =  0.3450000E+11  
+
+ MATERIAL         3     PRXY =  0.2000000      
+
+ MATERIAL         3     DENS =   2500.000      
+
+ PARAMETER DX =     10.00000000    
+
+ *DO LOOP ON PARAMETER= SS FROM  0.0000     TO  20.000     BY  1.0000    
+
+ NODE         1  KCS=      0  X,Y,Z= -100.00       12.000       0.0000     
+
+ *ENDDO  INDEX= SS                              
+
+ NODE        22  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ NODE        23  KCS=      0  X,Y,Z=  0.0000       26.000       0.0000     
+
+ NODE        24  KCS=      0  X,Y,Z=  0.0000       38.000       0.0000     
+
+ NODE        25  KCS=      0  X,Y,Z=  0.0000       47.000       0.0000     
+
+ NODE        26  KCS=      0  X,Y,Z=  0.0000       56.000       0.0000     
+
+ NODE        27  KCS=      0  X,Y,Z=  0.0000       65.000       0.0000     
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= SS FROM  1.0000     TO  20.000     BY  1.0000    
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= SS                              
+
+ MATERIAL NUMBER SET TO         3
+
+ SECTION ID NUMBER=        2
+
+ ELEMENT     21      22     11      0
+
+ ELEMENT     22      11     23      0
+
+ ELEMENT     23      23     24      0
+
+ ELEMENT     24      24     25      0
+
+ ELEMENT     25      25     26      0
+
+ ELEMENT     26      26     27      0
+
+ ELEMENT TYPE SET TO         2
+
+ MATERIAL NUMBER SET TO         2
+
+ REAL CONSTANT NUMBER=       10
+
+ *DO LOOP ON PARAMETER= SD FROM -1.0000     TO  1.0000     BY  2.0000    
+
+ *DO LOOP ON PARAMETER= LV FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NDECK_A =     9.000000000    
+
+ PARAMETER NPYL_A =     24.00000000    
+
+ ELEMENT     27      24      9
+
+ *ENDDO  INDEX= LV                              
+
+ *ENDDO  INDEX= SD                              
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           22 TO          22 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           21 TO          21 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES           21 TO          21 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.141
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ ACEL=    0.0000      9.8100      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.141
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:17
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:17
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:17
+ Internal nodes from 28 to 79 are created.                               
+ 52 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      9.8100      0.0000    
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 03_cable_stayed_bridge.mntr                                                                                                                                                                                                                                         
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:17
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.31057E+07    0.0000        0.0000     |     0.0000        0.0000      -0.77926E+08
+         0.0000       0.31057E+07    0.0000     |     0.0000        0.0000       0.93132E-09
+         0.0000        0.0000       0.31057E+07 |    0.77926E+08   0.93132E-09    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.29561E+10  -0.74506E-08  -0.18041E-10
+                                                |   -0.44703E-07   0.37936E+10  -0.27889E-08
+                                                |   -0.18041E-10  -0.27889E-08   0.67424E+10
+
+   TOTAL MASS = 0.31057E+07
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.29987E-15    25.091        0.0000    
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.10008E+10  -0.30819E-07  -0.18041E-10
+       -0.30819E-07   0.37936E+10  -0.27889E-08
+       -0.18041E-10  -0.27889E-08   0.47872E+10
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.307412E+07
+     2   31606.3    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.081561737E+12 at element 26.                                
+ Minimum = 11091384.4 at element 34.                                     
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.140625.                
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         463,    Maximum wavefront =     66
+  Memory allocated for solver              =     0.470 MB
+  Memory required for in-core solution     =     0.455 MB
+  Memory required for out-of-core solution =     0.347 MB
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:17
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 3.581142203E+11 at node 25 ROTZ.           
+ Sparse solver minimum pivot= 1149299.34 at node 19 ROTX.                
+ Sparse solver minimum pivot in absolute value= 1149299.34 at node 19    
+ ROTX.                                                                   
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.125 MB WRITTEN ON ASSEMBLED MATRIX FILE: 03_cable_stayed_bridge.full
+        0.438 MB WRITTEN ON RESULTS FILE: 03_cable_stayed_bridge.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.156
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.156
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:17
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                         
+
+ *GET  UY_X50    FROM  NODE      6  ITEM=U    Y     VALUE=-0.535559236E-01
+
+ *GET  UY_X80    FROM  NODE      3  ITEM=U    Y     VALUE=-0.394646377E-01
+
+ *GET  UX_TOP    FROM  NODE     27  ITEM=U    X     VALUE=-0.940035984E-03
+
+ *GET  RFY_PYL   FROM  NODE      22  ITEM=RF   FY    VALUE=  27110016.2     
+
+ *GET  RFY_L     FROM  NODE       1  ITEM=RF   FY    VALUE=  1683851.37     
+
+ *GET  RFY_R     FROM  NODE      21  ITEM=RF   FY    VALUE=  1673307.53     
+
+ STORE CAX      FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ SELECT       FOR ITEM=ENAM COMPONENT=    
+  IN RANGE       180 TO        180 STEP          1
+
+          8  ELEMENTS (OF         34  DEFINED) SELECTED BY  ESEL  COMMAND.
+
+ PRINT ELEMENT TABLE ITEMS PER ELEMENT
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.188
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     CAX     
+      27  0.59968E+006
+      28  0.80024E+006
+      29  0.64057E+006
+      30  0.31682E+006
+      31  0.59496E+006
+      32  0.80013E+006
+      33  0.64506E+006
+      34  0.32554E+006
+
+ MINIMUM VALUES
+ ELEM         30
+ VALUE   0.31682E+006
+
+ MAXIMUM VALUES
+ ELEM         28
+ VALUE   0.80024E+006
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ STORE EVOL     FROM ITEM=VOLU  FOR ALL SELECTED ELEMENTS
+
+ SUM ALL THE ACTIVE ENTRIES IN THE ELEMENT TABLE 
+
+ TABLE LABEL     TOTAL
+ CAX      -0.887412E+08
+ EVOL       927.226    
+
+ *GET  TVOL      FROM  SSUM  ITEM=ITEM EVOL      VALUE=  927.226278    
+
+ PARAMETER STATUS- UY_X50  (     41 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_X50                          -5.355592357E-002             SCALAR
+
+ PARAMETER STATUS- UY_X80  (     41 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_X80                          -3.946463772E-002             SCALAR
+
+ PARAMETER STATUS- UX_TOP  (     41 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UX_TOP                          -9.400359844E-004             SCALAR
+
+ PARAMETER STATUS- RFY_PYL  (     41 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RFY_PYL                           27110016.2                  SCALAR
+
+ PARAMETER STATUS- TVOL  (     41 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ TVOL                              927.226278                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.188
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A MODAL ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:17
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+
+ USE SYM. BLOCK LANCZOS MODE EXTRACTION METHOD
+  EXTRACT   20 MODES
+  NORMALIZE THE MODE SHAPES TO THE MASS MATRIX
+
+
+ NUMBER OF MODES TO EXPAND=    20
+  CALCULATE ELEMENT RESULTS AND NODAL DOF SOLUTION
+
+ ACEL=    0.0000      0.0000      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.188
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .MODAL                
+      EXTRACTION METHOD. . . . . . . . . . . . . .BLOCK LANCZOS
+   NUMBER OF MODES TO EXTRACT. . . . . . . . . . .    20
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+   NUMBER OF MODES TO EXPAND . . . . . . . . . . .    20
+   ELEMENT RESULTS CALCULATION . . . . . . . . . .ON 
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:17
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:17
+ Internal nodes from 28 to 79 are created.                               
+ 52 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   THERMAL STRAINS INCLUDED IN THE LOAD VECTOR . .   YES
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.31057E+07    0.0000        0.0000     |     0.0000        0.0000      -0.77926E+08
+         0.0000       0.31057E+07    0.0000     |     0.0000        0.0000       0.93132E-09
+         0.0000        0.0000       0.31057E+07 |    0.77926E+08   0.93132E-09    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.29561E+10  -0.74506E-08  -0.18041E-10
+                                                |    0.14901E-07   0.37936E+10  -0.27889E-08
+                                                |   -0.18041E-10  -0.27889E-08   0.67424E+10
+
+   TOTAL MASS = 0.31057E+07
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.29987E-15    25.091        0.0000    
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.10008E+10  -0.30819E-07  -0.18041E-10
+       -0.30819E-07   0.37936E+10  -0.27889E-08
+       -0.18041E-10  -0.27889E-08   0.47872E+10
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.307412E+07
+     2   31606.3    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.081561737E+12 at element 26.                                
+ Minimum = 11091384.4 at element 34.                                     
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.1875.                  
+
+  BLOCK LANCZOS CALCULATION OF UP TO   20 EIGENVECTORS.
+  NUMBER OF EQUATIONS              =          463
+  MAXIMUM WAVEFRONT                =           66
+  MAXIMUM MODES STORED             =           20
+  MINIMUM EIGENVALUE               =  0.00000E+00
+  MAXIMUM EIGENVALUE               =  0.10000E+31
+
+  Memory allocated for solver =          15.259 MB
+  Memory required for in-core =           0.160 MB
+  Memory required for out-of-core =       0.080 MB
+
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:17
+ The Block Lanczos solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.219
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+ *** FREQUENCIES FROM BLOCK LANCZOS ITERATION ***
+
+  MODE    FREQUENCY (HERTZ)      
+
+
+    1    0.1071661240591    
+    2    0.1071700721126    
+    3    0.3214899069811    
+    4    0.3215102336430    
+    5    0.4218620784081    
+    6    0.5358509710534    
+    7    0.5358598707936    
+    8    0.7501914654485    
+    9    0.7501968077089    
+   10    0.9645543815997    
+   11    0.9645662468029    
+   12     1.178992977189    
+   13     1.179010830475    
+   14     1.212486874959    
+   15     1.347925589777    
+   16     1.393618151606    
+   17     1.393643200023    
+   18     1.608615476187    
+   19     1.608671119282    
+   20     1.633704276244    
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        26  BEAM188       0.000   0.000000
+        2         8  LINK180       0.000   0.000000
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.250
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  X  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.107170        9.3310        0.0000        0.000000     0.00000         0.00000         0.00000    
+     3    0.321490        3.1105        0.0000        0.000000     0.00000         0.00000         0.00000    
+     4    0.321510        3.1103        0.0000        0.000000     0.00000         0.00000         0.00000    
+     5    0.421862        2.3704        0.0000        0.000000     0.00000         0.00000         0.00000    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     7    0.535860        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     8    0.750191        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+     9    0.750197        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+    10    0.964554        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    11    0.964566        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    12     1.17899       0.84818        0.0000        0.000000     0.00000         0.00000         0.00000    
+    13     1.17901       0.84817        0.0000        0.000000     0.00000         0.00000         0.00000    
+    14     1.21249       0.82475        990.95        1.000000     981976.         1.00000        0.316182    
+    15     1.34793       0.74188        0.0000        0.000000     0.00000         1.00000         0.00000    
+    16     1.39362       0.71756        0.0000        0.000000     0.00000         1.00000         0.00000    
+    17     1.39364       0.71754        0.0000        0.000000     0.00000         1.00000         0.00000    
+    18     1.60862       0.62165        0.0000        0.000000     0.00000         1.00000         0.00000    
+    19     1.60867       0.62163        0.0000        0.000000     0.00000         1.00000         0.00000    
+    20     1.63370       0.61211        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             981976.                        0.316182    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Y  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.107170        9.3310        0.0000        0.000000     0.00000         0.00000         0.00000    
+     3    0.321490        3.1105        0.0000        0.000000     0.00000         0.00000         0.00000    
+     4    0.321510        3.1103        0.0000        0.000000     0.00000         0.00000         0.00000    
+     5    0.421862        2.3704        0.0000        0.000000     0.00000         0.00000         0.00000    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     7    0.535860        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     8    0.750191        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+     9    0.750197        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+    10    0.964554        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    11    0.964566        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    12     1.17899       0.84818        0.0000        0.000000     0.00000         0.00000         0.00000    
+    13     1.17901       0.84817        0.0000        0.000000     0.00000         0.00000         0.00000    
+    14     1.21249       0.82475        8.1885        1.000000     67.0509         1.00000        0.215894E-04
+    15     1.34793       0.74188        0.0000        0.000000     0.00000         1.00000         0.00000    
+    16     1.39362       0.71756        0.0000        0.000000     0.00000         1.00000         0.00000    
+    17     1.39364       0.71754        0.0000        0.000000     0.00000         1.00000         0.00000    
+    18     1.60862       0.62165        0.0000        0.000000     0.00000         1.00000         0.00000    
+    19     1.60867       0.62163        0.0000        0.000000     0.00000         1.00000         0.00000    
+    20     1.63370       0.61211        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             67.0509                        0.215894E-04
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Z  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        2.1501        0.001854     4.62295        0.202768E-05    0.148852E-05
+     2    0.107170        9.3310        0.0000        0.000000     0.00000        0.202768E-05     0.00000    
+     3    0.321490        3.1105       -13.809        0.011907     190.697        0.856696E-04    0.614017E-04
+     4    0.321510        3.1103        0.0000        0.000000     0.00000        0.856696E-04     0.00000    
+     5    0.421862        2.3704        1159.8        1.000000    0.134505E+07    0.590043        0.433089    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000        0.590043         0.00000    
+     7    0.535860        1.8662       -14.312        0.012341     204.836        0.590133        0.659543E-04
+     8    0.750191        1.3330        4.7323        0.004080     22.3947        0.590142        0.721078E-05
+     9    0.750197        1.3330        0.0000        0.000000     0.00000        0.590142         0.00000    
+    10    0.964554        1.0367       -2.0940        0.001806     4.38486        0.590144        0.141186E-05
+    11    0.964566        1.0367        0.0000        0.000000     0.00000        0.590144         0.00000    
+    12     1.17899       0.84818       0.24579        0.000212    0.604148E-01    0.590144        0.194527E-07
+    13     1.17901       0.84817        0.0000        0.000000     0.00000        0.590144         0.00000    
+    14     1.21249       0.82475        0.0000        0.000000     0.00000        0.590144         0.00000    
+    15     1.34793       0.74188        0.0000        0.000000     0.00000        0.590144         0.00000    
+    16     1.39362       0.71756        2.2827        0.001968     5.21091        0.590147        0.167784E-05
+    17     1.39364       0.71754        0.0000        0.000000     0.00000        0.590147         0.00000    
+    18     1.60862       0.62165       -31.231        0.026929     975.364        0.590575        0.314053E-03
+    19     1.60867       0.62163        0.0000        0.000000     0.00000        0.590575         0.00000    
+    20     1.63370       0.61211        966.16        0.833062     933457.         1.00000        0.300560    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.227992E+07                    0.734102    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTX DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        2106.1        0.040017    0.443553E+07    0.154407E-02    0.150046E-02
+     2    0.107170        9.3310        0.0000        0.000000     0.00000        0.154407E-02     0.00000    
+     3    0.321490        3.1105       -1281.5        0.024349    0.164216E+07    0.211573E-02    0.555513E-03
+     4    0.321510        3.1103        0.0000        0.000000     0.00000        0.211573E-02     0.00000    
+     5    0.421862        2.3704        52630.        1.000000    0.276990E+10    0.966359        0.937009    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000        0.966359         0.00000    
+     7    0.535860        1.8662       -275.49        0.005235     75895.9        0.966385        0.256742E-04
+     8    0.750191        1.3330       -29.530        0.000561     872.035        0.966385        0.294994E-06
+     9    0.750197        1.3330        0.0000        0.000000     0.00000        0.966385         0.00000    
+    10    0.964554        1.0367        65.865        0.001251     4338.25        0.966387        0.146755E-05
+    11    0.964566        1.0367        0.0000        0.000000     0.00000        0.966387         0.00000    
+    12     1.17899       0.84818       -78.599        0.001493     6177.82        0.966389        0.208985E-05
+    13     1.17901       0.84817        0.0000        0.000000     0.00000        0.966389         0.00000    
+    14     1.21249       0.82475        0.0000        0.000000     0.00000        0.966389         0.00000    
+    15     1.34793       0.74188        0.0000        0.000000     0.00000        0.966389         0.00000    
+    16     1.39362       0.71756        97.279        0.001848     9463.29        0.966392        0.320126E-05
+    17     1.39364       0.71754        0.0000        0.000000     0.00000        0.966392         0.00000    
+    18     1.60862       0.62165       -385.86        0.007332     148885.        0.966444        0.503652E-04
+    19     1.60867       0.62163        0.0000        0.000000     0.00000        0.966444         0.00000    
+    20     1.63370       0.61211        9818.0        0.186548    0.963931E+08     1.00000        0.326081E-01
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.287262E+10                    0.971756    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTY DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.107170        9.3310        0.0000        0.000000     0.00000         0.00000         0.00000    
+     3    0.321490        3.1105        0.0000        0.000000     0.00000         0.00000         0.00000    
+     4    0.321510        3.1103        0.0000        0.000000     0.00000         0.00000         0.00000    
+     5    0.421862        2.3704        0.0000        0.000000     0.00000         0.00000         0.00000    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     7    0.535860        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     8    0.750191        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+     9    0.750197        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+    10    0.964554        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    11    0.964566        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    12     1.17899       0.84818        0.0000        0.000000     0.00000         0.00000         0.00000    
+    13     1.17901       0.84817        0.0000        0.000000     0.00000         0.00000         0.00000    
+    14     1.21249       0.82475        0.0000        0.000000     0.00000         0.00000         0.00000    
+    15     1.34793       0.74188       -49353.        1.000000    0.243573E+10     1.00000        0.642063    
+    16     1.39362       0.71756        0.0000        0.000000     0.00000         1.00000         0.00000    
+    17     1.39364       0.71754        0.0000        0.000000     0.00000         1.00000         0.00000    
+    18     1.60862       0.62165        0.0000        0.000000     0.00000         1.00000         0.00000    
+    19     1.60867       0.62163        0.0000        0.000000     0.00000         1.00000         0.00000    
+    20     1.63370       0.61211        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.243573E+10                    0.642063    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTZ DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1    0.107166        9.3313        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2    0.107170        9.3310        0.0000        0.000000     0.00000         0.00000         0.00000    
+     3    0.321490        3.1105        0.0000        0.000000     0.00000         0.00000         0.00000    
+     4    0.321510        3.1103        0.0000        0.000000     0.00000         0.00000         0.00000    
+     5    0.421862        2.3704        0.0000        0.000000     0.00000         0.00000         0.00000    
+     6    0.535851        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     7    0.535860        1.8662        0.0000        0.000000     0.00000         0.00000         0.00000    
+     8    0.750191        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+     9    0.750197        1.3330        0.0000        0.000000     0.00000         0.00000         0.00000    
+    10    0.964554        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    11    0.964566        1.0367        0.0000        0.000000     0.00000         0.00000         0.00000    
+    12     1.17899       0.84818        0.0000        0.000000     0.00000         0.00000         0.00000    
+    13     1.17901       0.84817        0.0000        0.000000     0.00000         0.00000         0.00000    
+    14     1.21249       0.82475       -71843.        1.000000    0.516141E+10     1.00000        0.765512    
+    15     1.34793       0.74188        0.0000        0.000000     0.00000         1.00000         0.00000    
+    16     1.39362       0.71756        0.0000        0.000000     0.00000         1.00000         0.00000    
+    17     1.39364       0.71754        0.0000        0.000000     0.00000         1.00000         0.00000    
+    18     1.60862       0.62165        0.0000        0.000000     0.00000         1.00000         0.00000    
+    19     1.60867       0.62163        0.0000        0.000000     0.00000         1.00000         0.00000    
+    20     1.63370       0.61211        0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.516141E+10                    0.765512    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.125 MB WRITTEN ON ASSEMBLED MATRIX FILE: 03_cable_stayed_bridge.full
+        0.125 MB WRITTEN ON MODAL MATRIX FILE: 03_cable_stayed_bridge.mode
+        2.250 MB WRITTEN ON RESULTS FILE: 03_cable_stayed_bridge.rst
+
+ FINISH SOLUTION PROCESSING
+
+ RESULTS WRITTEN TO FILE: 03_cable_stayed_bridge.mode
+    TOTAL SIZE =        1.250 MB
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.281
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:17  DEC 31, 2026 CP=      0.281
+
+  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                               
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *DO LOOP ON PARAMETER= MM FROM  1.0000     TO  3.0000     BY  1.0000    
+
+
+ USE LOAD STEP     1  SUBSTEP     1  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY= 0.10717    
+ TITLE=  SINGLE-PYLON CABLE-STAYED BRIDGE - SPINE MODEL                         
+
+ *GET  FREQ      FROM  MODE      1  ITEM=FREQ       VALUE= 0.107166124    
+
+ PARAMETER STATUS- FREQ  (     43 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.107166124                  SCALAR
+
+ *ENDDO  INDEX= MM                              
+
+ PARAMETER STATUS- FREQ  (     43 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.107170072                  SCALAR
+
+ PARAMETER STATUS- FREQ  (     43 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FREQ                             0.321489907                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.281
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 03_cable_stayed_bridge.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- A N S Y S   S T A T I S T I C S ------------------------+
+
+Release: Release 18.0       Build: 18.0       Update: UP20161219   Platform: WINDOWS x64 
+Date Run: 12/31/2026   Time: 10:43     Process ID: 30212
+Operating System: Windows 10  (Build: 26200)
+
+Processor Model: Intel(R) Core(TM) Ultra 7 270K Plus
+
+Compiler: Intel(R) FORTRAN Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) C/C++ Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) Math Kernel Library Version 11.3.3 Product Build 20160413
+
+Number of machines requested            :    1
+Total number of cores available         :   24
+Number of physical cores available      :   24
+Number of processes requested           :    1
+Number of threads per process requested :    2
+Total number of cores requested         :    2 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: 03_cable_stayed_bridge
+Working Directory: D:\personally_developed_program\ANSYS_skill\tools\_ansys_probe\03_cable_stayed_bridge
+
+Total CPU time for main thread                    :        0.2 seconds
+Total CPU time summed for all threads             :        0.6 seconds
+
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.1 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Eigensolver used                                  :            Block Lanczos
+
+Maximum total memory used                         :       24.0 MB
+Maximum total memory allocated                    :     2112.0 MB
+Total physical memory available                   :         63 GB
+
++------------------ E N D   A N S Y S   S T A T I S T I C S -------------------+
+
+
+ *---------------------------------------------------------------------------*
+ |                                                                           |
+ |                            ANSYS RUN COMPLETED                            |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Ansys Release 18.0          Build 18.0         UP20161219     WINDOWS x64 |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Database Requested(-db)  1024 MB    Scratch Memory Requested      1024 MB |
+ | Maximum Database Used       1 MB    Maximum Scratch Memory Used     23 MB |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ |        CP Time      (sec) =          0.625       Time  =  10:43:18        |
+ |        Elapsed Time (sec) =          5.000       Date  =  12/31/2026      |
+ |                                                                           |
+ *---------------------------------------------------------------------------*

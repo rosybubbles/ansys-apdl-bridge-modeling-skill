@@ -1,0 +1,22 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:39",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\09_moving_load_influence.inp",
+  "sha256": "ce56b2d3626685cb397ce7f73cd51d4d70e3c7715fad9aa0f408f626e8dc06c8",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "09_moving_load_influence",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {},
+    "error_samples": []
+  },
+  "status": "verified"
+}

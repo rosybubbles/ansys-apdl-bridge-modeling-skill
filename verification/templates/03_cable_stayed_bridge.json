@@ -1,0 +1,43 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:14",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\03_cable_stayed_bridge.inp",
+  "sha256": "bd7f071b06bf4125d80df7a0af4a96ec1bec143d865c9600ab3bf09e1d4c40f2",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "03_cable_stayed_bridge",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_X50": [
+        "-5.355592357E-002"
+      ],
+      "UY_X80": [
+        "-3.946463772E-002"
+      ],
+      "UX_TOP": [
+        "-9.400359844E-004"
+      ],
+      "RFY_PYL": [
+        "27110016.2"
+      ],
+      "TVOL": [
+        "927.226278"
+      ],
+      "FREQ": [
+        "0.107166124",
+        "0.107170072",
+        "0.321489907"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

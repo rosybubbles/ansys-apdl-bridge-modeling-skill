@@ -1,0 +1,40 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:10",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\02_continuous_box_girder_shell.inp",
+  "sha256": "3116a284e9d17dc8ccf83bd76465ec1bac1e15f833075c44ef62cf8291316a74",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "02_continuous_box_girder_shell",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_MID": [
+        "-3.395468427E-003"
+      ],
+      "UX_MID": [
+        "2.178125361E-006"
+      ],
+      "RY_SUM": [
+        "17669772.0"
+      ],
+      "TVOL": [
+        "720.480001"
+      ],
+      "FREQ": [
+        "5.75708563",
+        "8.01737758",
+        "9.53500982"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

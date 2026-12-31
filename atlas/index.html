@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APDL Bridge Atlas</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app" data-lang="en">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <path d="M2 24h28M6 24V10M26 24V10M6 10c3-6 7-6 10 0s7 6 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="6" cy="10" r="2.2" fill="currentColor"/><circle cx="26" cy="10" r="2.2" fill="currentColor"/><circle cx="16" cy="14" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <strong>APDL Bridge Atlas</strong>
+        <span data-i18n="brand.sub">ANSYS APDL bridge modelling knowledge graph</span>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="graph"><span data-i18n="tab.graph">Knowledge graph</span></button>
+      <button class="tab" data-view="templates"><span data-i18n="tab.templates">Templates</span><em id="tabTplCount">9</em></button>
+      <button class="tab" data-view="evidence"><span data-i18n="tab.evidence">Evidence library</span><em id="tabSrcCount">6678</em></button>
+      <button class="tab" data-view="guide"><span data-i18n="tab.guide">Guide</span></button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="search.ph" placeholder="Search nodes, commands, pitfalls...">
+        <kbd>/</kbd>
+      </div>
+      <button class="lang-toggle" id="langToggle" title="Language / 语言">
+        <span class="on" data-l="en">EN</span><span data-l="zh">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="viewGraph" class="view active">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-block">
+        <div class="side-title"><span data-i18n="side.groups">Knowledge groups</span><button id="groupAll" class="link" data-i18n="side.all">all</button></div>
+        <div id="groupList" class="group-list"></div>
+      </div>
+      <div class="side-block grow">
+        <div class="side-title"><span data-i18n="side.results">Nodes</span><span class="count" id="resultCount">122</span></div>
+        <div id="nodeList" class="node-list"></div>
+      </div>
+      <div class="side-foot">
+        <div><b id="statNodes">122</b> <span data-i18n="stat.nodes">nodes</span> · <b id="statEdges">309</b> <span data-i18n="stat.edges">links</span></div>
+        <div><b id="statSrc">6,678</b> <span data-i18n="stat.sources">bibliographic records</span></div>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <div id="labels" class="labels"></div>
+      <div id="tooltip" class="tooltip"></div>
+
+      <div class="stage-toolbar">
+        <button id="btnFocus" title="Focus selected" data-i18n-title="tip.focus">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnLabels" title="Label density" data-i18n-title="tip.labels">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnSpin" class="active" title="Auto-rotate" data-i18n-title="tip.spin">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btnReset" title="Reset view" data-i18n-title="tip.reset">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="stage-legend" id="legend"></div>
+      <div class="stage-hint" data-i18n="hint.graph">Drag to orbit · scroll to zoom · right-drag to pan · click a node to inspect</div>
+    </section>
+
+    <aside class="detail" id="detail">
+      <div class="detail-empty" id="detailEmpty">
+        <div class="ring"></div>
+        <h3 data-i18n="detail.emptyTitle">Select a node</h3>
+        <p data-i18n="detail.emptyText">Explore 122 connected concepts: bridge typologies, elements, sections, analysis types, verified pitfalls and solver-checked templates. Start from a bridge type or a template.</p>
+        <div class="quick" id="quickStart"></div>
+      </div>
+      <div class="detail-body" id="detailBody" hidden></div>
+    </aside>
+  </main>
+
+  <main id="viewTemplates" class="view">
+    <div class="page">
+      <header class="page-head">
+        <h1 data-i18n="tpl.title">Verified templates</h1>
+        <p data-i18n="tpl.lead">Nine APDL models executed in ANSYS Mechanical APDL 18.0 with zero errors and zero warnings. Every number below was parsed from the solver output file.</p>
+      </header>
+      <div id="tplGrid" class="tpl-grid"></div>
+      <div class="table-wrap">
+        <table class="data-table" id="tplTable"></table>
+      </div>
+    </div>
+  </main>
+
+  <main id="viewEvidence" class="view">
+    <div class="page">
+      <header class="page-head">
+        <h1 data-i18n="ev.title">Evidence library</h1>
+        <p data-i18n="ev.lead">6,678 bibliographic records collected for this knowledge base: peer-reviewed and preprint papers, Ansys official documentation, books, codes and manuals. Metadata only; records are not full-text.</p>
+      </header>
+      <div class="ev-stats" id="evStats"></div>
+      <div class="ev-filters">
+        <div class="searchbox wide">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="evSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="ev.search" placeholder="Search title, author, venue, topic...">
+        </div>
+        <select id="evType"></select>
+        <select id="evYear"></select>
+        <select id="evLang"></select>
+        <label class="check"><input type="checkbox" id="evOA"> <span data-i18n="ev.oa">Open access only</span></label>
+        <button class="btn ghost" id="evClear" data-i18n="ev.clear">Clear</button>
+      </div>
+      <div class="ev-count" id="evCount"></div>
+      <div class="ev-list" id="evList"></div>
+      <div class="ev-pager" id="evPager"></div>
+    </div>
+  </main>
+
+  <main id="viewGuide" class="view">
+    <div class="page narrow">
+      <header class="page-head">
+        <h1 data-i18n="guide.title">How to use this atlas</h1>
+        <p data-i18n="guide.lead">The atlas is the visual index of the ansys-apdl-bridge-modeling skill. It does not replace the skill or the solver; it shows how the pieces fit together and where each claim comes from.</p>
+      </header>
+      <div class="guide-grid" id="guideGrid"></div>
+      <div class="workflow" id="workflow"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="src/i18n.js"></script>
+<script src="data/knowledge_graph.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

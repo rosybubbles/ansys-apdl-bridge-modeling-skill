@@ -1,0 +1,1118 @@
+
+ ANSYS Multiphysics                                
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *            ANSYS Release 18.0     LEGAL NOTICES             *
+ ***************************************************************
+ *                                                             *
+ * Copyright 2016 SAS IP, Inc.  All rights reserved.           *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of ANSYS, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the ANSYS, Inc. online documentation or the ANSYS, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * ANSYS, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * ANSYS, Inc. is a UL registered                              *
+ * ISO 9001:2008 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the ANSYS, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the ANSYS, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ Release 18.0
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. Products Release 18.0   
+ ANSYS Mechanical Products Release 18.0  
+ ANSYS Autodyn Release 18.0  
+ ANSYS LS-DYNA Release 18.0  
+ ANSYS AIM Release 18.0  
+ ANSYS CFX (includes ANSYS CFD-Post) Release 18.0
+ ANSYS Fluent (includes ANSYS CFD-Post) Release 18.0 
+ ANSYS TurboGrid Release 18.0
+ ANSYS FENSAP-ICE Release 18.0   
+ ANSYS Polyflow (includes ANSYS CFD-Post) Release 18.0   
+ ANSYS Forte Release 18.0
+ ANSYS Chemkin Release 18.0  
+ ANSYS ICEM CFD Release 18.0 
+ ANSYS Aqwa Release 18.0 
+ ANSYS Icepak (includes ANSYS CFD-Post) Release 18.0 
+ AutoCAD Release 18.0
+ ACIS Release 18.0   
+ Catia, Version 4 Release 18.0   
+ Catia, Version 6 Release 18.0   
+ Creo Elements/Direct Modeling Release 18.0  
+ Inventor Release 18.0   
+ JTOpen Release 18.0 
+ NX Release 18.0 
+ Parasolid Release 18.0  
+ Creo Parametric (formerly Pro/ENGINEER) Release 18.0
+ Solid Edge Release 18.0 
+ SolidWorks Release 18.0 
+ ANSYS, Inc. License Manager Release 18.0
+
+
+          *****  ANSYS COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = 09_moving_load_influence                                                                                                                                                                                                                                
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+
+ RELEASE= Release 18.0         BUILD= 18.0      UP20161219   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=09_moving_load_influence  10:43:42  DEC 31, 2026 CP=      0.125
+
+     1  /BATCH  
+     2  ! ============================================================================  
+     3  ! 09_moving_load_influence.inp  
+     4  ! Moving unit load on a simply supported beam: influence-line verification  
+     5  ! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified) 
+     6  ! Axes: X = span, Y = vertical up, Z = transverse   
+     7  ! A 1 MN downward load is moved node by node across a 20 m simply supported 
+     8  ! steel beam. Midspan deflection and left reaction are written to   
+     9  ! influence_lines.csv. Elastic influence lines are valid for linear analysis.   
+    10  ! ============================================================================  
+    11  /TITLE, MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM  
+    12  /PREP7  
+    13      
+    14  ! ---------------------------- 1. Parameters --------------------------------   
+    15  L       = 20.0  
+    16  NSEG    = 20
+    17  DX      = L/NSEG
+    18  D_BEAM  = 0.8           ! section depth, local y (m)
+    19  B_BEAM  = 0.4           ! section width, local z (m)
+    20  E_STEEL = 2.10E11   
+    21  NU_S    = 0.30  
+    22  RHO_S   = 7850.0
+    23  P_UNIT  = 1.0E6         ! unit load magnitude (N)   
+    24      
+    25  ! ---------------------------- 2. Attributes --------------------------------   
+    26  ET,1,BEAM188
+    27  KEYOPT,1,3,3
+    28  SECTYPE,1,BEAM,RECT 
+    29  SECDATA,D_BEAM,B_BEAM   
+    30  MP,EX,1,E_STEEL 
+    31  MP,PRXY,1,NU_S  
+    32  MP,DENS,1,RHO_S 
+    33      
+    34  ! ---------------------------- 3. Nodes and elements ------------------------   
+    35  *DO,II,0,NSEG   
+    36    N, II+1, II*DX, 0, 0  
+    37  *ENDDO  
+    38  TYPE,1  
+    39  MAT,1   
+    40  SECNUM,1
+    41  *DO,II,1,NSEG   
+    42    E, II, II+1   
+    43  *ENDDO  
+    44      
+    45  ! ---------------------------- 4. Supports ----------------------------------   
+    46  D,1,UX,0
+    47  D,1,UY,0
+    48  D,1,UZ,0
+    49  D,NSEG+1,UY,0   
+    50  D,NSEG+1,UZ,0   
+    51  ! A single line beam has no torsional restraint from its supports; restrain 
+    52  ! ROTX at both ends to remove the rigid twist mode (no effect on bending).  
+    53  D,1,ROTX,0  
+    54  D,NSEG+1,ROTX,0 
+    55      
+    56  ALLSEL,ALL  
+    57  FINISH  
+    58      
+    59  ! ---------------------------- 5. Moving load steps -------------------------   
+    60  /SOLU   
+    61  ANTYPE,STATIC   
+    62  *DO,II,1,NSEG+1 
+    63    FDELE,ALL,ALL 
+    64    F,II,FY,-P_UNIT   
+    65    SOLVE 
+    66  *ENDDO  
+    67  FINISH  
+    68      
+    69  ! ---------------------------- 6. Extract influence ordinates ----------------  
+    70  /POST1  
+    71  *DIM,XPOS,ARRAY,NSEG+1  
+    72  *DIM,DEFL,ARRAY,NSEG+1  
+    73  *DIM,REAC,ARRAY,NSEG+1  
+    74  NMID = NSEG/2 + 1   
+    75  *DO,II,1,NSEG+1 
+    76    SET,II,1  
+    77    XPOS(II) = (II-1)*DX  
+    78    *GET,DEFL(II),NODE,NMID,U,Y   
+    79    *GET,REAC(II),NODE,1,RF,FY
+    80  *ENDDO  
+    81  *STATUS,DEFL(NMID)  
+    82  *STATUS,REAC(NMID)  
+    83  *STATUS,DEFL(1) 
+    84  *STATUS,REAC(NSEG+1)
+    85      
+    86  ! Write a compact CSV (header + one row per load position). 
+    87  *CFOPEN,influence_lines_csv,csv 
+    88  *VWRITE 
+    89  ('x_m,midspan_defl_m,left_reaction_N')  
+    90  *VWRITE,XPOS(1),DEFL(1),REAC(1) 
+    91  (F10.3,',',E14.6,',',E14.6) 
+    92  *CFCLOS 
+    93  FINISH  
+    94  ! End of 09_moving_load_influence.inp   
+
+ RUN SETUP PROCEDURE FROM FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.141
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+          ***** ANSYS ANALYSIS DEFINITION (PREP7) *****
+
+ PARAMETER L =     20.00000000    
+
+ PARAMETER NSEG =     20.00000000    
+
+ PARAMETER DX =     1.000000000    
+
+ PARAMETER D_BEAM =    0.8000000000    
+
+ PARAMETER B_BEAM =    0.4000000000    
+
+ PARAMETER E_STEEL =    0.2100000000E+12
+
+ PARAMETER NU_S =    0.3000000000    
+
+ PARAMETER RHO_S =     7850.000000    
+
+ PARAMETER P_UNIT =     1000000.000    
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+                                   
+   INPUT SECTION ID NUMBER                1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         1
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.32000    
+    Iyy                  = 0.42667E-02
+    Iyz                  =-0.16263E-18
+    Izz                  = 0.17067E-01
+    Warping Constant     = 0.81388E-04
+    Torsion Constant     = 0.11941E-01
+    Centroid Y           =-0.67763E-17
+    Centroid Z           =-0.67763E-17
+    Shear Center Y       = 0.53452E-16
+    Shear Center Z       = 0.43185E-16
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.14354E-14
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+
+ MATERIAL         1     EX   =  0.2100000E+12  
+
+ MATERIAL         1     PRXY =  0.3000000      
+
+ MATERIAL         1     DENS =   7850.000      
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  20.000     BY  1.0000    
+
+ NODE         1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ *ENDDO  INDEX= II                              
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  20.000     BY  1.0000    
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= II                              
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           21 TO          21 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES           21 TO          21 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT ROTX FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT ROTX FOR SELECTED NODES           21 TO          21 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.141
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  21.000     BY  1.0000    
+
+ DELETE ALL SPECIFIED NODAL LOADS FROM NODE         1 TO        21 BY       1
+
+ NUMBER OF NODAL LOADS DELETED=       0
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         1 TO        1 BY        1
+  REAL= -1000000.00       IMAG=  0.00000000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.141
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:42
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:42
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:42
+ Internal nodes from 22 to 61 are created.                               
+ 40 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+         50240.        0.0000        0.0000     |     0.0000        0.0000        0.0000    
+         0.0000        50240.        0.0000     |     0.0000        0.0000       0.50240E+06
+         0.0000        0.0000        50240.     |     0.0000      -0.50240E+06    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |     3349.3        0.0000        0.0000    
+                                                |     0.0000       0.66993E+07   0.25533E-13
+                                                |     0.0000       0.25533E-13   0.67013E+07
+
+   TOTAL MASS =  50240.    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    10.000        0.0000        0.0000    
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+         3349.3        0.0000        0.0000    
+         0.0000       0.16753E+07   0.25533E-13
+         0.0000       0.25533E-13   0.16773E+07
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   50240.0    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 7.2576E+11 at element 20.                                     
+ Minimum = 7.2576E+11 at element 1.                                      
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        20  BEAM188       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.140625.                
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         359,    Maximum wavefront =     36
+  Memory allocated for solver              =     0.362 MB
+  Memory required for in-core solution     =     0.351 MB
+  Memory required for out-of-core solution =     0.271 MB
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:42
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 2.4864E+11 at node 21 UX.                  
+ Sparse solver minimum pivot= 42334216.7 at node 17 UZ.                  
+ Sparse solver minimum pivot in absolute value= 42334216.7 at node 17    
+ UZ.                                                                     
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        20  BEAM188       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        20  BEAM188       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: 09_moving_load_influence.full
+        0.375 MB WRITTEN ON RESULTS FILE: 09_moving_load_influence.rst
+
+ *ENDDO  INDEX= II                              
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.156
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     2   SUBSTEP     1  COMPLETED.    CUM ITER =      2
+ *** TIME =   2.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.156
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     3   SUBSTEP     1  COMPLETED.    CUM ITER =      3
+ *** TIME =   3.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.188
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     4   SUBSTEP     1  COMPLETED.    CUM ITER =      4
+ *** TIME =   4.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.188
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     5   SUBSTEP     1  COMPLETED.    CUM ITER =      5
+ *** TIME =   5.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.188
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.188   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     6   SUBSTEP     1  COMPLETED.    CUM ITER =      6
+ *** TIME =   6.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.219
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     7   SUBSTEP     1  COMPLETED.    CUM ITER =      7
+ *** TIME =   7.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.219
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     8   SUBSTEP     1  COMPLETED.    CUM ITER =      8
+ *** TIME =   8.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.219
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP     9   SUBSTEP     1  COMPLETED.    CUM ITER =      9
+ *** TIME =   9.00000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.250
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.250   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    10   SUBSTEP     1  COMPLETED.    CUM ITER =     10
+ *** TIME =   10.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.250
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.250   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    11   SUBSTEP     1  COMPLETED.    CUM ITER =     11
+ *** TIME =   11.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.250
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.250   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    12   SUBSTEP     1  COMPLETED.    CUM ITER =     12
+ *** TIME =   12.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.266
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.266   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    13   SUBSTEP     1  COMPLETED.    CUM ITER =     13
+ *** TIME =   13.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.266
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.266   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    14   SUBSTEP     1  COMPLETED.    CUM ITER =     14
+ *** TIME =   14.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.266
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.281   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    15   SUBSTEP     1  COMPLETED.    CUM ITER =     15
+ *** TIME =   15.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.281
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.281   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    16   SUBSTEP     1  COMPLETED.    CUM ITER =     16
+ *** TIME =   16.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.281
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.281   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    17   SUBSTEP     1  COMPLETED.    CUM ITER =     17
+ *** TIME =   17.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.281
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.312   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    18   SUBSTEP     1  COMPLETED.    CUM ITER =     18
+ *** TIME =   18.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.312
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.312   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    19   SUBSTEP     1  COMPLETED.    CUM ITER =     19
+ *** TIME =   19.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.312
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.312   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    20   SUBSTEP     1  COMPLETED.    CUM ITER =     20
+ *** TIME =   20.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.328
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 09_moving_load_influence.mntr                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            CP =       0.344   TIME= 10:43:42
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+ *** LOAD STEP    21   SUBSTEP     1  COMPLETED.    CUM ITER =     21
+ *** TIME =   21.0000         TIME INC =   1.00000      OLD TRIANG MATRIX
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.344
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:42  DEC 31, 2026 CP=      0.344
+
+  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                           
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       0.344   TIME= 10:43:42
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+ SET PARAMETER DIMENSIONS ON  XPOS TYPE=ARRA  DIMENSIONS=    21     1     1
+
+ SET PARAMETER DIMENSIONS ON  DEFL TYPE=ARRA  DIMENSIONS=    21     1     1
+
+ SET PARAMETER DIMENSIONS ON  REAC TYPE=ARRA  DIMENSIONS=    21     1     1
+
+ PARAMETER NMID =     11.00000000    
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  21.000     BY  1.0000    
+
+
+ USE LOAD STEP     1  SUBSTEP     1  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=  MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM                     
+
+ PARAMETER XPOS(II) =     0.000000000    
+
+ *GET  DEFL      FROM  NODE     11  ITEM=U    Y     VALUE=  0.00000000    
+
+ *GET  REAC      FROM  NODE       1  ITEM=RF   FY    VALUE=  1000000.00     
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER STATUS- DEFL  (     16 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+      LOCATION                VALUE
+        1       1       1    0.00000000     
+        2       1       1  -6.975167635E-003
+        3       1       1  -1.381082634E-002
+        4       1       1  -2.036746719E-002
+        5       1       1  -2.650558125E-002
+        6       1       1  -3.208565960E-002
+        7       1       1  -3.696819331E-002
+        8       1       1  -4.101367345E-002
+        9       1       1  -4.408259108E-002
+       10       1       1  -4.603543729E-002
+       11       1       1  -4.673270314E-002
+       12       1       1  -4.603543729E-002
+       13       1       1  -4.408259108E-002
+       14       1       1  -4.101367345E-002
+       15       1       1  -3.696819331E-002
+       16       1       1  -3.208565960E-002
+       17       1       1  -2.650558125E-002
+       18       1       1  -2.036746719E-002
+       19       1       1  -1.381082634E-002
+       20       1       1  -6.975167635E-003
+       21       1       1    0.00000000     
+
+ PARAMETER STATUS- REAC  (     16 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+      LOCATION                VALUE
+        1       1       1    1000000.00     
+        2       1       1    950000.000     
+        3       1       1    900000.000     
+        4       1       1    850000.000     
+        5       1       1    800000.000     
+        6       1       1    750000.000     
+        7       1       1    700000.000     
+        8       1       1    650000.000     
+        9       1       1    600000.000     
+       10       1       1    550000.000     
+       11       1       1    500000.000     
+       12       1       1    450000.000     
+       13       1       1    400000.000     
+       14       1       1    350000.000     
+       15       1       1    300000.000     
+       16       1       1    250000.000     
+       17       1       1    200000.000     
+       18       1       1    150000.000     
+       19       1       1   100000.0000     
+       20       1       1    50000.0000     
+       21       1       1    0.00000000     
+
+ PARAMETER STATUS- DEFL  (     16 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+      LOCATION                VALUE
+        1       1       1    0.00000000     
+        2       1       1  -6.975167635E-003
+        3       1       1  -1.381082634E-002
+        4       1       1  -2.036746719E-002
+        5       1       1  -2.650558125E-002
+        6       1       1  -3.208565960E-002
+        7       1       1  -3.696819331E-002
+        8       1       1  -4.101367345E-002
+        9       1       1  -4.408259108E-002
+       10       1       1  -4.603543729E-002
+       11       1       1  -4.673270314E-002
+       12       1       1  -4.603543729E-002
+       13       1       1  -4.408259108E-002
+       14       1       1  -4.101367345E-002
+       15       1       1  -3.696819331E-002
+       16       1       1  -3.208565960E-002
+       17       1       1  -2.650558125E-002
+       18       1       1  -2.036746719E-002
+       19       1       1  -1.381082634E-002
+       20       1       1  -6.975167635E-003
+       21       1       1    0.00000000     
+
+ PARAMETER STATUS- REAC  (     16 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+      LOCATION                VALUE
+        1       1       1    1000000.00     
+        2       1       1    950000.000     
+        3       1       1    900000.000     
+        4       1       1    850000.000     
+        5       1       1    800000.000     
+        6       1       1    750000.000     
+        7       1       1    700000.000     
+        8       1       1    650000.000     
+        9       1       1    600000.000     
+       10       1       1    550000.000     
+       11       1       1    500000.000     
+       12       1       1    450000.000     
+       13       1       1    400000.000     
+       14       1       1    350000.000     
+       15       1       1    300000.000     
+       16       1       1    250000.000     
+       17       1       1    200000.000     
+       18       1       1    150000.000     
+       19       1       1   100000.0000     
+       20       1       1    50000.0000     
+       21       1       1    0.00000000     
+
+ OPENED FILE= influence_lines_csv.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.375
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 09_moving_load_influence.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- A N S Y S   S T A T I S T I C S ------------------------+
+
+Release: Release 18.0       Build: 18.0       Update: UP20161219   Platform: WINDOWS x64 
+Date Run: 12/31/2026   Time: 10:43     Process ID: 19428
+Operating System: Windows 10  (Build: 26200)
+
+Processor Model: Intel(R) Core(TM) Ultra 7 270K Plus
+
+Compiler: Intel(R) FORTRAN Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) C/C++ Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) Math Kernel Library Version 11.3.3 Product Build 20160413
+
+Number of machines requested            :    1
+Total number of cores available         :   24
+Number of physical cores available      :   24
+Number of processes requested           :    1
+Number of threads per process requested :    2
+Total number of cores requested         :    2 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: 09_moving_load_influence
+Working Directory: D:\personally_developed_program\ANSYS_skill\tools\_ansys_probe\09_moving_load_influence
+
+Total CPU time for main thread                    :        0.2 seconds
+Total CPU time summed for all threads             :        0.7 seconds
+
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.1 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Equation solver used                              :            Sparse (symmetric)
+
+Maximum total memory used                         :       18.0 MB
+Maximum total memory allocated                    :     2112.0 MB
+Total physical memory available                   :         63 GB
+
++------------------ E N D   A N S Y S   S T A T I S T I C S -------------------+
+
+
+ *---------------------------------------------------------------------------*
+ |                                                                           |
+ |                            ANSYS RUN COMPLETED                            |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Ansys Release 18.0          Build 18.0         UP20161219     WINDOWS x64 |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Database Requested(-db)  1024 MB    Scratch Memory Requested      1024 MB |
+ | Maximum Database Used       1 MB    Maximum Scratch Memory Used     17 MB |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ |        CP Time      (sec) =          0.656       Time  =  10:43:43        |
+ |        Elapsed Time (sec) =          5.000       Date  =  12/31/2026      |
+ |                                                                           |
+ *---------------------------------------------------------------------------*

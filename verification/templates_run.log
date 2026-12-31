@@ -1,0 +1,9 @@
+[VERIFIED          ] 01_simply_supported_grillage.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 02_continuous_box_girder_shell.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 03_cable_stayed_bridge.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 04_arch_bridge.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 05_suspension_bridge.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 06_truss_bridge.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 07_elastomeric_bearing_springs.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 08_pier_buckling.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True
+[VERIFIED          ] 09_moving_load_influence.inp: lint 0E/0W, solver errors=0 warnings=0 completed=True

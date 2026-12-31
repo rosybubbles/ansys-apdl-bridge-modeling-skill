@@ -1,0 +1,7717 @@
+{
+ "schema": "atlas_kg/1.0",
+ "meta": {
+  "title": {
+   "en": "APDL Bridge Modeling Atlas",
+   "zh": "APDL 桥梁建模知识图谱"
+  },
+  "subtitle": {
+   "en": "ANSYS Mechanical APDL bridge modelling knowledge, verified against ANSYS 18.0",
+   "zh": "经 ANSYS 18.0 实测验证的 ANSYS Mechanical APDL 桥梁建模知识"
+  },
+  "nodes": 122,
+  "edges": 309,
+  "groups": {
+   "domain": {
+    "en": "Workflow & domain",
+    "zh": "工作流与领域",
+    "color": "#8b5cf6"
+   },
+   "typology": {
+    "en": "Bridge typologies",
+    "zh": "桥型",
+    "color": "#2563eb"
+   },
+   "component": {
+    "en": "Components & boundaries",
+    "zh": "构件与边界",
+    "color": "#0891b2"
+   },
+   "element": {
+    "en": "Elements",
+    "zh": "单元",
+    "color": "#059669"
+   },
+   "section": {
+    "en": "Sections",
+    "zh": "截面",
+    "color": "#16a34a"
+   },
+   "material": {
+    "en": "Materials",
+    "zh": "材料",
+    "color": "#65a30d"
+   },
+   "analysis": {
+    "en": "Analysis types",
+    "zh": "分析类型",
+    "color": "#d97706"
+   },
+   "pitfall": {
+    "en": "Verified pitfalls",
+    "zh": "已验证坑点",
+    "color": "#dc2626"
+   },
+   "template": {
+    "en": "Verified templates",
+    "zh": "已验证模板",
+    "color": "#db2777"
+   },
+   "evidence": {
+    "en": "Evidence & sources",
+    "zh": "证据与文献",
+    "color": "#475569"
+   }
+  },
+  "edge_types": {
+   "uses": {
+    "en": "uses",
+    "zh": "使用"
+   },
+   "requires": {
+    "en": "requires",
+    "zh": "需要"
+   },
+   "verified_by": {
+    "en": "verified by",
+    "zh": "由…验证"
+   },
+   "documents": {
+    "en": "documented in",
+    "zh": "记载于"
+   },
+   "has_pitfall": {
+    "en": "known pitfall",
+    "zh": "已知坑点"
+   },
+   "alternative_to": {
+    "en": "alternative to",
+    "zh": "可替代"
+   },
+   "part_of": {
+    "en": "part of",
+    "zh": "属于"
+   },
+   "contrasts_with": {
+    "en": "contrasts with",
+    "zh": "对比"
+   },
+   "mitigated_by": {
+    "en": "mitigated by",
+    "zh": "由…规避"
+   },
+   "supported_by": {
+    "en": "supported by",
+    "zh": "证据来源"
+   },
+   "links_to": {
+    "en": "related",
+    "zh": "相关"
+   }
+  },
+  "node_types": {
+   "domain": {
+    "en": "Workflow & domain",
+    "zh": "工作流与领域"
+   },
+   "reference": {
+    "en": "Project document",
+    "zh": "项目文档"
+   },
+   "typology": {
+    "en": "Bridge typology",
+    "zh": "桥型"
+   },
+   "component": {
+    "en": "Component / boundary",
+    "zh": "构件 / 边界"
+   },
+   "element": {
+    "en": "Element",
+    "zh": "单元"
+   },
+   "section": {
+    "en": "Section",
+    "zh": "截面"
+   },
+   "material": {
+    "en": "Material",
+    "zh": "材料"
+   },
+   "analysis": {
+    "en": "Analysis type",
+    "zh": "分析类型"
+   },
+   "pitfall": {
+    "en": "Verified pitfall",
+    "zh": "已验证坑点"
+   },
+   "template": {
+    "en": "Verified template",
+    "zh": "已验证模板"
+   },
+   "evidence": {
+    "en": "Evidence source",
+    "zh": "证据来源"
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "domain:overview",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "ANSYS APDL bridge modeling",
+    "zh": "ANSYS APDL 桥梁建模"
+   },
+   "summary": {
+    "en": "An evidence-controlled workflow that turns a real bridge into a defensible APDL model.",
+    "zh": "以证据约束的建模流程：把真实桥梁转化为可核查的 APDL 模型。"
+   },
+   "detail": {
+    "en": "The knowledge base covers twelve bridge families, fifteen analysis types, the verified element and section vocabulary, boundary-condition patterns, and twenty failure modes observed in real ANSYS 18.0 runs. Nine templates ship with solver logs; every claim about a template is traceable to an output file.",
+    "zh": "知识库覆盖 12 类桥型、15 类分析、经核实的单元与截面用法、边界条件模式，以及在真实 ANSYS 18.0 运行中观察到的 20 个失效模式。9 个模板附带求解日志，关于模板的每一条结论都可追溯到输出文件。"
+   },
+   "tags": [
+    "root",
+    "workflow"
+   ],
+   "refs": [
+    "SKILL.md"
+   ],
+   "templates": [],
+   "pos": [
+    -11.77,
+    19.67,
+    34.92
+   ],
+   "sources": [
+    "SRC-0734",
+    "SRC-0005",
+    "SRC-0088",
+    "SRC-0112",
+    "SRC-0119",
+    "SRC-0121"
+   ]
+  },
+  {
+   "id": "wf:drawing_intake",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Drawing intake and unit conventions",
+    "zh": "图纸读取与单位约定"
+   },
+   "summary": {
+    "en": "Extract every dimension into a table with a sheet reference before writing any APDL.",
+    "zh": "写任何 APDL 之前，先把每个尺寸整理成带图号索引的表格。"
+   },
+   "detail": {
+    "en": "Record span layout, deck width, girder spacing and overhang, depth, flange and web sizes, diaphragm positions, bearing types and the reinforcement or tendon layout. Fix one coherent unit set (m, N, Pa, kg, s is the project default) and state it in the file header. If text and drawing conflict, stop and ask which governs.",
+    "zh": "记录跨径布置、桥宽、主梁间距与外悬、梁高、翼缘与腹板尺寸、横隔板位置、支座类型及配筋或预应力布置。选定一套自洽单位（本项目默认 m、N、Pa、kg、s）并在文件头声明。文字与图纸冲突时停下来确认以哪个为准。"
+   },
+   "tags": [
+    "intake",
+    "units"
+   ],
+   "refs": [
+    "references/01_workflow_and_drawing_intake.md"
+   ],
+   "templates": [],
+   "pos": [
+    -8.38,
+    46.81,
+    39.89
+   ],
+   "sources": [
+    "SRC-3753",
+    "SRC-0125",
+    "SRC-0140",
+    "SRC-0161",
+    "SRC-0197",
+    "SRC-0273"
+   ]
+  },
+  {
+   "id": "wf:bridgespec",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "BridgeSpec",
+    "zh": "BridgeSpec 参数表"
+   },
+   "summary": {
+    "en": "A JSON description of the bridge basis: units, topology, sections, materials, supports, loads, analysis and open items.",
+    "zh": "用 JSON 描述模型依据：单位、拓扑、截面、材料、支座、荷载、分析与未决项。"
+   },
+   "detail": {
+    "en": "BridgeSpec is the single source of truth between the drawing and the generator. assets/schemas/bridge_spec.example.json is the worked 35 m five-girder example. Missing values stay null and are listed under open_items; they are never filled silently.",
+    "zh": "BridgeSpec 是图纸与生成器之间的唯一事实来源。assets/schemas/bridge_spec.example.json 是 35 m 五主梁的完整示例。缺失值保持 null 并列入 open_items，绝不静默填充。"
+   },
+   "tags": [
+    "spec",
+    "json"
+   ],
+   "refs": [
+    "references/01_workflow_and_drawing_intake.md",
+    "assets/schemas/bridge_spec.example.json"
+   ],
+   "templates": [],
+   "evidence": "schema v1.0",
+   "pos": [
+    -3.54,
+    40.79,
+    25.66
+   ],
+   "sources": [
+    "SRC-5937",
+    "SRC-0011",
+    "SRC-0057",
+    "SRC-0093",
+    "SRC-0278",
+    "SRC-0317"
+   ]
+  },
+  {
+   "id": "wf:idealisation",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Idealisation selection",
+    "zh": "模型理想化选择"
+   },
+   "summary": {
+    "en": "Pick the simplest model that can answer the question, and state what it cannot answer.",
+    "zh": "选择能回答目标问题的最简模型，并写明它回答不了什么。"
+   },
+   "detail": {
+    "en": "Global girder forces and load distribution call for a grillage or spine model; box-girder distortion, shear lag and diaphragm stress call for shells; anchorage, wheel contact and local buckling call for solids or a submodel; cable sag and flexible suspension systems call for NLGEOM with LINK180.",
+    "zh": "整体主梁内力与荷载横向分布用梁格或单脊梁；箱梁畸变、剪力滞、横隔板应力用壳模型；锚固区、车轮接触、局部屈曲用实体或子模型；索的垂度与柔性悬索体系用 NLGEOM 加 LINK180。"
+   },
+   "tags": [
+    "strategy"
+   ],
+   "refs": [
+    "references/01_workflow_and_drawing_intake.md",
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    -11.44,
+    32.14,
+    3.72
+   ],
+   "sources": [
+    "SRC-0043",
+    "SRC-0190",
+    "SRC-0352",
+    "SRC-0433",
+    "SRC-0684",
+    "SRC-0777"
+   ]
+  },
+  {
+   "id": "wf:qa_gate",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Deterministic QA gate",
+    "zh": "确定性质量门"
+   },
+   "summary": {
+    "en": "scripts/model_qa.py checks unit coherence, geometry closure, section sanity, bearing consistency and material ranges before APDL exists.",
+    "zh": "scripts/model_qa.py 在生成 APDL 之前检查单位自洽、几何闭合、截面合理、支座一致与材料范围。"
+   },
+   "detail": {
+    "en": "The gate returns error, warning and info findings plus derived quantities (section area, centroid, Iyy, Izz, self weight, span/depth ratio, support-line reaction). Any error blocks generation; every warning must be reviewed or explained.",
+    "zh": "质量门输出 error、warning、info 三级结论，并给出派生量（截面面积、形心、Iyy、Izz、自重、跨高比、支座线反力）。出现 error 即阻止生成；每条 warning 都必须复核或说明。"
+   },
+   "tags": [
+    "tool",
+    "qa"
+   ],
+   "refs": [
+    "references/01_workflow_and_drawing_intake.md",
+    "scripts/model_qa.py"
+   ],
+   "templates": [],
+   "pos": [
+    -12.87,
+    23.41,
+    21.87
+   ],
+   "sources": [
+    "SRC-0110",
+    "SRC-0372",
+    "SRC-0472",
+    "SRC-0651",
+    "SRC-0838",
+    "SRC-1174"
+   ]
+  },
+  {
+   "id": "wf:apdl_guard",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Static APDL linter",
+    "zh": "APDL 静态检查器"
+   },
+   "summary": {
+    "en": "scripts/apdl_guard.py encodes the failure modes observed in real solver runs and runs in milliseconds.",
+    "zh": "scripts/apdl_guard.py 把真实求解中观察到的失效模式编码为规则，毫秒级完成检查。"
+   },
+   "detail": {
+    "en": "Rules include /BATCH placement, bare IF, loop-index collisions, *GET NODE,0, *CFOPEN field order, *VWRITE inside loops, INT(), missing prestress before buckling, COMBIN14 KEYOPT(2), NUMMRG ordering and an allow-list of verified commands. A clean lint is necessary but never sufficient.",
+    "zh": "规则包括 /BATCH 位置、裸 IF、循环变量冲突、*GET NODE,0、*CFOPEN 字段顺序、循环内 *VWRITE、INT()、屈曲缺少预应力、COMBIN14 的 KEYOPT(2)、NUMMRG 顺序，以及已验证命令白名单。静态检查通过只是必要条件，绝不充分。"
+   },
+   "tags": [
+    "tool",
+    "lint"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md",
+    "scripts/apdl_guard.py"
+   ],
+   "templates": [],
+   "pos": [
+    -4.48,
+    -18.44,
+    37.73
+   ],
+   "sources": [
+    "SRC-0166",
+    "SRC-3265",
+    "SRC-4162",
+    "SRC-0503",
+    "SRC-3071",
+    "SRC-5136"
+   ]
+  },
+  {
+   "id": "wf:solver_check",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Solver verification",
+    "zh": "求解器验证"
+   },
+   "summary": {
+    "en": "scripts/run_ansys_check.py lints, runs MAPDL in batch, and records a verification JSON bound to the file hash.",
+    "zh": "scripts/run_ansys_check.py 先静态检查，再批处理运行 MAPDL，并生成与文件哈希绑定的验证 JSON。"
+   },
+   "detail": {
+    "en": "A file is reported verified only when the run completed, errors are zero and warnings are zero. The record stores the ANSYS executable, the lint result, parsed *STATUS parameters and the SHA-256 of the input. A transient licence failure is retried once before the model is blamed.",
+    "zh": "只有运行完成、错误数为零且警告数为零才记为 verified。记录包含 ANSYS 可执行文件路径、静态检查结果、解析出的 *STATUS 参数与输入文件 SHA-256。瞬时许可证故障先重试一次，再怀疑模型。"
+   },
+   "tags": [
+    "tool",
+    "solver"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md",
+    "scripts/run_ansys_check.py"
+   ],
+   "templates": [],
+   "pos": [
+    1.73,
+    4.32,
+    43.5
+   ],
+   "sources": [
+    "SRC-0046",
+    "SRC-0044",
+    "SRC-0045",
+    "SRC-0141",
+    "SRC-0486",
+    "SRC-0490"
+   ]
+  },
+  {
+   "id": "wf:report",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Verification-aware report",
+    "zh": "区分证据状态的报告"
+   },
+   "summary": {
+    "en": "Every delivery separates Given, Assumed, Built, Verified and Not verified.",
+    "zh": "每次交付都区分给定、假定、已建、已验证与未验证。"
+   },
+   "detail": {
+    "en": "Given comes from the drawing or user; Assumed lists every value the model needed but the input did not contain; Built describes elements, sections, supports and loads; Verified cites the solver log and the extracted quantities; Not verified names the physics the model does not represent.",
+    "zh": "给定来自图纸或用户；假定列出模型需要但输入未提供的每个数值；已建描述单元、截面、支座与荷载；已验证引用求解日志与提取的物理量；未验证写明模型未表达的物理机制。"
+   },
+   "tags": [
+    "reporting"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "pos": [
+    -13.85,
+    4.35,
+    34.77
+   ],
+   "sources": [
+    "SRC-2170",
+    "SRC-2903",
+    "SRC-3535",
+    "SRC-3886",
+    "SRC-4264",
+    "SRC-4265"
+   ]
+  },
+  {
+   "id": "wf:verification_levels",
+   "type": "domain",
+   "group": "domain",
+   "label": {
+    "en": "Evidence levels E1-E5",
+    "zh": "证据等级 E1-E5"
+   },
+   "summary": {
+    "en": "E1 solver run, E2 official documentation, E3 textbooks and standards, E4 peer-reviewed metadata, E5 open-access full text.",
+    "zh": "E1 求解器实测，E2 官方文档，E3 教材与标准，E4 同行评议元数据，E5 开放获取全文。"
+   },
+   "detail": {
+    "en": "A statement carries the level of the evidence behind it. The 6,678 bibliographic records are E4/E5 index entries, not 6,678 papers read in full. A command card is E2 until a template run proves it E1 for the stated release.",
+    "zh": "每条结论都标注其证据等级。6,678 条书目记录属于 E4/E5 索引条目，并不等于 6,678 篇论文已逐篇精读。命令卡片在被模板实测证明之前只是 E2，实测后才成为该版本下的 E1。"
+   },
+   "tags": [
+    "evidence",
+    "reporting"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "pos": [
+    -35.96,
+    -0.31,
+    19.08
+   ],
+   "sources": [
+    "SRC-2375",
+    "SRC-2678",
+    "SRC-3245",
+    "SRC-4123",
+    "SRC-5258",
+    "SRC-5274"
+   ]
+  },
+  {
+   "id": "ev:openalex",
+   "type": "evidence",
+   "group": "evidence",
+   "label": {
+    "en": "OpenAlex literature index",
+    "zh": "OpenAlex 文献索引"
+   },
+   "summary": {
+    "en": "6,609 peer-reviewed and preprint records collected with 50 targeted queries.",
+    "zh": "通过 50 个定向查询采集的 6,609 条同行评议与预印本记录。"
+   },
+   "detail": {
+    "en": "Queries cover APDL, grillage, box girder, composite, prestressed, truss, arch, cable-stayed, suspension, rigid frame, slab, skew/curved, railway, moving load, modal, seismic, buckling, wind, thermal, staged construction, bearings, soil, fatigue, cable force, optimisation, contact, damage, monitoring and model updating. Records were filtered for bridge and modelling relevance and de-duplicated by DOI and OpenAlex ID.",
+    "zh": "查询覆盖 APDL、梁格、箱梁、组合梁、预应力、桁架、拱、斜拉桥、悬索桥、刚构、板桥、斜交曲线、铁路、移动荷载、模态、抗震、屈曲、风、温度、施工阶段、支座、土、疲劳、索力、优化、接触、损伤、监测与模型修正。记录经过桥梁与建模相关性过滤，并按 DOI 与 OpenAlex ID 去重。"
+   },
+   "tags": [
+    "bibliography"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md",
+    "sources/source_stats.json"
+   ],
+   "templates": [],
+   "stats": {
+    "records": 6609,
+    "with_doi": 4674,
+    "open_access": 2708
+   },
+   "pos": [
+    -66.49,
+    -6.5,
+    13.9
+   ],
+   "sources": [
+    "SRC-3890",
+    "SRC-4207",
+    "SRC-4233",
+    "SRC-4583",
+    "SRC-6038"
+   ]
+  },
+  {
+   "id": "ev:ansys_docs",
+   "type": "evidence",
+   "group": "evidence",
+   "label": {
+    "en": "Ansys official documentation",
+    "zh": "Ansys 官方文档"
+   },
+   "summary": {
+    "en": "45 entries pointing to the APDL Help: command reference, element reference, analysis guides and technology guides.",
+    "zh": "45 条指向 APDL 帮助的条目：命令参考、单元参考、分析指南与技术指南。"
+   },
+   "detail": {
+    "en": "Official documentation is the authority on field order, KEYOPT meanings and release-specific behaviour. It outranks any textbook or paper when they disagree, and it is the only acceptable source for a command that is not in the verified cards.",
+    "zh": "字段顺序、KEYOPT 含义与版本差异以官方文档为准。与教材或论文冲突时官方文档优先；对于未收录在已验证命令卡片中的命令，官方文档是唯一可接受的依据。"
+   },
+   "tags": [
+    "documentation"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md"
+   ],
+   "templates": [],
+   "stats": {
+    "records": 45
+   },
+   "pos": [
+    -36.54,
+    7.56,
+    -8.55
+   ],
+   "sources": [
+    "SRC-0002",
+    "SRC-0027",
+    "SRC-0028",
+    "SRC-0029",
+    "SRC-0030",
+    "SRC-0031"
+   ]
+  },
+  {
+   "id": "ev:books_standards",
+   "type": "evidence",
+   "group": "evidence",
+   "label": {
+    "en": "Books, standards and manuals",
+    "zh": "书籍、标准与手册"
+   },
+   "summary": {
+    "en": "24 curated entries: design codes, bridge engineering textbooks and modelling manuals.",
+    "zh": "24 条精选条目：设计规范、桥梁工程教材与建模手册。"
+   },
+   "detail": {
+    "en": "Covers concrete and steel design codes, bridge loading standards, structural dynamics texts and finite-element modelling guides. They anchor material values, load combinations and allowable stress checks.",
+    "zh": "涵盖混凝土与钢结构设计规范、桥梁荷载标准、结构动力学教材与有限元建模指南，用于支撑材料取值、荷载组合与容许应力校核。"
+   },
+   "tags": [
+    "standards"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md"
+   ],
+   "templates": [],
+   "stats": {
+    "records": 24
+   },
+   "pos": [
+    -55.4,
+    -18.2,
+    20.08
+   ],
+   "sources": [
+    "SRC-0396",
+    "SRC-2333",
+    "SRC-5927",
+    "SRC-6414",
+    "SRC-0001",
+    "SRC-0047"
+   ]
+  },
+  {
+   "id": "ev:limits",
+   "type": "evidence",
+   "group": "evidence",
+   "label": {
+    "en": "What the catalogue is not",
+    "zh": "文献目录的边界"
+   },
+   "summary": {
+    "en": "The catalogue proves coverage and traceability; it does not prove that every listed paper was read or validated.",
+    "zh": "目录能证明覆盖面与可追溯性，但不能证明每篇文献都被阅读或验证过。"
+   },
+   "detail": {
+    "en": "Metadata quality varies by publisher, abstracts are sometimes missing and coverage of Chinese-language journals through OpenAlex is partial. Content claims in this knowledge base are therefore anchored to E1-E3 sources; E4/E5 entries are discovery aids.",
+    "zh": "元数据质量因出版商而异，部分记录缺少摘要，OpenAlex 对中文期刊的覆盖并不完整。因此知识库中的技术结论锚定在 E1-E3 来源上，E4/E5 条目只作为检索线索。"
+   },
+   "tags": [
+    "limitations"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md"
+   ],
+   "templates": [],
+   "pos": [
+    -78.46,
+    -13.7,
+    5.85
+   ],
+   "sources": [
+    "SRC-0072",
+    "SRC-0153",
+    "SRC-0284",
+    "SRC-0303",
+    "SRC-0362",
+    "SRC-0675"
+   ]
+  },
+  {
+   "id": "ev:bibliography",
+   "type": "evidence",
+   "group": "evidence",
+   "label": {
+    "en": "Bibliography exports",
+    "zh": "书目导出"
+   },
+   "summary": {
+    "en": "sources.jsonl, CSV, BibTeX, RIS and a compact atlas/sources.json for the desktop library.",
+    "zh": "sources.jsonl、CSV、BibTeX、RIS，以及供桌面文献库使用的精简版 atlas/sources.json。"
+   },
+   "detail": {
+    "en": "Every record has a stable uid (SRC-0001 ...), title, year, authors, venue, DOI when available, landing URL, open-access URL and a topic label. The Atlas evidence panel searches the compact file locally with no network access.",
+    "zh": "每条记录都有稳定的 uid（SRC-0001 起）、标题、年份、作者、来源、可用时的 DOI、落地页 URL、开放获取 URL 与主题标签。Atlas 文献面板在本地搜索精简文件，无需联网。"
+   },
+   "tags": [
+    "bibliography",
+    "formats"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md",
+    "sources/sources.bib"
+   ],
+   "templates": [],
+   "pos": [
+    -68.88,
+    -23.99,
+    0.61
+   ],
+   "sources": [
+    "SRC-2982",
+    "SRC-4182",
+    "SRC-4796"
+   ]
+  },
+  {
+   "id": "sec:beam_i",
+   "type": "section",
+   "group": "section",
+   "label": {
+    "en": "I-section (SECTYPE,BEAM,I)",
+    "zh": "工字形截面（SECTYPE,BEAM,I）"
+   },
+   "summary": {
+    "en": "SECDATA takes six values: W1, W2, W3, t1, t2, t3.",
+    "zh": "SECDATA 依次输入六个值：W1、W2、W3、t1、t2、t3。"
+   },
+   "detail": {
+    "en": "W1 and W2 are the bottom and top flange widths, W3 the total depth, t1 and t2 the flange thicknesses and t3 the web thickness. A T-girder with an effective slab is modelled as an equivalent I by setting the top flange to the effective slab width and thickness. BEAM188/189 use this section and ignore real constants.",
+    "zh": "W1、W2 分别为下、上翼缘宽度，W3 为总高，t1、t2 为翼缘厚度，t3 为腹板厚度。带有效翼缘板的 T 梁可等效为工字形：上翼缘取有效板宽与板厚。BEAM188/189 使用该截面并忽略实常数。"
+   },
+   "tags": [
+    "section",
+    "beam"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/08_command_cards.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage",
+    "07_elastomeric_bearing_springs"
+   ],
+   "pos": [
+    2.16,
+    39.94,
+    -11.48
+   ],
+   "sources": [
+    "SRC-0027",
+    "SRC-0028",
+    "SRC-2280",
+    "SRC-2875",
+    "SRC-4121",
+    "SRC-6415"
+   ]
+  },
+  {
+   "id": "sec:beam_rect",
+   "type": "section",
+   "group": "section",
+   "label": {
+    "en": "Rectangular section (SECTYPE,BEAM,RECT)",
+    "zh": "矩形截面（SECTYPE,BEAM,RECT）"
+   },
+   "summary": {
+    "en": "SECDATA,B,H where B is along local y and H along local z.",
+    "zh": "SECDATA,B,H，其中 B 沿局部 y 轴，H 沿局部 z 轴。"
+   },
+   "detail": {
+    "en": "For a horizontal beam the element local y axis is vertical, so the first value is the vertical depth and the second is the transverse width. Swapping them is the classic cause of a beam that is ten times too flexible about the wrong axis. A single linear BEAM188 element was measured 1.87 times too flexible compared with the Timoshenko result.",
+    "zh": "水平梁的单元局部 y 轴竖直，因此第一个值是竖向高度，第二个值是横向宽度。写反是梁绕错轴、刚度过小的典型原因。实测单个线性 BEAM188 单元的挠度约为 Timoshenko 解的 1.87 倍。"
+   },
+   "tags": [
+    "section",
+    "orientation"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pitfall": "pit:section_axis",
+   "pos": [
+    -10.56,
+    37.8,
+    -9.6
+   ],
+   "sources": [
+    "SRC-0011",
+    "SRC-0027",
+    "SRC-0028",
+    "SRC-0207",
+    "SRC-0317",
+    "SRC-0390"
+   ]
+  },
+  {
+   "id": "sec:shell_thick",
+   "type": "section",
+   "group": "section",
+   "label": {
+    "en": "Shell thickness (SECTYPE,SHELL)",
+    "zh": "壳厚定义（SECTYPE,SHELL）"
+   },
+   "summary": {
+    "en": "SHELL181 takes thickness through SECTYPE,SHELL + SECDATA,t or through real constant R.",
+    "zh": "SHELL181 的厚度可用 SECTYPE,SHELL 加 SECDATA,t 定义，也可用实常数 R 定义。"
+   },
+   "detail": {
+    "en": "The project templates use SECTYPE,SHELL,SECNUM and SECDATA,t so that each plate group (top slab, cantilever, web, bottom slab, diaphragm) has an explicit thickness. Shell section offset can place the midsurface at the top or bottom face when the drawing dimensions refer to faces.",
+    "zh": "项目模板使用 SECTYPE,SHELL、SECNUM 与 SECDATA,t，使每组板（顶板、悬臂板、腹板、底板、横隔板）都有明确厚度。图纸尺寸若以板面为基准，可用壳截面偏置把中面移到相应位置。"
+   },
+   "tags": [
+    "section",
+    "shell"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [
+    "02_continuous_box_girder_shell"
+   ],
+   "pos": [
+    -22.0,
+    42.43,
+    -38.25
+   ],
+   "sources": [
+    "SRC-0014",
+    "SRC-0042",
+    "SRC-2408",
+    "SRC-3042",
+    "SRC-3693",
+    "SRC-0015"
+   ]
+  },
+  {
+   "id": "sec:equiv_section",
+   "type": "section",
+   "group": "section",
+   "label": {
+    "en": "Equivalent section",
+    "zh": "等效截面"
+   },
+   "summary": {
+    "en": "A grillage girder is not the real T or box: it must match at least area and bending stiffness about both axes.",
+    "zh": "梁格中的主梁不是真实 T 梁或箱梁：至少要同时匹配面积与两个方向的抗弯刚度。"
+   },
+   "detail": {
+    "en": "For a T-girder, set the I-section top flange to the effective slab width and the slab thickness, then check that the resulting area and Iyy match the hand calculation. The QA gate reports derived area, centroid, Iyy and Izz so the equivalent section can be compared against the drawing table.",
+    "zh": "对 T 梁，把工字形上翼缘取为有效板宽与板厚，再核对所得面积与 Iyy 是否与手算一致。质量门会输出派生面积、形心、Iyy 与 Izz，便于与图纸截面表对照。"
+   },
+   "tags": [
+    "section",
+    "grillage"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    -3.72,
+    47.91,
+    -22.37
+   ],
+   "sources": [
+    "SRC-0480",
+    "SRC-3088",
+    "SRC-5485",
+    "SRC-5752",
+    "SRC-6264",
+    "SRC-0462"
+   ]
+  },
+  {
+   "id": "sec:orientation",
+   "type": "section",
+   "group": "section",
+   "label": {
+    "en": "Section axes and offsets",
+    "zh": "截面局部轴与偏置"
+   },
+   "summary": {
+    "en": "Local axes decide which direction is the strong axis; SECOFFSET shifts the beam reference line.",
+    "zh": "局部轴决定强轴方向；SECOFFSET 移动梁的参考线。"
+   },
+   "detail": {
+    "en": "BEAM188 local x runs along the element from node I to J, local y is perpendicular in the section plane and local z completes the frame. For horizontal members local y is vertical, so the section depth must be entered first. Offsets let the reference line sit at the centroid, top flange or slab mid-plane without changing the mesh.",
+    "zh": "BEAM188 局部 x 由节点 I 指向 J，局部 y 在截面平面内与之垂直，局部 z 构成右手系。水平构件局部 y 竖直，因此截面高度必须先输入。偏置可让参考线位于形心、上翼缘或板中面，而无需改动网格。"
+   },
+   "tags": [
+    "section",
+    "orientation"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    -23.49,
+    41.57,
+    -14.07
+   ],
+   "sources": [
+    "SRC-4711",
+    "SRC-0207",
+    "SRC-0390",
+    "SRC-0444",
+    "SRC-1237",
+    "SRC-1473"
+   ]
+  },
+  {
+   "id": "mat:concrete_elastic",
+   "type": "material",
+   "group": "material",
+   "label": {
+    "en": "Concrete, linear elastic",
+    "zh": "混凝土线弹性"
+   },
+   "summary": {
+    "en": "MP,EX,1,E; MP,PRXY,1,nu; MP,DENS,1,rho with E = 3.45e10 Pa for C50.",
+    "zh": "MP,EX,1,E；MP,PRXY,1,nu；MP,DENS,1,rho，C50 取 E = 3.45e10 Pa。"
+   },
+   "detail": {
+    "en": "Linear elastic concrete is the baseline for global static, modal and buckling checks. Density is required for self weight because ACEL uses mass. A thermal expansion coefficient is added with MP,ALPX when temperature loads are present. C50: E = 3.45e4 MPa, nu = 0.2, rho = 2500 kg/m3.",
+    "zh": "线弹性混凝土是整体静力、模态与屈曲分析的基线。自重通过 ACEL 施加，因此必须定义密度。有温度荷载时用 MP,ALPX 补充线膨胀系数。C50：E = 3.45e4 MPa，nu = 0.2，rho = 2500 kg/m3。"
+   },
+   "tags": [
+    "material",
+    "concrete"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/08_command_cards.md"
+   ],
+   "templates": [],
+   "pos": [
+    26.09,
+    33.52,
+    -47.63
+   ],
+   "sources": [
+    "SRC-2606",
+    "SRC-2890",
+    "SRC-3712",
+    "SRC-3909",
+    "SRC-5975",
+    "SRC-0085"
+   ]
+  },
+  {
+   "id": "mat:steel",
+   "type": "material",
+   "group": "material",
+   "label": {
+    "en": "Structural steel",
+    "zh": "结构钢"
+   },
+   "summary": {
+    "en": "E = 2.06e11 Pa, nu = 0.3, rho = 7850 kg/m3; yield and hardening only for nonlinear work.",
+    "zh": "E = 2.06e11 Pa，nu = 0.3，rho = 7850 kg/m3；仅非线性分析才需要屈服与硬化参数。"
+   },
+   "detail": {
+    "en": "Use MP,EX and MP,PRXY for elastic truss, arch and cable-stayed models. For elastoplastic checks add TB,BISO or TB,MISO with the measured or code yield strength; for composite sections, either smeared material or separate beam and shell layers with shared nodes.",
+    "zh": "弹性桁架、拱与斜拉桥模型用 MP,EX 与 MP,PRXY 即可。弹塑性校核再加 TB,BISO 或 TB,MISO 并输入实测或规范屈服强度；组合截面可用等效材料，也可用梁壳分层并共享节点。"
+   },
+   "tags": [
+    "material",
+    "steel"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    22.99,
+    63.05,
+    -30.66
+   ],
+   "sources": [
+    "SRC-5863",
+    "SRC-0097",
+    "SRC-0377",
+    "SRC-0533",
+    "SRC-0534",
+    "SRC-1096"
+   ]
+  },
+  {
+   "id": "mat:concrete_nonlinear",
+   "type": "material",
+   "group": "material",
+   "label": {
+    "en": "Concrete plasticity and cracking",
+    "zh": "混凝土塑性开裂"
+   },
+   "summary": {
+    "en": "TB,CONCR with William-Warnke failure surface, TB,MISO or TB,DP for confined and nonlinear work.",
+    "zh": "TB,CONCR 配合 William-Warnke 破坏面，或用 TB,MISO、TB,DP 处理约束混凝土与非线性问题。"
+   },
+   "detail": {
+    "en": "Nonlinear concrete is justified for ultimate capacity, local anchorage and contact problems, not for routine global design checks. It needs load stepping, convergence controls and a convergence study; an unconverged run is not a result. Use SOLID185/186 or layered SHELL181 with the material model.",
+    "zh": "混凝土非线性适用于极限承载力、局部锚固与接触问题，不用于常规整体设计校核。它需要荷载步控制、收敛控制与网格收敛研究；未收敛的计算不构成结果。可配合 SOLID185/186 或分层 SHELL181 使用。"
+   },
+   "tags": [
+    "material",
+    "nonlinear"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    27.6,
+    17.08,
+    -48.62
+   ],
+   "sources": [
+    "SRC-5510",
+    "SRC-0326",
+    "SRC-0374",
+    "SRC-0823",
+    "SRC-1422",
+    "SRC-1497"
+   ]
+  },
+  {
+   "id": "mat:prestress",
+   "type": "material",
+   "group": "material",
+   "label": {
+    "en": "Prestressing steel and tendon force",
+    "zh": "预应力筋与张拉力"
+   },
+   "summary": {
+    "en": "Model tendons as LINK180 with initial strain, or as forces, or with PRETS179 on a cut mesh.",
+    "zh": "预应力筋可用带初始应变的 LINK180、等效荷载，或在切分网格上用 PRETS179 模拟。"
+   },
+   "detail": {
+    "en": "For global prestress effects, equivalent loads or LINK180 with INISTATE/initial strain are sufficient. For local anchorage stress use SOLID with PRETS179 and a loaded tendon surface. Record the tendon force, area, E and the loss assumption; a missing loss statement makes the result meaningless.",
+    "zh": "整体预应力效应可用等效荷载或带 INISTATE/初始应变的 LINK180。锚固区局部应力用 SOLID 加 PRETS179 与受载索面。必须记录张拉力、面积、弹性模量与损失假定；缺少损失说明的结果没有意义。"
+   },
+   "tags": [
+    "material",
+    "prestress"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    24.58,
+    10.63,
+    -35.38
+   ],
+   "sources": [
+    "SRC-2400",
+    "SRC-2842",
+    "SRC-3560",
+    "SRC-3562",
+    "SRC-4748",
+    "SRC-6125"
+   ]
+  },
+  {
+   "id": "mat:rubber_damping",
+   "type": "material",
+   "group": "material",
+   "label": {
+    "en": "Bearing rubber and damping",
+    "zh": "支座橡胶与阻尼"
+   },
+   "summary": {
+    "en": "Linear bearing stiffness for global models; hyperelastic or viscoelastic models only for local bearing checks.",
+    "zh": "整体模型用支座线性刚度；仅局部支座分析才用超弹性或黏弹性模型。"
+   },
+   "detail": {
+    "en": "An elastomeric bearing in a global model is a set of springs: K_V = E_c*A/t, K_H = G*A/t, K_T similar. For seismic isolation, COMBIN40 or a bilinear idealisation captures yielding. Material damping is entered with DMPRAT or MDAMP; Rayleigh damping with ALPHAD and BETAD.",
+    "zh": "整体模型中的板式橡胶支座用一组弹簧表示：K_V = E_c*A/t，K_H = G*A/t，K_T 类似。隔震分析可用 COMBIN40 或双线性模型表达屈服。材料阻尼用 DMPRAT 或 MDAMP；Rayleigh 阻尼用 ALPHAD 与 BETAD。"
+   },
+   "tags": [
+    "material",
+    "bearing",
+    "damping"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    62.96,
+    30.01,
+    7.33
+   ],
+   "sources": [
+    "SRC-6668",
+    "SRC-5711",
+    "SRC-5919",
+    "SRC-5962",
+    "SRC-0344",
+    "SRC-2332"
+   ]
+  },
+  {
+   "id": "comp:bearing_fixed",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Fixed bearing",
+    "zh": "固定支座"
+   },
+   "summary": {
+    "en": "Restrains UY, UZ and UX at one girder end; all other bearings remain free in X.",
+    "zh": "在某一主梁端约束 UY、UZ、UX；其余支座在 X 向自由。"
+   },
+   "detail": {
+    "en": "A simply supported grillage needs exactly one longitudinally fixed bearing to remove rigid-body motion in X. Fixing every bearing in X restrains thermal expansion and creates large artificial axial forces. In the verified template 01 girder 1 at x = 0 is fixed, the rest slide.",
+    "zh": "简支梁格必须恰有一个纵向固定支座来消除 X 向刚体位移。若所有支座都约束 X，会约束温度伸缩并产生很大的虚假轴力。已验证的模板 01 中仅 1 号梁 x = 0 端固定，其余滑动。"
+   },
+   "tags": [
+    "support",
+    "bearing"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage"
+   ],
+   "pos": [
+    28.98,
+    33.41,
+    19.57
+   ],
+   "sources": [
+    "SRC-2116",
+    "SRC-2064",
+    "SRC-3221",
+    "SRC-5449",
+    "SRC-2433",
+    "SRC-2607"
+   ]
+  },
+  {
+   "id": "comp:bearing_elastomeric",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Elastomeric bearing springs",
+    "zh": "板式橡胶支座弹簧"
+   },
+   "summary": {
+    "en": "Three coincident-node COMBIN14 springs per bearing: KEYOPT(2) = 1, 2, 3 for UX, UY, UZ.",
+    "zh": "每个支座用三个重合节点的 COMBIN14 弹簧：KEYOPT(2) 分别为 1、2、3 对应 UX、UY、UZ。"
+   },
+   "detail": {
+    "en": "The bearing is split into horizontal, vertical and transverse stiffness with real constants K_H, K_V, K_T. Bottom nodes are fixed, top nodes are girder end nodes. The verified run gave a bearing settlement of 0.234 mm under a 1.87 MN total reaction, matching W/(4*K_V) for four bearings.",
+    "zh": "支座分为水平、竖向与横向三个刚度，用实常数 K_H、K_V、K_T 定义。底部节点固定，顶部节点为主梁端节点。实测在 1.87 MN 总反力下支座沉降 0.234 mm，与四支座 W/(4*K_V) 一致。"
+   },
+   "tags": [
+    "support",
+    "bearing",
+    "spring"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "07_elastomeric_bearing_springs"
+   ],
+   "pos": [
+    41.38,
+    38.18,
+    1.84
+   ],
+   "sources": [
+    "SRC-2587",
+    "SRC-3158",
+    "SRC-3389",
+    "SRC-4163",
+    "SRC-4645",
+    "SRC-4819"
+   ]
+  },
+  {
+   "id": "comp:diaphragm",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Diaphragms and cross frames",
+    "zh": "横隔板与横撑"
+   },
+   "summary": {
+    "en": "Transverse diaphragms transfer load between girders and restrain torsion; they are not optional in a grillage.",
+    "zh": "横隔板在主梁之间传递荷载并约束扭转；在梁格模型中不是可选项。"
+   },
+   "detail": {
+    "en": "Model end diaphragms at both supports and intermediate diaphragms at midspan or third points with BEAM188 rectangular sections sharing the girder nodes. In truss and arch bridges the equivalent is the top lateral bracing plus end portal frames, which must connect the top system to the supported bottom nodes.",
+    "zh": "在两端支座与跨中或三分点用 BEAM188 矩形截面横隔梁建模，并与主梁共享节点。桁架桥与拱桥中的对应构件是上平联加端门架，且必须把顶部体系连接到受支承的下部节点。"
+   },
+   "tags": [
+    "component",
+    "diaphragm"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage",
+    "06_truss_bridge"
+   ],
+   "pos": [
+    15.07,
+    29.79,
+    3.47
+   ],
+   "sources": [
+    "SRC-4382",
+    "SRC-6315",
+    "SRC-2248",
+    "SRC-2800",
+    "SRC-4682",
+    "SRC-0309"
+   ]
+  },
+  {
+   "id": "comp:bracing",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Lateral and portal bracing",
+    "zh": "平联与门架支撑"
+   },
+   "summary": {
+    "en": "The top chord system needs a load path down to the supports; without it UZ becomes a mechanism.",
+    "zh": "上弦体系需要传力路径通到支座；否则 UZ 方向形成机构。"
+   },
+   "detail": {
+    "en": "In the 80 m through-truss template the top lateral X-bracing existed but was not tied to the supported bottom chord nodes, and the solver reported a small pivot in UZ. Adding end portal diagonals connecting top and bottom chord nodes removed the mechanism and the model ran with zero warnings.",
+    "zh": "在 80 m 下承式钢桁架模板中，顶部横向 X 支撑虽然存在，却没有与受支承的下弦节点连接，求解器报 UZ 小主元。增加连接上下弦节点的端门架斜撑后机构消除，模型零警告通过。"
+   },
+   "tags": [
+    "component",
+    "bracing",
+    "stability"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "06_truss_bridge"
+   ],
+   "pitfall": "pit:truss_uz",
+   "pos": [
+    31.62,
+    12.45,
+    5.3
+   ],
+   "sources": [
+    "SRC-4937",
+    "SRC-2833",
+    "SRC-0673",
+    "SRC-2205",
+    "SRC-2342",
+    "SRC-2364"
+   ]
+  },
+  {
+   "id": "comp:cable_anchor",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Cable and hanger anchors",
+    "zh": "斜拉索与吊杆锚固"
+   },
+   "summary": {
+    "en": "LINK180 cables connect tower and deck nodes directly; anchors are the nodes where the link ends.",
+    "zh": "LINK180 索单元直接连接塔与桥面节点；锚固点即索端节点。"
+   },
+   "detail": {
+    "en": "In a spine model the cable anchors at the deck centreline node, which introduces a small eccentricity error that is acceptable for global behaviour. In the 200 m cable-stayed template eight LINK180 cables all carried tension between 316.8 and 800.2 kN; cable force was extracted with ETABLE,SMISC,1 and PRETAB.",
+    "zh": "在单脊梁模型中索锚固于桥面中心线节点，带来的小偏心误差对整体受力可以接受。200 m 斜拉桥模板中 8 根 LINK180 索均为拉力，约 316.8 至 800.2 kN；索力用 ETABLE,SMISC,1 与 PRETAB 提取。"
+   },
+   "tags": [
+    "component",
+    "cable"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "03_cable_stayed_bridge",
+    "05_suspension_bridge"
+   ],
+   "pos": [
+    29.78,
+    20.23,
+    -9.61
+   ],
+   "sources": [
+    "SRC-1963",
+    "SRC-1994",
+    "SRC-3397",
+    "SRC-3546",
+    "SRC-3678",
+    "SRC-3810"
+   ]
+  },
+  {
+   "id": "comp:tower_deck",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Tower-deck connection",
+    "zh": "塔梁连接"
+   },
+   "summary": {
+    "en": "A cable-stayed deck is usually continuous past the tower with vertical and transverse restraint, not full fixity.",
+    "zh": "斜拉桥桥面通常连续通过桥塔，在竖向与横向受约束，而不是完全固结。"
+   },
+   "detail": {
+    "en": "Model the tower as a fixed-base frame and the deck as a continuous beam. The deck is restrained vertically and transversely at the tower but free to rotate; longitudinal fixity is a design choice that changes the girder axial force. The verified template 03 fixes the tower base and supports the deck at the tower node in UY and UZ.",
+    "zh": "桥塔按底部固结的框架建模，桥面按连续梁建模。桥面在塔处受竖向与横向约束但可转动；纵向是否固定是设计选择，直接影响主梁轴力。已验证的模板 03 固结塔底，并在塔处节点约束桥面 UY 与 UZ。"
+   },
+   "tags": [
+    "component",
+    "cable-stayed"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "03_cable_stayed_bridge"
+   ],
+   "pos": [
+    28.07,
+    24.8,
+    2.5
+   ],
+   "sources": [
+    "SRC-1257",
+    "SRC-3797",
+    "SRC-5156",
+    "SRC-0104",
+    "SRC-0188",
+    "SRC-0212"
+   ]
+  },
+  {
+   "id": "comp:expansion_joint",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Expansion joints",
+    "zh": "伸缩缝"
+   },
+   "summary": {
+    "en": "Joints release longitudinal movement and sometimes rotation; model them as free or spring connections, never as continuous beams.",
+    "zh": "伸缩缝释放纵向位移，有时也释放转角；应建为自由或弹簧连接，绝不能当成连续梁。"
+   },
+   "detail": {
+    "en": "A deck with two fixed piers and a continuous girder will develop large thermal forces. Represent each joint by the DOF it releases: usually UX free, UY and UZ restrained, ROT restrained or partially released. For vehicle load effects across the joint, a local solid or shell submodel is required.",
+    "zh": "若连续梁有两个固定墩，温度作用下会产生很大内力。按伸缩缝实际释放的自由度建模：通常 UX 自由，UY、UZ 约束，转角约束或部分释放。跨缝车辆荷载效应需要局部实体或壳子模型。"
+   },
+   "tags": [
+    "boundary",
+    "joint"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    56.23,
+    41.31,
+    17.89
+   ],
+   "sources": [
+    "SRC-5116",
+    "SRC-6239",
+    "SRC-4373",
+    "SRC-4739",
+    "SRC-6108",
+    "SRC-0333"
+   ]
+  },
+  {
+   "id": "comp:pier_abutment",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Pier and abutment",
+    "zh": "桥墩与桥台"
+   },
+   "summary": {
+    "en": "Piers are fixed-base frames or beams; their stiffness relative to the bearings decides how much longitudinal force they take.",
+    "zh": "桥墩是底部固结的框架或梁；相对支座的刚度决定其分担多少纵向力。"
+   },
+   "detail": {
+    "en": "Model a cantilever pier with BEAM188, fixed at the base, with the cap beam connected at the top. Abutments are modelled as rigid or spring supports. The verified 30 m pier template buckled at a factor of 16.33 under 1 MN, against a Euler estimate of 16.34.",
+    "zh": "悬臂墩用 BEAM188 建模、底部固结，顶部连接盖梁。桥台按刚性或弹簧支承建模。已验证的 30 m 桥墩模板在 1 MN 参考荷载下屈曲因子为 16.33，Euler 估算为 16.34。"
+   },
+   "tags": [
+    "component",
+    "pier"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "08_pier_buckling"
+   ],
+   "pos": [
+    16.76,
+    33.16,
+    -11.0
+   ],
+   "sources": [
+    "SRC-0673",
+    "SRC-1922",
+    "SRC-2189",
+    "SRC-4554",
+    "SRC-6218",
+    "SRC-0291"
+   ]
+  },
+  {
+   "id": "comp:foundation_soil",
+   "type": "component",
+   "group": "component",
+   "label": {
+    "en": "Foundation and soil-structure interaction",
+    "zh": "基础与土-结构相互作用"
+   },
+   "summary": {
+    "en": "Pile groups and foundations become equivalent stiffness matrices or COMBIN14 springs at the pier base.",
+    "zh": "群桩与基础在墩底等效为刚度矩阵或 COMBIN14 弹簧。"
+   },
+   "detail": {
+    "en": "A full soil model is rarely justified for a superstructure study. Use a 6x6 foundation stiffness matrix (CP, CE or MATRIX27) or three translational springs per pier base, and report where the stiffness came from. Soil springs change the longitudinal force split between piers and the fundamental frequency.",
+    "zh": "对上部结构研究而言完整土体模型通常不必要。可采用 6×6 基础刚度矩阵（CP、CE 或 MATRIX27），或在每个墩底用三个平动弹簧，并说明刚度来源。土弹簧会改变墩间纵向力分配与结构基频。"
+   },
+   "tags": [
+    "component",
+    "soil",
+    "boundary"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    37.29,
+    9.83,
+    -20.16
+   ],
+   "sources": [
+    "SRC-3119",
+    "SRC-3219",
+    "SRC-6569",
+    "SRC-2158",
+    "SRC-2427",
+    "SRC-3459"
+   ]
+  },
+  {
+   "id": "el:beam188",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "BEAM188",
+    "zh": "BEAM188 梁单元"
+   },
+   "summary": {
+    "en": "3D Timoshenko beam, the default for girders, diaphragms, towers and truss chords in the templates.",
+    "zh": "三维 Timoshenko 梁单元，是模板中主梁、横隔梁、桥塔与桁架弦杆的默认选择。"
+   },
+   "detail": {
+    "en": "KEYOPT(3) selects interpolation: 0 linear, 2 quadratic, 3 cubic. The verified templates use KEYOPT(3) = 3 because a single linear element was measured 1.87 times too flexible. BEAM188 takes its section from SECTYPE/SECDATA and ignores real constants. Shear deformation is included, which matters for deep concrete girders.",
+    "zh": "KEYOPT(3) 选择插值阶次：0 线性、2 二次、3 三次。已验证模板统一使用 KEYOPT(3) = 3，因为实测单个线性单元挠度偏大 1.87 倍。BEAM188 通过 SECTYPE/SECDATA 定义截面并忽略实常数。它包含剪切变形，对深梁尤为重要。"
+   },
+   "tags": [
+    "element",
+    "beam"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/08_command_cards.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage",
+    "03_cable_stayed_bridge",
+    "04_arch_bridge",
+    "06_truss_bridge",
+    "08_pier_buckling",
+    "09_moving_load_influence"
+   ],
+   "pitfall": "pit:beam_linear",
+   "pos": [
+    -1.61,
+    17.23,
+    -12.37
+   ],
+   "sources": [
+    "SRC-2298",
+    "SRC-2725",
+    "SRC-0012",
+    "SRC-0041",
+    "SRC-2419",
+    "SRC-2450"
+   ]
+  },
+  {
+   "id": "el:beam189",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "BEAM189",
+    "zh": "BEAM189 梁单元"
+   },
+   "summary": {
+    "en": "Quadratic 3-node beam, a drop-in alternative to BEAM188 for curved members and higher-order bending.",
+    "zh": "二次三节点梁单元，可作为 BEAM188 的替代，适合曲线构件与更高阶弯曲。"
+   },
+   "detail": {
+    "en": "BEAM189 shares the SECTYPE/SECDATA interface with BEAM188 but uses three nodes per element, so mesh connectivity must include mid-side nodes. It is rarely needed for straight bridge girders with cubic BEAM188, and was not used in the verified templates.",
+    "zh": "BEAM189 与 BEAM188 共用 SECTYPE/SECDATA 接口，但每个单元三个节点，网格连接必须包含中间节点。对采用三次插值 BEAM188 的直梁桥通常没有必要，已验证模板中未使用。"
+   },
+   "tags": [
+    "element",
+    "beam"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    17.6,
+    59.7,
+    -54.3
+   ],
+   "sources": [
+    "SRC-0013",
+    "SRC-5476",
+    "SRC-0012",
+    "SRC-0041",
+    "SRC-0140",
+    "SRC-0155"
+   ]
+  },
+  {
+   "id": "el:shell181",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "SHELL181",
+    "zh": "SHELL181 壳单元"
+   },
+   "summary": {
+    "en": "4-node shell with membrane and bending behaviour, used for box-girder slabs, webs and diaphragms.",
+    "zh": "四节点壳单元，兼具膜与弯曲行为，用于箱梁顶底板、腹板与横隔板。"
+   },
+   "detail": {
+    "en": "SHELL181 handles thin to moderately thick plates with linear or quadratic in-plane behaviour and supports layered composite sections. In template 02 each plate group has its own SECTYPE thickness. Mesh density must resolve the diaphragm and web panel; shell models are not a substitute for local solid checks at anchorages.",
+    "zh": "SHELL181 适用于薄板到中等厚度板，可分层模拟复合材料。模板 02 中每组板使用独立的 SECTYPE 厚度。网格密度需能刻画横隔板与腹板区格；壳模型不能替代锚固区局部实体校核。"
+   },
+   "tags": [
+    "element",
+    "shell"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [
+    "02_continuous_box_girder_shell"
+   ],
+   "pos": [
+    -17.35,
+    25.12,
+    -32.8
+   ],
+   "sources": [
+    "SRC-0014",
+    "SRC-0817",
+    "SRC-0042",
+    "SRC-1236",
+    "SRC-2030",
+    "SRC-4171"
+   ]
+  },
+  {
+   "id": "el:shell281",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "SHELL281",
+    "zh": "SHELL281 壳单元"
+   },
+   "summary": {
+    "en": "8-node quadratic shell for higher accuracy when bending gradients dominate.",
+    "zh": "八节点二次壳单元，在弯曲梯度显著时精度更高。"
+   },
+   "detail": {
+    "en": "SHELL281 uses the same section definitions as SHELL181 with quadratic interpolation. Use it for thin cantilever slabs and shell buckling studies where SHELL181 would need a very fine mesh. It increases run time and requires matched mid-side nodes.",
+    "zh": "SHELL281 使用与 SHELL181 相同的截面定义，但为二次插值。适用于薄悬臂板与壳屈曲研究，可避免 SHELL181 所需的极密网格。代价是计算时间增加，且需要匹配中间节点。"
+   },
+   "tags": [
+    "element",
+    "shell"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    -4.26,
+    53.15,
+    -43.71
+   ],
+   "sources": [
+    "SRC-0015",
+    "SRC-0014",
+    "SRC-1778",
+    "SRC-4156",
+    "SRC-0042",
+    "SRC-0107"
+   ]
+  },
+  {
+   "id": "el:solid185",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "SOLID185",
+    "zh": "SOLID185 实体单元"
+   },
+   "summary": {
+    "en": "8-node brick for local anchorage, bearing and contact submodels.",
+    "zh": "八节点六面体单元，用于锚固区、支座与接触子模型。"
+   },
+   "detail": {
+    "en": "SOLID185 is the workhorse for local stress and contact. It needs a structured or swept mesh for accuracy, and a submodel is normally driven by displacements cut from the global model at the boundary. It is not efficient for whole-bridge models.",
+    "zh": "SOLID185 是局部应力与接触分析的主力单元。为保证精度需要结构化或扫掠网格，通常作为子模型由整体模型边界位移驱动。用于全桥整体模型效率很低。"
+   },
+   "tags": [
+    "element",
+    "solid"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    0.46,
+    42.2,
+    -62.1
+   ],
+   "sources": [
+    "SRC-0154",
+    "SRC-0316",
+    "SRC-0656",
+    "SRC-2580",
+    "SRC-4327",
+    "SRC-5469"
+   ]
+  },
+  {
+   "id": "el:solid186",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "SOLID186",
+    "zh": "SOLID186 实体单元"
+   },
+   "summary": {
+    "en": "20-node quadratic brick for bending-dominated local regions and stress concentration.",
+    "zh": "二十节点二次六面体单元，适合弯曲主导的局部区域与应力集中。"
+   },
+   "detail": {
+    "en": "SOLID186 avoids shear locking in bending-dominated blocks where linear SOLID185 would need many layers through the thickness. Use it for bearing pads, anchorage zones and fatigue hot spots, with at least two quadratic elements through the thickness.",
+    "zh": "在弯曲主导的块体中，线性 SOLID185 需要很多层网格才能避免剪切锁死，SOLID186 则不需要。用于支座、锚固区与疲劳热点时，厚度方向至少布置两个二次单元。"
+   },
+   "tags": [
+    "element",
+    "solid"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    23.89,
+    46.84,
+    -63.22
+   ],
+   "sources": [
+    "SRC-0017",
+    "SRC-3461",
+    "SRC-0154",
+    "SRC-0234",
+    "SRC-0285",
+    "SRC-0316"
+   ]
+  },
+  {
+   "id": "el:link180",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "LINK180",
+    "zh": "LINK180 杆单元"
+   },
+   "summary": {
+    "en": "3D truss/cable element with tension-only option; used for cables, hangers and truss members.",
+    "zh": "三维杆/索单元，可设受拉-only；用于斜拉索、吊杆与桁架杆件。"
+   },
+   "detail": {
+    "en": "In ANSYS 18.0 LINK180 takes its area through the real constant R,set,area; newer releases also accept SECTYPE,LINK with SECDATA,area. Set KEYOPT(3) = 0 for tension-only cables when slackening is possible. The templates use R,10,0.25*pi*d*d for cables and truss areas of 0.02-0.05 m2.",
+    "zh": "ANSYS 18.0 中 LINK180 通过实常数 R,set,area 定义面积；较新版本也支持 SECTYPE,LINK 加 SECDATA,area。可能松弛的索应设 KEYOPT(3) = 0 为仅受拉。模板中斜拉索用 R,10,0.25*pi*d*d，桁架杆面积取 0.02 至 0.05 m2。"
+   },
+   "tags": [
+    "element",
+    "link",
+    "cable"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/08_command_cards.md"
+   ],
+   "templates": [
+    "03_cable_stayed_bridge",
+    "05_suspension_bridge",
+    "06_truss_bridge"
+   ],
+   "pos": [
+    18.24,
+    13.82,
+    -18.69
+   ],
+   "sources": [
+    "SRC-0961",
+    "SRC-1518",
+    "SRC-3038",
+    "SRC-3532",
+    "SRC-0018",
+    "SRC-0351"
+   ]
+  },
+  {
+   "id": "el:combin14",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "COMBIN14",
+    "zh": "COMBIN14 弹簧单元"
+   },
+   "summary": {
+    "en": "Spring-damper element; at coincident nodes it needs KEYOPT(2) = 1, 2 or 3 for UX, UY or UZ.",
+    "zh": "弹簧-阻尼单元；节点重合时需设 KEYOPT(2) = 1、2 或 3 分别对应 UX、UY、UZ。"
+   },
+   "detail": {
+    "en": "With the default KEYOPT(2) = 0 the element is a longitudinal spring between two distinct nodes, which is not what a bearing is. KEYOPT(3) = 0 selects translational DOF. One element type per DOF is needed because KEYOPT is per type; the templates define types 2, 3 and 4 for UX, UY and UZ.",
+    "zh": "默认 KEYOPT(2) = 0 时它是连接两个不同节点的纵向弹簧，并不符合支座受力。KEYOPT(3) = 0 选择平动自由度。由于 KEYOPT 按单元类型设置，每个自由度需要一个类型；模板用 2、3、4 号类型分别对应 UX、UY、UZ。"
+   },
+   "tags": [
+    "element",
+    "spring",
+    "bearing"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/08_command_cards.md"
+   ],
+   "templates": [
+    "07_elastomeric_bearing_springs"
+   ],
+   "pitfall": "pit:combin14_keyopt",
+   "pos": [
+    37.09,
+    37.72,
+    -19.3
+   ],
+   "sources": [
+    "SRC-0019",
+    "SRC-0040",
+    "SRC-0149",
+    "SRC-0813",
+    "SRC-0993",
+    "SRC-1074"
+   ]
+  },
+  {
+   "id": "el:combin39",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "COMBIN39",
+    "zh": "COMBIN39 非线性弹簧"
+   },
+   "summary": {
+    "en": "Nonlinear force-deflection spring for bearing uplift, gap closure and bilinear isolation behaviour.",
+    "zh": "非线性力-位移弹簧，用于支座抗拔、间隙闭合与双线性隔震。"
+   },
+   "detail": {
+    "en": "COMBIN39 takes a force-displacement curve through the real constant table with the displacement in the first field. A tension-only gap uses a zero-force branch for negative displacement and a steep branch for positive displacement. It is the standard way to model uplift and slackening without contact elements.",
+    "zh": "COMBIN39 通过实常数表输入力-位移曲线，位移在第一个字段。仅受拉间隙可用负位移零力、正位移陡峭的分支。它是在不使用接触单元时模拟抗拔与松弛的标准方法。"
+   },
+   "tags": [
+    "element",
+    "spring",
+    "nonlinear"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    35.91,
+    53.19,
+    -22.46
+   ],
+   "sources": [
+    "SRC-3746",
+    "SRC-3910",
+    "SRC-3921",
+    "SRC-5435",
+    "SRC-5919",
+    "SRC-6668"
+   ]
+  },
+  {
+   "id": "el:mass21",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "MASS21",
+    "zh": "MASS21 质量单元"
+   },
+   "summary": {
+    "en": "Lumped mass for barriers, pavement, vehicles and non-structural components in dynamic models.",
+    "zh": "集中质量单元，用于动力模型中的护栏、铺装、车辆与非结构构件。"
+   },
+   "detail": {
+    "en": "MASS21 adds translational and rotary mass at a node. It is used to include superimposed dead load in modal and seismic models without changing stiffness. Real constants define mass in each direction; rotary inertia is optional.",
+    "zh": "MASS21 在节点上附加平动与转动质量，用于在不改变刚度的情况下把二期恒载计入模态与抗震模型。实常数定义各方向质量，转动惯量可选。"
+   },
+   "tags": [
+    "element",
+    "mass",
+    "dynamic"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    11.27,
+    3.05,
+    -46.01
+   ],
+   "sources": [
+    "SRC-2190",
+    "SRC-4197",
+    "SRC-4263",
+    "SRC-0022",
+    "SRC-0129",
+    "SRC-0287"
+   ]
+  },
+  {
+   "id": "el:surf154",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "SURF154",
+    "zh": "SURF154 表面效应单元"
+   },
+   "summary": {
+    "en": "Surface element for pressure, wind and vehicle loads on arbitrary shell or solid faces.",
+    "zh": "表面效应单元，用于在任意壳面或实体面上施加压力、风荷载与车辆荷载。"
+   },
+   "detail": {
+    "en": "SURF154 applies normal pressure, tangential traction and anisotropic wind pressure to the underlying solid or shell elements. In bridge work it is used for wind pressure distributions and for wheel patch loads when a shell deck is loaded over a small area.",
+    "zh": "SURF154 可在下层实体或壳单元上施加法向压力、切向面力与各向异性风压。桥梁中用于风压分布，以及在小面积轮载作用于壳桥面时的加载。"
+   },
+   "tags": [
+    "element",
+    "surface",
+    "load"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    1.72,
+    15.22,
+    -58.78
+   ],
+   "sources": [
+    "SRC-0998",
+    "SRC-1555",
+    "SRC-3840",
+    "SRC-4131",
+    "SRC-0024",
+    "SRC-0315"
+   ]
+  },
+  {
+   "id": "el:contact",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "Contact pair (TARGE170 / CONTA174)",
+    "zh": "接触对（TARGE170 / CONTA174）"
+   },
+   "summary": {
+    "en": "Surface-to-surface contact for bearing sliding, uplift, wheel contact and composite slip.",
+    "zh": "面-面接触，用于支座滑动、抗拔、车轮接触与组合截面滑移。"
+   },
+   "detail": {
+    "en": "A contact pair needs a target surface, a contact surface, a normal stiffness, friction coefficient and a pinball radius. Contact is nonlinear and expensive; use it only where the mechanism matters. For linear global models, springs and coupled DOF are usually sufficient and more robust.",
+    "zh": "接触对需要目标面、接触面、法向刚度、摩擦系数与 pinball 半径。接触是非线性且昂贵的，只在机制本身重要时使用。线弹性整体模型中弹簧与耦合自由度通常足够且更稳健。"
+   },
+   "tags": [
+    "element",
+    "contact",
+    "nonlinear"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    33.8,
+    32.88,
+    -35.28
+   ],
+   "sources": [
+    "SRC-0457",
+    "SRC-5399",
+    "SRC-5621",
+    "SRC-6253",
+    "SRC-0026",
+    "SRC-0025"
+   ]
+  },
+  {
+   "id": "el:mpc184",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "MPC184",
+    "zh": "MPC184 多点约束单元"
+   },
+   "summary": {
+    "en": "Rigid link or joint element for large-rotation connections where CERIG is not valid.",
+    "zh": "刚性连接或铰接单元，用于 CERIG 不再适用的大转动连接。"
+   },
+   "detail": {
+    "en": "MPC184 has rigid link, rigid beam, universal joint, hinge, slider and screw options. Use it instead of CERIG when the connection rotates significantly, for example a pin connection in a truss or an arch rib joint. It is a constraint element, so it does not add stiffness of its own.",
+    "zh": "MPC184 提供刚性连接、刚性梁、万向节、铰、滑块与螺旋等选项。当连接转动较大（如桁架铰接或拱肋接头）时应替代 CERIG 使用。它是约束单元，本身不增加刚度。"
+   },
+   "tags": [
+    "element",
+    "constraint"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    70.4,
+    33.32,
+    -16.95
+   ],
+   "sources": [
+    "SRC-1699",
+    "SRC-5878",
+    "SRC-0023",
+    "SRC-0953",
+    "SRC-1427",
+    "SRC-3853"
+   ]
+  },
+  {
+   "id": "el:cerig",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "CERIG",
+    "zh": "CERIG 刚性区域"
+   },
+   "summary": {
+    "en": "Rigid region tying a master node to slave nodes, valid for small rotations only.",
+    "zh": "把主节点与从节点绑定为刚性区域，仅在小转动时有效。"
+   },
+   "detail": {
+    "en": "CERIG generates constraint equations that make the region rigid. It is convenient for connecting a beam node to a shell diaphragm or for spreading a bearing reaction over a plate. Under large rotations the small-rotation assumption is violated and MPC184 should be used instead.",
+    "zh": "CERIG 生成使区域刚化的约束方程，便于把梁节点连接到壳横隔板，或把支座反力扩散到板上。大转动时小转动假定失效，应改用 MPC184。"
+   },
+   "tags": [
+    "element",
+    "constraint"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    64.65,
+    25.43,
+    -26.67
+   ],
+   "sources": [
+    "SRC-2579",
+    "SRC-2683",
+    "SRC-4996",
+    "SRC-0029",
+    "SRC-0692",
+    "SRC-2962"
+   ]
+  },
+  {
+   "id": "el:cp_ce",
+   "type": "element",
+   "group": "element",
+   "label": {
+    "en": "CP and CE constraints",
+    "zh": "CP 与 CE 约束"
+   },
+   "summary": {
+    "en": "Coupled DOF and constraint equations for composite action, rigid links and foundation stiffness matrices.",
+    "zh": "耦合自由度与约束方程，用于组合作用、刚性连接与基础刚度矩阵。"
+   },
+   "detail": {
+    "en": "CP couples selected DOF of several nodes into one; CE defines a linear relation between DOF. They are the lightest way to tie a slab to a girder or to impose a rigid diaphragm. Over-constraining (for example CP on all DOF at every bearing) makes a bridge artificially rigid and hides real behaviour.",
+    "zh": "CP 把若干节点的指定自由度耦合为一个；CE 定义自由度之间的线性关系。它们是把板与梁连接或施加刚性横隔板的最轻量方式。过度约束（例如每个支座所有自由度都 CP）会让桥梁虚假刚化，掩盖真实受力。"
+   },
+   "tags": [
+    "element",
+    "constraint"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    46.48,
+    20.21,
+    -32.1
+   ],
+   "sources": [
+    "SRC-1340",
+    "SRC-4045",
+    "SRC-0391",
+    "SRC-0722",
+    "SRC-0760",
+    "SRC-0895"
+   ]
+  },
+  {
+   "id": "typ:grillage",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Simply supported girder grillage",
+    "zh": "简支多主梁梁格桥"
+   },
+   "summary": {
+    "en": "Multi-girder deck idealised as longitudinal BEAM188 girders tied by diaphragms, one fixed bearing and sliding bearings.",
+    "zh": "多主梁桥面理想化为纵向 BEAM188 主梁加横隔梁，设一个固定支座与其余滑动支座。"
+   },
+   "detail": {
+    "en": "Each girder carries an equivalent I-section with the effective slab as top flange; diaphragms at both ends and midspan share the girder nodes. Supports restrain UY and UZ at every girder end with exactly one UX restraint. Verified results for the 30 m four-girder template: midspan deflection 27.209 mm, volume 108.1875 m3, total reaction 2.653 MN equal to the self weight, and the first three frequencies at 2.759, 3.251 and 3.570 Hz.",
+    "zh": "每片主梁采用等效工字形截面，上翼缘为有效翼缘板；端部与跨中横隔梁与主梁共享节点。所有主梁端约束 UY、UZ，仅一处约束 UX。30 m 四主梁模板实测：跨中挠度 27.209 mm，体积 108.1875 m3，总反力 2.653 MN 与自重一致，前三阶频率 2.759、3.251、3.570 Hz。"
+   },
+   "tags": [
+    "typology",
+    "beam",
+    "grillage"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage"
+   ],
+   "pos": [
+    0.65,
+    18.77,
+    9.47
+   ],
+   "sources": [
+    "SRC-0921",
+    "SRC-1525",
+    "SRC-2116",
+    "SRC-2283",
+    "SRC-2585",
+    "SRC-2623"
+   ]
+  },
+  {
+   "id": "typ:continuous",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Continuous girder bridge",
+    "zh": "连续梁桥"
+   },
+   "summary": {
+    "en": "One continuous girder line over several supports; hogging moments over piers make the support region the critical section.",
+    "zh": "一根连续主梁跨越多个支座；墩顶负弯矩使支座区域成为控制截面。"
+   },
+   "detail": {
+    "en": "Model the girder as a single continuous BEAM188 line with supports at each span boundary: vertical and transverse restraints at every line, longitudinal fixity at one pier or a defined set. For box sections use a shell model if the pier-top diaphragm or negative-moment region needs stress detail. Shell template 02 is a three-span continuous box with 3.395 mm midspan deflection and 17.67 MN total reaction.",
+    "zh": "主梁按一条连续 BEAM188 线建模，在各跨端点设支座：每条支承线约束竖向与横向，纵向固定设在一个墩或按设计指定。箱梁在墩顶横隔板或负弯矩区需要应力细节时应改用壳模型。壳模板 02 为三跨连续箱梁，跨中挠度 3.395 mm，总反力 17.67 MN。"
+   },
+   "tags": [
+    "typology",
+    "continuous",
+    "beam"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [
+    "02_continuous_box_girder_shell"
+   ],
+   "pos": [
+    -19.58,
+    14.74,
+    -12.01
+   ],
+   "sources": [
+    "SRC-2471",
+    "SRC-3085",
+    "SRC-5174",
+    "SRC-4481",
+    "SRC-0237",
+    "SRC-2662"
+   ]
+  },
+  {
+   "id": "typ:slab",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Slab bridge",
+    "zh": "板桥"
+   },
+   "summary": {
+    "en": "Solid or voided slab modelled with SHELL181 or SOLID185; short spans where load spread is two-dimensional.",
+    "zh": "实心板或空心板用 SHELL181 或 SOLID185 建模；适用于荷载双向扩散的小跨径。"
+   },
+   "detail": {
+    "en": "For a voided slab, a grillage of equivalent beams along and across the span is efficient and accurate for global forces. For wheel-load spread, punching or local stress, use a shell or solid model with a patch load. Skewed slabs need the mesh aligned with the supports.",
+    "zh": "空心板桥可用纵横向等效梁格，整体内力计算高效且准确。车轮扩散、冲切或局部应力则用壳或实体模型加局部面荷载。斜交板桥网格需与支座方向对齐。"
+   },
+   "tags": [
+    "typology",
+    "slab"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    -9.67,
+    28.59,
+    -49.21
+   ],
+   "sources": [
+    "SRC-0016",
+    "SRC-3509",
+    "SRC-0014",
+    "SRC-0017",
+    "SRC-0042",
+    "SRC-0208"
+   ]
+  },
+  {
+   "id": "typ:box_shell",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Box girder, shell model",
+    "zh": "箱梁壳模型"
+   },
+   "summary": {
+    "en": "Top slab, cantilevers, webs, bottom slab and diaphragms built from SHELL181 with one thickness per plate group.",
+    "zh": "顶板、悬臂板、腹板、底板与横隔板用 SHELL181 建模，每组板一个厚度。"
+   },
+   "detail": {
+    "en": "Shell models capture distortion, shear lag, transverse bending of the slab and diaphragm stress that a single spine cannot. The verified three-span template uses eight elements per span, supports on the bottom-slab web nodes, and reports 5.757, 8.017 and 9.535 Hz for the first three modes. The same model cannot resolve anchorage or bearing local stress without a solid submodel.",
+    "zh": "壳模型能捕捉单脊梁无法表达的结构畸变、剪力滞、顶板横向弯曲与横隔板应力。已验证的三跨模板每跨 8 个单元，支座设在底板腹板节点，前三阶频率 5.757、8.017、9.535 Hz。若不建实体子模型，同一模型无法给出锚固区或支座局部应力。"
+   },
+   "tags": [
+    "typology",
+    "box",
+    "shell"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [
+    "02_continuous_box_girder_shell"
+   ],
+   "pos": [
+    -10.89,
+    33.36,
+    -25.66
+   ],
+   "sources": [
+    "SRC-0581",
+    "SRC-2248",
+    "SRC-2298",
+    "SRC-2419",
+    "SRC-2450",
+    "SRC-2553"
+   ]
+  },
+  {
+   "id": "typ:composite",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Steel-concrete composite girder",
+    "zh": "钢-混组合梁桥"
+   },
+   "summary": {
+    "en": "Steel beam with a concrete slab: shared nodes for full composite action, springs or contact for partial action.",
+    "zh": "钢梁与混凝土板组合：完全组合时共享节点，部分组合时用弹簧或接触。"
+   },
+   "detail": {
+    "en": "For full composite action in a grillage, use an equivalent section or a steel beam plus slab shell with shared nodes. Stud slip, uplift and slab transverse cracking require interface springs or contact. Construction stages matter: the steel beam carries its own weight and wet concrete before the slab hardens.",
+    "zh": "梁格中完全组合可用等效截面，或钢梁与板壳共享节点。栓钉滑移、抗拔与板横向开裂需要界面弹簧或接触。施工阶段不可忽略：在混凝土硬化前，钢梁承担自重与湿混凝土重量。"
+   },
+   "tags": [
+    "typology",
+    "composite"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    9.33,
+    16.33,
+    -36.51
+   ],
+   "sources": [
+    "SRC-0237",
+    "SRC-0732",
+    "SRC-0862",
+    "SRC-0872",
+    "SRC-1206",
+    "SRC-1296"
+   ]
+  },
+  {
+   "id": "typ:truss",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Steel truss bridge",
+    "zh": "钢桁架桥"
+   },
+   "summary": {
+    "en": "Two truss planes with chords, verticals and diagonals in LINK180, top lateral bracing and end portal frames.",
+    "zh": "两片桁架平面用 LINK180 建弦杆、竖杆与斜杆，并设上平联与端门架。"
+   },
+   "detail": {
+    "en": "A truss is a pin-jointed idealisation, so LINK180 with real-constant areas is appropriate for global behaviour. The lateral system must connect the top chord to the supported bottom chord nodes, otherwise UZ is a mechanism. The verified 80 m through-truss template deflected 82.60 mm at midspan under self weight plus 1 MN, with a total reaction of 1.929 MN and first frequency 1.949 Hz.",
+    "zh": "桁架按铰接理想化，整体受力用带实常数面积的 LINK180 即可。横向体系必须把上弦连接到受支承的下弦节点，否则 UZ 形成机构。已验证的 80 m 下承式桁架模板在自重加 1 MN 下跨中挠度 82.60 mm，总反力 1.929 MN，基频 1.949 Hz。"
+   },
+   "tags": [
+    "typology",
+    "truss",
+    "steel"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [
+    "06_truss_bridge"
+   ],
+   "pos": [
+    31.85,
+    4.23,
+    -3.28
+   ],
+   "sources": [
+    "SRC-2110",
+    "SRC-0483",
+    "SRC-0141",
+    "SRC-0178",
+    "SRC-0313",
+    "SRC-0316"
+   ]
+  },
+  {
+   "id": "typ:arch",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Arch bridge",
+    "zh": "拱桥"
+   },
+   "summary": {
+    "en": "Parabolic or catenary arch ribs, spandrel columns, deck beams and transverse bracing, with fixed arch springings.",
+    "zh": "抛物线或悬链线拱肋、拱上立柱、桥面梁与横向支撑，拱脚固结。"
+   },
+   "detail": {
+    "en": "The verified 100 m span template has a 20 m rise parabolic arch, two ribs, deck edge beams, cross beams and spandrel columns; the arch apex nodes are merged with NUMMRG after element creation. Results: apex deflection 2.233 mm, quarter-point 9.544 mm, total reaction 14.303 MN. Arch buckling and out-of-plane stability usually govern long spans and need a separate PSTRES + BUCKLE pass.",
+    "zh": "已验证的 100 m 跨模板采用 20 m 矢高抛物线拱、双拱肋、桥面边梁、横梁与拱上立柱；拱顶节点在单元创建后用 NUMMRG 合并。结果：拱顶挠度 2.233 mm，四分点 9.544 mm，总反力 14.303 MN。大跨拱桥通常由屈曲与面外稳定控制，需单独做 PSTRES 加 BUCKLE 分析。"
+   },
+   "tags": [
+    "typology",
+    "arch"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [
+    "04_arch_bridge"
+   ],
+   "pos": [
+    -0.05,
+    -0.25,
+    -0.52
+   ],
+   "sources": [
+    "SRC-0701",
+    "SRC-2720",
+    "SRC-4023",
+    "SRC-5851",
+    "SRC-1605",
+    "SRC-1643"
+   ]
+  },
+  {
+   "id": "typ:cable_stayed",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Cable-stayed bridge",
+    "zh": "斜拉桥"
+   },
+   "summary": {
+    "en": "Tower, continuous deck and fan or harp LINK180 cables; cable force is the primary output.",
+    "zh": "桥塔、连续桥面与扇形或竖琴形 LINK180 斜拉索；索力是主要输出量。"
+   },
+   "detail": {
+    "en": "The verified 200 m template has a 65 m concrete tower, 20 deck beam elements, eight cables and a fixed tower base. Deck deflection 50 m from the tower was 53.56 mm, tower-top UX 0.94 mm, and all eight cables were in tension between 316.8 and 800.2 kN. Mode 5 at 0.422 Hz is laterally dominated with 99.98 percent Z effective mass, so lateral bracing and tower stiffness control the low modes.",
+    "zh": "已验证的 200 m 模板包含 65 m 混凝土桥塔、20 个桥面梁单元、8 根斜拉索与固结塔底。距塔 50 m 处桥面挠度 53.56 mm，塔顶 UX 0.94 mm，8 根索均为拉力，约 316.8 至 800.2 kN。第 5 阶 0.422 Hz 为横向主导模态，Z 向有效质量占 99.98%，说明横向支撑与塔刚度控制低阶模态。"
+   },
+   "tags": [
+    "typology",
+    "cable-stayed"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [
+    "03_cable_stayed_bridge"
+   ],
+   "pos": [
+    17.82,
+    3.74,
+    -12.27
+   ],
+   "sources": [
+    "SRC-5488",
+    "SRC-5612",
+    "SRC-0404",
+    "SRC-2398",
+    "SRC-2752",
+    "SRC-5389"
+   ]
+  },
+  {
+   "id": "typ:suspension",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Suspension bridge",
+    "zh": "悬索桥"
+   },
+   "summary": {
+    "en": "Main cables, hangers, deck and portal towers; geometry nonlinearity is mandatory for the flexible system.",
+    "zh": "主缆、吊杆、桥面与门式桥塔；柔性体系必须考虑几何非线性。"
+   },
+   "detail": {
+    "en": "Straight-cable linear statics gave a 4.97 m midspan sag, which is not physical for a tensioned cable system. With NLGEOM,ON, 20 substeps and automatic time stepping the verified 200 m main span template settled at 0.731 m midspan deflection, 0.395 m at quarter points and 0.0917 m tower-top movement, with 228.0 MN total reaction. Prestressed modal analysis then needs a separate linear static PSTRES pass.",
+    "zh": "直索线弹性静力给出 4.97 m 跨中下挠，对张紧索体系并不符合实际。开启 NLGEOM,ON、20 个子步与自动时间步后，已验证的 200 m 主跨模板跨中挠度为 0.731 m，四分点 0.395 m，塔顶位移 0.0917 m，总反力 228.0 MN。预应力模态还需单独做一次线性静态 PSTRES 分析。"
+   },
+   "tags": [
+    "typology",
+    "suspension",
+    "nonlinear"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [
+    "05_suspension_bridge"
+   ],
+   "pos": [
+    -7.79,
+    -9.1,
+    -16.53
+   ],
+   "sources": [
+    "SRC-1994",
+    "SRC-3744",
+    "SRC-5165",
+    "SRC-0152",
+    "SRC-0362",
+    "SRC-0900"
+   ]
+  },
+  {
+   "id": "typ:rigid_frame",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Rigid-frame bridge",
+    "zh": "刚构桥"
+   },
+   "summary": {
+    "en": "Girder monolithic with piers; the pier-girder joint transmits moment and the frame action reduces midspan moment.",
+    "zh": "主梁与桥墩整体连接；墩梁节点传递弯矩，框架作用减小跨中弯矩。"
+   },
+   "detail": {
+    "en": "Model girder and piers as continuous BEAM188 members with rigid joints at the pier tops. Continuous rigid-frame bridges are sensitive to temperature and shrinkage because the deck cannot expand freely; a fixed frame with long spans develops large axial forces. Pier section and height set the frame stiffness and must come from the drawing.",
+    "zh": "主梁与桥墩按连续 BEAM188 构件建模，墩顶为刚性节点。连续刚构对温度与收缩敏感，因为桥面不能自由伸缩；大跨固结框架会产生很大轴力。墩身截面与高度决定框架刚度，必须取自图纸。"
+   },
+   "tags": [
+    "typology",
+    "rigid-frame"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    3.32,
+    27.32,
+    -32.99
+   ],
+   "sources": [
+    "SRC-2571",
+    "SRC-2853",
+    "SRC-4098",
+    "SRC-5180",
+    "SRC-0110",
+    "SRC-0544"
+   ]
+  },
+  {
+   "id": "typ:curved_skew",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Curved and skew bridges",
+    "zh": "曲线与斜交桥"
+   },
+   "summary": {
+    "en": "Alignment curvature or support skew couples bending and torsion; the straight orthogonal templates do not apply.",
+    "zh": "线形曲率或支座斜交使弯扭耦合；直线正交模板不适用。"
+   },
+   "detail": {
+    "en": "For a curved bridge, generate nodes along the alignment radius and orient each cross-section by its local tangent; a single straight spine is wrong. Skewed bridges need the bearing line rotated relative to the span, which changes the reaction distribution and produces large torsional moments at the obtuse corner. Shell models are preferred when skew exceeds about 20 degrees.",
+    "zh": "曲线桥需按线形半径生成节点，并按局部切线方向设置每个截面方向；单根直线脊梁是错误的。斜交桥需把支座线相对跨径旋转，反力分布随之改变，钝角处产生较大扭矩。斜交角超过约 20 度时优先用壳模型。"
+   },
+   "tags": [
+    "typology",
+    "curved",
+    "skew"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    -23.44,
+    25.86,
+    -16.09
+   ],
+   "sources": [
+    "SRC-5666",
+    "SRC-0442",
+    "SRC-1101",
+    "SRC-2375",
+    "SRC-2609",
+    "SRC-2657"
+   ]
+  },
+  {
+   "id": "typ:railway",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Railway and high-speed railway bridges",
+    "zh": "铁路与高速铁路桥"
+   },
+   "summary": {
+    "en": "Higher live load, stricter deflection and vibration limits, and track-structure interaction.",
+    "zh": "活载更大、挠度与振动限值更严，并需考虑轨道-结构相互作用。"
+   },
+   "detail": {
+    "en": "Railway bridge models need the actual axle load arrangement, not an equivalent uniform load, when deflection or acceleration limits govern. Dynamic amplification, braking and derailment loads are separate cases. Stiffness rather than strength usually controls the design of high-speed railway bridges, so the model must get the pier and bearing stiffness right.",
+    "zh": "当挠度或加速度限值控制设计时，铁路桥模型需要真实轴重布置而不是等效均布荷载。动力放大、制动与脱轨荷载是单独的工况。高速铁路桥通常由刚度而非强度控制，因此模型必须准确反映桥墩与支座刚度。"
+   },
+   "tags": [
+    "typology",
+    "railway"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    3.64,
+    -9.02,
+    -46.9
+   ],
+   "sources": [
+    "SRC-0131",
+    "SRC-1003",
+    "SRC-1352",
+    "SRC-1962",
+    "SRC-2363",
+    "SRC-3113"
+   ]
+  },
+  {
+   "id": "typ:pedestrian",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Pedestrian and long-span bridges",
+    "zh": "人行桥与大跨桥梁"
+   },
+   "summary": {
+    "en": "Light and flexible: natural frequencies, walking excitation and lock-in vibrations govern.",
+    "zh": "轻而柔：自振频率、步行激励与锁定振动控制设计。"
+   },
+   "detail": {
+    "en": "Pedestrian bridges need modal analysis first: vertical and lateral modes in the walking step frequency range (roughly 1.5-2.5 Hz) are the design drivers. Use MASS21 for railings and deck finishes, and a moving pedestrian load or harmonic excitation for the response. A static strength check alone says nothing about comfort.",
+    "zh": "人行桥首先要做模态分析：落在步行步频范围（约 1.5 至 2.5 Hz）的竖向与横向模态是设计控制因素。护栏与铺装用 MASS21 计入，用移动步行荷载或谐波激励计算响应。仅做静力强度校核无法评价舒适度。"
+   },
+   "tags": [
+    "typology",
+    "pedestrian",
+    "dynamic"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    -4.07,
+    -3.5,
+    -37.38
+   ],
+   "sources": [
+    "SRC-2354",
+    "SRC-0384",
+    "SRC-3253",
+    "SRC-4367",
+    "SRC-4520",
+    "SRC-6292"
+   ]
+  },
+  {
+   "id": "typ:prestressed",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Prestressed concrete bridge",
+    "zh": "预应力混凝土桥"
+   },
+   "summary": {
+    "en": "Prestress introduces an initial strain state that changes deflection, cracking and natural frequency.",
+    "zh": "预应力引入初始应变状态，改变挠度、开裂与自振频率。"
+   },
+   "detail": {
+    "en": "For global models, prestress can be applied as equivalent loads or as LINK180 tendons with initial strain; the axial compression and camber must be checked against hand calculation. For local anchorage and deviator stress, use a solid submodel with PRETS179. Prestress effects must be included before modal analysis if the frequency shift matters.",
+    "zh": "整体模型可用等效荷载或带初始应变的 LINK180 预应力筋；轴压与反拱应与手算核对。锚固区与转向块局部应力用带 PRETS179 的实体子模型。若频率变化不可忽略，模态分析前必须先计入预应力效应。"
+   },
+   "tags": [
+    "typology",
+    "prestressed"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md",
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    11.32,
+    0.81,
+    -28.35
+   ],
+   "sources": [
+    "SRC-2646",
+    "SRC-4700",
+    "SRC-5240",
+    "SRC-0207",
+    "SRC-0216",
+    "SRC-0997"
+   ]
+  },
+  {
+   "id": "typ:pier_foundation",
+   "type": "typology",
+   "group": "typology",
+   "label": {
+    "en": "Pier, tower and foundation",
+    "zh": "桥墩、桥塔与基础"
+   },
+   "summary": {
+    "en": "Compression members whose stability and stiffness often govern the bridge; model with PSTRES and BUCKLE.",
+    "zh": "以受压为主的构件，其稳定与刚度常控制全桥；用 PSTRES 加 BUCKLE 分析。"
+   },
+   "detail": {
+    "en": "A pier or tower is a cantilever or frame fixed at the base. Eigen-buckling requires a static PSTRES,ON pass first: the verified 30 m, 1.2 m square concrete pier gave a first buckling factor of 16.3288 under 1 MN, against the Euler estimate of 16.34, and the second factor was equal because of square-section symmetry. Foundation flexibility is added as springs or a stiffness matrix at the base.",
+    "zh": "桥墩或桥塔是底部固结的悬臂或框架。特征值屈曲必须先做静态 PSTRES,ON：已验证的 30 m 高、1.2 m 方形混凝土墩在 1 MN 参考荷载下第一屈曲因子 16.3288，Euler 估算 16.34，因方形截面对称，第二屈曲因子相同。基础柔度以墩底弹簧或刚度矩阵加入。"
+   },
+   "tags": [
+    "typology",
+    "pier",
+    "buckling"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [
+    "08_pier_buckling"
+   ],
+   "pos": [
+    18.85,
+    -2.69,
+    -0.99
+   ],
+   "sources": [
+    "SRC-0491",
+    "SRC-2541",
+    "SRC-2719",
+    "SRC-3123",
+    "SRC-3420",
+    "SRC-3496"
+   ]
+  },
+  {
+   "id": "an:static",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Linear static analysis",
+    "zh": "线性静力分析"
+   },
+   "summary": {
+    "en": "The baseline load case: ANTYPE,STATIC with self weight through ACEL and the solved displacements and reactions checked against equilibrium.",
+    "zh": "基线工况：ANTYPE,STATIC，自重通过 ACEL 施加，求解后把位移与反力同平衡条件核对。"
+   },
+   "detail": {
+    "en": "Every template starts with a static self-weight solve. The acceptance checks are simple and strong: sum of vertical reactions equals the total weight (within solver tolerance), deflections have the expected sign and order of magnitude, and the displaced shape matches the support conditions. A static run that violates global equilibrium is wrong regardless of how the contour plot looks.",
+    "zh": "所有模板都从自重静力求解开始。验收检查简单而有力：竖向反力之和等于总重量（在求解容差内），挠度符号与量级合理，变形形状与支座条件一致。违反整体平衡的静力结果无论云图多漂亮都是错的。"
+   },
+   "tags": [
+    "analysis",
+    "static"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "pos": [
+    0.93,
+    -11.7,
+    -6.54
+   ],
+   "sources": [
+    "SRC-0102",
+    "SRC-0346",
+    "SRC-0525",
+    "SRC-0678",
+    "SRC-2574",
+    "SRC-3149"
+   ]
+  },
+  {
+   "id": "an:modal",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Modal analysis",
+    "zh": "模态分析"
+   },
+   "summary": {
+    "en": "ANTYPE,MODAL with MODOPT,LANB and MXPAND; extract frequencies and effective mass to identify the controlling modes.",
+    "zh": "ANTYPE,MODAL 配合 MODOPT,LANB 与 MXPAND；提取频率与有效质量以识别控制模态。"
+   },
+   "detail": {
+    "en": "Use the Block Lanczos method (LANB) for small and medium models. Expand enough modes to cover at least 90 percent of the effective mass in the three translational directions. Template 03 extracted 20 modes and showed that mode 5 at 0.422 Hz was laterally dominated with 99.98 percent Z effective mass, which a three-mode check would have missed.",
+    "zh": "中小模型用 Block Lanczos（LANB）。展开足够阶数，使三个平动方向的有效质量覆盖率至少达到 90%。模板 03 提取了 20 阶模态，发现第 5 阶 0.422 Hz 为横向主导模态，Z 向有效质量占 99.98%，只算三阶会漏掉这一关键模态。"
+   },
+   "tags": [
+    "analysis",
+    "modal"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage",
+    "02_continuous_box_girder_shell",
+    "03_cable_stayed_bridge",
+    "04_arch_bridge",
+    "05_suspension_bridge",
+    "06_truss_bridge",
+    "07_elastomeric_bearing_springs"
+   ],
+   "pos": [
+    9.28,
+    -17.86,
+    -20.75
+   ],
+   "sources": [
+    "SRC-6284",
+    "SRC-2566",
+    "SRC-0134",
+    "SRC-0145",
+    "SRC-0158",
+    "SRC-0226"
+   ]
+  },
+  {
+   "id": "an:prestressed_modal",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Prestressed modal analysis",
+    "zh": "预应力模态分析"
+   },
+   "summary": {
+    "en": "A linear static pass with PSTRES,ON writes the stress state; ANTYPE,MODAL with PSTRES,ON then includes geometric stiffness.",
+    "zh": "先做线性静态 PSTRES,ON 写入应力状态，再做 ANTYPE,MODAL 加 PSTRES,ON 计入几何刚度。"
+   },
+   "detail": {
+    "en": "Prestress changes the tangent stiffness: cables stiffen, compressed piers soften. In ANSYS 18.0, running modal analysis with PSTRES,ON directly after a NLGEOM,ON static step failed; a separate linear static pass with NLGEOM,OFF and PSTRES,ON was needed before the prestressed modal solve. The suspension template then produced non-zero frequencies of 0.173, 0.228 and 0.231 Hz.",
+    "zh": "预应力改变切线刚度：受拉索变刚，受压墩变柔。ANSYS 18.0 中在 NLGEOM,ON 静力步之后直接做 PSTRES,ON 模态会报错；需要先做一次 NLGEOM,OFF 加 PSTRES,ON 的线性静态分析，再做预应力模态。悬索桥模板由此得到非零频率 0.173、0.228、0.231 Hz。"
+   },
+   "tags": [
+    "analysis",
+    "modal",
+    "prestress"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "05_suspension_bridge"
+   ],
+   "pitfall": "pit:pstres_nlgeom",
+   "pos": [
+    -1.92,
+    -20.74,
+    -18.52
+   ],
+   "sources": [
+    "SRC-0158",
+    "SRC-0085",
+    "SRC-0102",
+    "SRC-0191",
+    "SRC-0346",
+    "SRC-0525"
+   ]
+  },
+  {
+   "id": "an:buckling",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Eigenvalue buckling",
+    "zh": "特征值屈曲"
+   },
+   "summary": {
+    "en": "ANTYPE,STATIC with PSTRES,ON first, then ANTYPE,BUCKLE with BUCOPT and MXPAND.",
+    "zh": "先做 ANTYPE,STATIC 加 PSTRES,ON，再做 ANTYPE,BUCKLE，配合 BUCOPT 与 MXPAND。"
+   },
+   "detail": {
+    "en": "The static pass stores the stress stiffness in the .esav file; without it the buckling solve stops with an error. The verified pier template used BUCOPT,LANB,3 with a 1 MN reference load and returned a first factor of 16.3288, matching the Euler estimate of 16.34. Eigenvalue buckling is an upper bound and does not include imperfections or plasticity.",
+    "zh": "静态步把应力刚度写入 .esav 文件；缺少这一步屈曲求解会直接报错。已验证的桥墩模板用 BUCOPT,LANB,3 与 1 MN 参考荷载，第一屈曲因子 16.3288，与 Euler 估算 16.34 一致。特征值屈曲是上限，不包含缺陷与塑性。"
+   },
+   "tags": [
+    "analysis",
+    "buckling",
+    "stability"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "08_pier_buckling"
+   ],
+   "pitfall": "pit:buckle_esav",
+   "pos": [
+    11.32,
+    -17.49,
+    -2.65
+   ],
+   "sources": [
+    "SRC-0142",
+    "SRC-2580",
+    "SRC-0080",
+    "SRC-0084",
+    "SRC-0099",
+    "SRC-0102"
+   ]
+  },
+  {
+   "id": "an:moving_load",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Moving load and influence lines",
+    "zh": "移动荷载与影响线"
+   },
+   "summary": {
+    "en": "A series of static load steps with FDELE,ALL,ALL between them; post-process each step with SET to build the influence line.",
+    "zh": "用一系列静力荷载步，每步之间 FDELE,ALL,ALL 清除荷载；后处理用 SET 逐步提取以形成影响线。"
+   },
+   "detail": {
+    "en": "Template 09 places a 1 MN unit load at 21 positions on a 20 m simply supported beam, records the midspan deflection and left reaction, and writes them to CSV with *CFOPEN,*VWRITE,*CFCLOS. The peak deflection was 0.04673 m against an Euler-Bernoulli value of 0.04650 m, a 0.49 percent difference. The same loop structure extends to multi-lane, multi-axle vehicles by superposition.",
+    "zh": "模板 09 在 20 m 简支梁上把 1 MN 单位荷载布置在 21 个位置，记录跨中挠度与左支座反力，并用 *CFOPEN、*VWRITE、*CFCLOS 写入 CSV。峰值挠度 0.04673 m，Euler-Bernoulli 解 0.04650 m，相差 0.49%。同一循环结构可通过叠加扩展到多车道、多轴车辆。"
+   },
+   "tags": [
+    "analysis",
+    "moving-load",
+    "influence-line"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [
+    "09_moving_load_influence"
+   ],
+   "pitfall": "pit:vwrite_loop",
+   "pos": [
+    2.7,
+    -29.99,
+    -34.42
+   ],
+   "sources": [
+    "SRC-0718",
+    "SRC-0901",
+    "SRC-2947",
+    "SRC-0247",
+    "SRC-0335",
+    "SRC-0816"
+   ]
+  },
+  {
+   "id": "an:harmonic",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Harmonic response",
+    "zh": "谐响应分析"
+   },
+   "summary": {
+    "en": "ANTYPE,HARMIC with HROPT, HARFRQ and DMPRAT for steady-state vibration under periodic excitation.",
+    "zh": "ANTYPE,HARMIC 配合 HROPT、HARFRQ 与 DMPRAT，计算周期激励下的稳态振动。"
+   },
+   "detail": {
+    "en": "Use harmonic response for pedestrian excitation, vehicle-induced vibration and machine loads. Define the frequency range and number of points, the damping ratio and the excitation amplitude. A modal superposition harmonic analysis needs enough extracted modes to cover the excitation range.",
+    "zh": "谐响应用于步行激励、车辆振动与机械荷载。需定义频率范围与点数、阻尼比与激励幅值。基于模态叠加的谐响应需要提取足够阶数覆盖激励频率范围。"
+   },
+   "tags": [
+    "analysis",
+    "dynamic",
+    "harmonic"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    -5.03,
+    -23.16,
+    -45.82
+   ],
+   "sources": [
+    "SRC-0475",
+    "SRC-6279",
+    "SRC-0537",
+    "SRC-6572",
+    "SRC-0086",
+    "SRC-0093"
+   ]
+  },
+  {
+   "id": "an:response_spectrum",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Response spectrum analysis",
+    "zh": "反应谱分析"
+   },
+   "summary": {
+    "en": "ANTYPE,SPECTR with SPOPT and SV to combine modal maxima for seismic design.",
+    "zh": "ANTYPE,SPECTR 配合 SPOPT 与 SV，对模态最大值组合进行抗震设计。"
+   },
+   "detail": {
+    "en": "A response spectrum analysis needs a modal solution, a design spectrum (SV or input table), a combination method (SRSS, CQC or group) and directional scaling. It gives peak demands, not time histories. For long-span or isolated bridges, a time-history analysis is preferred because spectrum combination loses phase information.",
+    "zh": "反应谱分析需要模态解、设计谱（SV 或输入表）、组合方法（SRSS、CQC 或分组）与方向缩放。它给出峰值需求而非时程。大跨或隔震桥梁宜用时程分析，因为反应谱组合丢失相位信息。"
+   },
+   "tags": [
+    "analysis",
+    "seismic"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    23.61,
+    -24.97,
+    -44.89
+   ],
+   "sources": [
+    "SRC-0540",
+    "SRC-0549",
+    "SRC-3116",
+    "SRC-3685",
+    "SRC-3769",
+    "SRC-5199"
+   ]
+  },
+  {
+   "id": "an:transient",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Transient dynamic analysis",
+    "zh": "瞬态动力分析"
+   },
+   "summary": {
+    "en": "ANTYPE,TRANS with time stepping for vehicle passage, earthquake time histories and impact.",
+    "zh": "ANTYPE,TRANS 配合时间步进，用于车辆通过、地震时程与冲击。"
+   },
+   "detail": {
+    "en": "Full or reduced transient analysis integrates the equations of motion in time. Use consistent time steps tied to the highest mode of interest, Rayleigh damping, and a moving load implemented with F or ACEL in a *DO loop over load steps. Check that the time step resolves the highest frequency retained (at least 10 steps per period).",
+    "zh": "完全法或缩减法瞬态分析在时域积分运动方程。时间步长应与关注的高阶模态匹配，定义 Rayleigh 阻尼，移动荷载用 *DO 循环在各荷载步施加 F 或 ACEL。确认时间步长足以分辨保留的最高频率（每周期至少 10 步）。"
+   },
+   "tags": [
+    "analysis",
+    "dynamic",
+    "transient"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    4.17,
+    -26.08,
+    -57.5
+   ],
+   "sources": [
+    "SRC-0126",
+    "SRC-0335",
+    "SRC-3744",
+    "SRC-0629",
+    "SRC-0640",
+    "SRC-0947"
+   ]
+  },
+  {
+   "id": "an:thermal",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Thermal and temperature effects",
+    "zh": "温度与热效应"
+   },
+   "summary": {
+    "en": "TUNIF, BF or TEMP with the thermal expansion coefficient MP,ALPX for uniform and gradient temperature cases.",
+    "zh": "用 TUNIF、BF 或 TEMP 配合线膨胀系数 MP,ALPX 计算整体温差与梯度温差工况。"
+   },
+   "detail": {
+    "en": "Bridge temperature cases are usually uniform change (expansion) and vertical gradient (top-to-bottom difference). Uniform change tests whether the bearings allow expansion; a deck fixed at both ends develops axial force E*A*alpha*dT. Gradient temperature produces self-equilibrating bending and is applied as nodal or element temperatures through BF or TEMP.",
+    "zh": "桥梁温度工况通常包括整体升降温（伸缩）与竖向梯度温差（顶底温差）。整体温差检验支座是否允许伸缩；两端固定的桥面会产生 E*A*alpha*dT 的轴力。梯度温差产生自平衡弯曲，用 BF 或 TEMP 施加节点或单元温度。"
+   },
+   "tags": [
+    "analysis",
+    "thermal"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    14.59,
+    16.36,
+    -57.18
+   ],
+   "sources": [
+    "SRC-4491",
+    "SRC-2741",
+    "SRC-3211",
+    "SRC-4440",
+    "SRC-6322",
+    "SRC-0771"
+   ]
+  },
+  {
+   "id": "an:nlgeom_contact",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Geometric and material nonlinear analysis",
+    "zh": "几何与材料非线性分析"
+   },
+   "summary": {
+    "en": "NLGEOM,ON with load stepping, automatic time stepping and convergence controls; contact and plasticity add further nonlinearity.",
+    "zh": "NLGEOM,ON 配合荷载步、自动时间步与收敛控制；接触与塑性会进一步增加非线性。"
+   },
+   "detail": {
+    "en": "The suspension template shows why geometry matters: linear statics gave a 4.97 m sag, while NLGEOM,ON with NSUBST,20,100,10 and AUTOTS,ON gave 0.731 m. Nonlinear runs must report convergence: substep count, equilibrium iterations and whether the solution reached the full load. An unconverged result is not a result.",
+    "zh": "悬索桥模板说明了几何非线性的必要性：线弹性静力给出 4.97 m 下挠，而 NLGEOM,ON 配合 NSUBST,20,100,10 与 AUTOTS,ON 得到 0.731 m。非线性计算必须报告收敛情况：子步数、平衡迭代次数以及是否达到满荷载。未收敛的结果不能作为结果。"
+   },
+   "tags": [
+    "analysis",
+    "nonlinear"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    -14.51,
+    -20.66,
+    -28.6
+   ],
+   "sources": [
+    "SRC-0101",
+    "SRC-0525",
+    "SRC-0584",
+    "SRC-1382",
+    "SRC-1661",
+    "SRC-3067"
+   ]
+  },
+  {
+   "id": "an:staged",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Staged construction analysis",
+    "zh": "施工阶段分析"
+   },
+   "summary": {
+    "en": "Activate and deactivate elements and loads by construction stage so that the structure carries each stage's load in its then-existing configuration.",
+    "zh": "按施工阶段激活与杀死单元及荷载，使结构在当时的构形下承担该阶段荷载。"
+   },
+   "detail": {
+    "en": "Use element birth and death (EKILL/EALIVE) and stage-specific load cases. For composite bridges, the steel girder carries the wet concrete before the slab acts compositely. For prestressed bridges, tendon stressing and grouting are separate stages. Record which elements are active in each stage and verify a simple two-stage case against hand calculation first.",
+    "zh": "用单元生死（EKILL/EALIVE）与分阶段荷载工况。组合梁桥中，混凝土硬化前由钢梁承担湿混凝土重量；预应力桥中张拉与灌浆是不同阶段。记录每个阶段激活的单元，并先用简单两阶段算例与手算核对。"
+   },
+   "tags": [
+    "analysis",
+    "construction",
+    "staged"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    -11.21,
+    -5.76,
+    -50.43
+   ],
+   "sources": [
+    "SRC-3012",
+    "SRC-0208",
+    "SRC-0496",
+    "SRC-1665",
+    "SRC-1742",
+    "SRC-2162"
+   ]
+  },
+  {
+   "id": "an:ssi",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Soil-structure interaction",
+    "zh": "土-结构相互作用"
+   },
+   "summary": {
+    "en": "Replace the foundation by equivalent springs or a stiffness matrix and check the sensitivity of the global response.",
+    "zh": "用等效弹簧或刚度矩阵代替基础，并检查整体响应对其的敏感性。"
+   },
+   "detail": {
+    "en": "For most bridge superstructure studies, a 6x6 stiffness matrix at each pier base is enough. Derive it from a pile-group model or a geotechnical report, not from intuition. Run a sensitivity case with stiffness scaled by 0.5 and 2.0 to see whether the design conclusion depends on the soil assumption.",
+    "zh": "对多数桥梁上部结构研究，每个墩底一个 6×6 刚度矩阵已经足够。刚度应来自群桩模型或岩土报告，而非直觉。把刚度缩放 0.5 与 2.0 各算一次，检验设计结论是否依赖土体假定。"
+   },
+   "tags": [
+    "analysis",
+    "soil"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md",
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    40.61,
+    0.56,
+    -31.86
+   ],
+   "sources": [
+    "SRC-3119",
+    "SRC-3219",
+    "SRC-0291",
+    "SRC-0354",
+    "SRC-1012",
+    "SRC-1761"
+   ]
+  },
+  {
+   "id": "an:wind",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Wind and flutter",
+    "zh": "风与颤振"
+   },
+   "summary": {
+    "en": "Static wind pressure, buffeting and flutter checks; aeroelastic effects matter for long-span flexible bridges.",
+    "zh": "静风压、抖振与颤振验算；大跨柔性桥梁必须考虑气动弹性效应。"
+   },
+   "detail": {
+    "en": "For routine bridges, equivalent static wind pressure from SURF154 or nodal loads is enough. Long-span cable-stayed and suspension bridges need flutter and buffeting analysis with aerodynamic derivatives, usually in a specialised tool, and the APDL model supplies the modal properties. Do not claim flutter safety from a static wind load case.",
+    "zh": "常规桥梁用 SURF154 或节点荷载施加等效静风压即可。大跨斜拉桥与悬索桥需要带气动导数的颤振与抖振分析，通常在专用软件中完成，APDL 模型提供模态特性。不能用静风荷载工况宣称颤振安全。"
+   },
+   "tags": [
+    "analysis",
+    "wind"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    2.88,
+    -4.15,
+    -69.36
+   ],
+   "sources": [
+    "SRC-2703",
+    "SRC-0272",
+    "SRC-2379",
+    "SRC-3950",
+    "SRC-0219",
+    "SRC-0295"
+   ]
+  },
+  {
+   "id": "an:fatigue",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Fatigue and hot-spot stress",
+    "zh": "疲劳与热点应力"
+   },
+   "summary": {
+    "en": "Stress ranges from a refined local model at the detail, combined with a fatigue curve; never from a global beam model.",
+    "zh": "在细节处用精细局部模型提取应力幅，再结合疲劳曲线评估；绝不能直接用整体梁模型。"
+   },
+   "detail": {
+    "en": "A grillage or spine model gives nominal member forces, not hot-spot stress. Build a shell or solid submodel of the welded or anchorage detail, drive it with global displacements or forces, and extract the stress range under the fatigue load spectrum. Mesh size at the hot spot must be documented because stress converges slowly.",
+    "zh": "梁格或单脊梁模型给出的是名义构件内力，不是热点应力。需建立焊接或锚固细节的壳或实体子模型，用整体位移或力驱动，在疲劳荷载谱下提取应力幅。热点处网格尺寸必须记录，因为应力收敛较慢。"
+   },
+   "tags": [
+    "analysis",
+    "fatigue",
+    "local"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    -18.4,
+    9.87,
+    -29.15
+   ],
+   "sources": [
+    "SRC-2988",
+    "SRC-2142",
+    "SRC-2192",
+    "SRC-2575",
+    "SRC-0279",
+    "SRC-0334"
+   ]
+  },
+  {
+   "id": "an:model_updating",
+   "type": "analysis",
+   "group": "analysis",
+   "label": {
+    "en": "Model updating and monitoring",
+    "zh": "模型修正与监测"
+   },
+   "summary": {
+    "en": "Adjust stiffness, mass and boundary parameters so that computed modal properties match measured ones.",
+    "zh": "调整刚度、质量与边界参数，使计算模态特性与实测一致。"
+   },
+   "detail": {
+    "en": "Model updating starts from a verified baseline model and a sensitivity analysis. Update only parameters that have physical meaning (bearing stiffness, deck mass, boundary springs), keep the number of updated parameters well below the number of measured quantities, and report the updated values and their effect on the design quantities.",
+    "zh": "模型修正从已验证的基准模型与灵敏度分析开始。只更新有物理意义的参数（支座刚度、桥面质量、边界弹簧），更新参数个数应远少于实测数量，并报告修正后的取值及其对设计量的影响。"
+   },
+   "tags": [
+    "analysis",
+    "updating",
+    "monitoring"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    13.41,
+    -33.75,
+    -44.17
+   ],
+   "sources": [
+    "SRC-3972",
+    "SRC-1093",
+    "SRC-0105",
+    "SRC-0137",
+    "SRC-0743",
+    "SRC-0835"
+   ]
+  },
+  {
+   "id": "pit:batch_first",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "/BATCH must be the first line",
+    "zh": "/BATCH 必须位于第一行"
+   },
+   "summary": {
+    "en": "ANSYS only honours batch mode when /BATCH is the first line of the input file.",
+    "zh": "只有 /BATCH 位于输入文件第一行时 ANSYS 才进入批处理模式。"
+   },
+   "detail": {
+    "en": "A file that starts with a comment block and then /BATCH runs in interactive mode; the solver emits a warning that /BATCH was ignored, and in batch invocation the run can stall. The project puts /BATCH on line 1 and the header comment after it.",
+    "zh": "文件以注释块开头、随后才写 /BATCH 时，求解器按交互模式处理并警告 /BATCH 被忽略，批处理调用下可能挂起。本项目把 /BATCH 放在第 1 行，说明注释放在其后。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Warning that /BATCH is ignored, or a batch job that never returns.",
+    "zh": "提示 /BATCH 被忽略，或批处理任务不返回。"
+   },
+   "fix": {
+    "en": "Move /BATCH to line 1 of the input file.",
+    "zh": "把 /BATCH 移到输入文件第 1 行。"
+   },
+   "guard": "G001",
+   "pos": [
+    -18.73,
+    -38.15,
+    31.43
+   ]
+  },
+  {
+   "id": "pit:loop_index",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "*DO index J breaks POST1 loops",
+    "zh": "*DO 循环变量 J 在 POST1 中失效"
+   },
+   "summary": {
+    "en": "Using J as a *DO loop index made the loop execute only once in POST1.",
+    "zh": "用 J 作为 *DO 循环变量时，POST1 中的循环只执行了一次。"
+   },
+   "detail": {
+    "en": "J is an APDL internal parameter. In the first grillage template a reaction-sum loop using J returned the reaction of one bearing instead of four, which silently broke the equilibrium check. The templates use II, JJ and KK for every loop index; K inside PREP7 worked in the suspension template but is avoided in POST1.",
+    "zh": "J 是 APDL 内部参数。最初的梁格模板用 J 累加支座反力，结果只加了一个支座的反力，静默破坏了平衡校核。模板所有循环变量统一用 II、JJ、KK；悬索桥模板在 PREP7 中用 K 未出问题，但在 POST1 中仍避免使用。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax",
+    "loop"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Loop body runs once; sums and arrays are wrong without any error message.",
+    "zh": "循环体只执行一次；求和与数组结果错误，且没有任何报错。"
+   },
+   "fix": {
+    "en": "Rename loop indices to II, JJ, KK (never J, and avoid I and K in POST1).",
+    "zh": "把循环变量改为 II、JJ、KK（不要用 J，POST1 中避免 I、K）。"
+   },
+   "guard": "G021",
+   "pos": [
+    -25.26,
+    -26.35,
+    37.69
+   ]
+  },
+  {
+   "id": "pit:get_node0",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "*GET with NODE,0 is invalid",
+    "zh": "*GET 使用 NODE,0 无效"
+   },
+   "summary": {
+    "en": "*GET,par,NODE,0,Item queries node 0, which does not exist.",
+    "zh": "*GET,par,NODE,0,Item 查询的是并不存在的 0 号节点。"
+   },
+   "detail": {
+    "en": "The first attempt to read midspan deflection used *GET,UY_MID,NODE,0,U,Y and the solver reported 'Node 0 undefined'. Use the real node number computed from the mesh formula, or NODE(x,y,z) to select by coordinates, or a NSEL query followed by *GET,par,NODE,0,Item only after selecting exactly one node.",
+    "zh": "最初读取跨中挠度时写成 *GET,UY_MID,NODE,0,U,Y，求解器报 Node 0 undefined。应使用由网格公式算出的真实节点号，或用 NODE(x,y,z) 按坐标取节点，或在 NSEL 只选中一个节点后再用 *GET,par,NODE,0,Item。"
+   },
+   "tags": [
+    "pitfall",
+    "post1"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Error 'Node 0 undefined' or a zero result for the requested quantity.",
+    "zh": "报错 Node 0 undefined，或提取量为零。"
+   },
+   "fix": {
+    "en": "Compute the node id explicitly (NMID = 1 + NINT(0.5*(NG-1))*(NSEG+1) + NSEG/2).",
+    "zh": "显式计算节点号（NMID = 1 + NINT(0.5*(NG-1))*(NSEG+1) + NSEG/2）。"
+   },
+   "guard": "G025",
+   "pos": [
+    -1.87,
+    -36.56,
+    45.52
+   ]
+  },
+  {
+   "id": "pit:cfopen_ext",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "*CFOPEN field order",
+    "zh": "*CFOPEN 字段顺序"
+   },
+   "summary": {
+    "en": "*CFOPEN,Fname,Fext,Dir,Loc: the second field is the extension, the third is the directory.",
+    "zh": "*CFOPEN,Fname,Fext,Dir,Loc：第二个字段是扩展名，第三个字段是目录。"
+   },
+   "detail": {
+    "en": "Writing *CFOPEN,influence_lines_csv,,csv opened a file named influence_lines_csv inside a folder called csv, and the expected output file never appeared. The correct call is *CFOPEN,influence_lines_csv,csv. Field order errors of this kind produce no solver error, only a missing output file.",
+    "zh": "写成 *CFOPEN,influence_lines_csv,,csv 会在名为 csv 的文件夹下创建 influence_lines_csv，预期文件根本不出现。正确写法是 *CFOPEN,influence_lines_csv,csv。这类字段顺序错误不会产生求解器错误，只表现为输出文件缺失。"
+   },
+   "tags": [
+    "pitfall",
+    "io"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "The CSV/TXT file is not where expected, or no output file exists.",
+    "zh": "CSV/TXT 文件不在预期位置，或根本没有输出文件。"
+   },
+   "fix": {
+    "en": "Put the extension in field 2: *CFOPEN,name,csv.",
+    "zh": "扩展名放在第 2 字段：*CFOPEN,name,csv。"
+   },
+   "guard": "G026",
+   "pos": [
+    -17.88,
+    -18.18,
+    48.41
+   ]
+  },
+  {
+   "id": "pit:vwrite_loop",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "*VWRITE inside an array loop",
+    "zh": "在数组循环内使用 *VWRITE"
+   },
+   "summary": {
+    "en": "One *VWRITE writes the whole array; placing it inside a *DO over indices duplicates rows.",
+    "zh": "*VWRITE 一次写出整个数组；放进按索引遍历的 *DO 中会产生重复行。"
+   },
+   "detail": {
+    "en": "The influence-line export first called *VWRITE,XPOS(1),DEFL(1),REAC(1) inside the loop that built the arrays, so every row was written repeatedly. Moving a single *VWRITE after the loop produced the expected 22 lines: header plus 21 load positions.",
+    "zh": "影响线导出最初在构建数组的循环内调用 *VWRITE,XPOS(1),DEFL(1),REAC(1)，导致每一行被反复写出。把一次 *VWRITE 移到循环之后，得到预期的 22 行：表头加 21 个荷载位置。"
+   },
+   "tags": [
+    "pitfall",
+    "io",
+    "post1"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Output file has repeated rows or a row count that grows quadratically.",
+    "zh": "输出文件出现重复行，或行数呈平方增长。"
+   },
+   "fix": {
+    "en": "Write once after the loop; the format line follows *VWRITE on the next line.",
+    "zh": "循环结束后只写一次；格式行紧随 *VWRITE 的下一行。"
+   },
+   "guard": "G032",
+   "pos": [
+    -3.58,
+    -21.92,
+    52.26
+   ]
+  },
+  {
+   "id": "pit:acel_sign",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "ACEL sign is opposite to gravity",
+    "zh": "ACEL 符号与重力方向相反"
+   },
+   "summary": {
+    "en": "ANSYS body force is -rho*a, so with Y up the downward gravity load is ACEL,0,+9.81,0.",
+    "zh": "ANSYS 体力为 -rho*a，Y 轴向上时向下的重力荷载应写 ACEL,0,+9.81,0。"
+   },
+   "detail": {
+    "en": "The first template used ACEL,0,-GRAV,0 and produced upward deflection and negative reactions. Equilibrium checks caught the sign immediately because the reaction sum had the wrong sign. In a modal analysis the same mistake applies a spurious preload, so ACEL,0,0,0 is issued before the modal solve.",
+    "zh": "最初的模板用 ACEL,0,-GRAV,0，得到向上挠度和负反力。平衡校核因反力符号错误立刻发现问题。模态分析中同样的错误会施加虚假预载，因此模态求解前要写 ACEL,0,0,0。"
+   },
+   "tags": [
+    "pitfall",
+    "load",
+    "sign"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Deflection points upward, reactions are negative, or the structure 'hangs' from the supports.",
+    "zh": "挠度向上、反力为负，或结构像是挂在支座下方。"
+   },
+   "fix": {
+    "en": "Use ACEL,0,+g,0 with Y up; reset ACEL,0,0,0 before modal.",
+    "zh": "Y 向上时用 ACEL,0,+g,0；模态求解前重置为 ACEL,0,0,0。"
+   },
+   "guard": "G031",
+   "pos": [
+    -0.13,
+    -1.91,
+    20.4
+   ]
+  },
+  {
+   "id": "pit:beam_linear",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "One linear BEAM188 element is too flexible",
+    "zh": "单个线性 BEAM188 单元过柔"
+   },
+   "summary": {
+    "en": "KEYOPT(3)=0 with one element per member gives 1.87 times the Timoshenko deflection.",
+    "zh": "KEYOPT(3)=0 且每个构件只用一个单元时，挠度约为 Timoshenko 解的 1.87 倍。"
+   },
+   "detail": {
+    "en": "A cantilever benchmark with a single linear BEAM188 element deflected 6.58e-6 m against the Timoshenko value of about 3.5e-6 m; with KEYOPT(3)=3 the result was 3.77e-6 m. The project templates set KEYOPT,1,3,3 and use 8 to 12 elements per span so that midspan bending is resolved.",
+    "zh": "悬臂梁基准中单个线性 BEAM188 单元挠度 6.58e-6 m，而 Timoshenko 解约 3.5e-6 m；改用 KEYOPT(3)=3 后为 3.77e-6 m。项目模板统一设 KEYOPT,1,3,3，并每跨用 8 至 12 个单元以分辨跨中弯曲。"
+   },
+   "tags": [
+    "pitfall",
+    "element",
+    "accuracy"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Deflections several times larger than hand calculation, with no error or warning.",
+    "zh": "挠度比手算大数倍，且没有错误或警告。"
+   },
+   "fix": {
+    "en": "Set KEYOPT,type,3,3 and use at least 8 elements per span (even count).",
+    "zh": "设 KEYOPT,type,3,3，每跨至少 8 个单元且为偶数。"
+   },
+   "guard": "",
+   "pos": [
+    -21.6,
+    -6.31,
+    5.44
+   ]
+  },
+  {
+   "id": "pit:section_axis",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Section B and H swapped",
+    "zh": "截面 B 与 H 写反"
+   },
+   "summary": {
+    "en": "For a horizontal beam, local y is vertical, so SECTYPE,BEAM,RECT takes depth first and width second.",
+    "zh": "水平梁局部 y 轴竖直，因此 SECTYPE,BEAM,RECT 第一个参数是高度，第二个是宽度。"
+   },
+   "detail": {
+    "en": "With SECDATA,B,H interpreted as width-then-depth the beam bends about the weak axis and becomes an order of magnitude too flexible. The verified benchmark confirmed that SECDATA,depth,width reproduces the Timoshenko deflection. The same orientation logic applies to I-sections: W3 is the total depth.",
+    "zh": "若把 SECDATA,B,H 理解为先宽后高，梁会绕弱轴弯曲，刚度差一个量级。基准验证确认 SECDATA,depth,width 才能得到 Timoshenko 挠度。工字形截面同理：W3 是总高。"
+   },
+   "tags": [
+    "pitfall",
+    "section",
+    "orientation"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Deflection or frequency off by a large factor; stress pattern asymmetric in an unexpected way.",
+    "zh": "挠度或频率偏差很大；应力分布出现异常的对称性。"
+   },
+   "fix": {
+    "en": "Enter depth first for horizontal members; plot the section with SECPLOT to confirm.",
+    "zh": "水平构件先输入高度；用 SECPLOT 绘制截面确认方向。"
+   },
+   "guard": "",
+   "pos": [
+    -21.8,
+    16.74,
+    5.73
+   ]
+  },
+  {
+   "id": "pit:spine_torsion",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Single spine has no torsional restraint",
+    "zh": "单脊梁模型缺少扭转约束"
+   },
+   "summary": {
+    "en": "A one-line beam with single-point supports has a free ROTX and produces a small pivot in ROTX.",
+    "zh": "单线梁配合单点支座时 ROTX 自由，求解出现 ROTX 小主元。"
+   },
+   "detail": {
+    "en": "The influence-line beam model initially restrained only UY and UX, leaving ROTX unconstrained and the stiffness matrix singular. Adding ROTX restraints at the ends removed the small pivot. More generally, a spine model cannot represent torsion or load distribution: use a grillage with at least two girders when torsion matters.",
+    "zh": "影响线梁模型最初只约束 UY 与 UX，ROTX 未约束导致刚度矩阵奇异。在两端增加 ROTX 约束后小主元消失。更一般地，单脊梁无法表达扭转与横向分布：涉及扭转时应使用至少两片主梁的梁格模型。"
+   },
+   "tags": [
+    "pitfall",
+    "boundary",
+    "torsion"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Small equation solver pivot term in ROTX, or zero-frequency modes.",
+    "zh": "出现 ROTX 小主元项，或零频模态。"
+   },
+   "fix": {
+    "en": "Restrain ROTX at supports or switch to a two-girder grillage; never claim torsional results from a spine.",
+    "zh": "在支座处约束 ROTX，或改用两主梁梁格；不要用单脊梁给出扭转结果。"
+   },
+   "guard": "",
+   "pos": [
+    -18.31,
+    5.1,
+    14.49
+   ]
+  },
+  {
+   "id": "pit:truss_uz",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Truss top system is a mechanism",
+    "zh": "桁架上平联形成机构"
+   },
+   "summary": {
+    "en": "Top lateral bracing that does not reach the supported bottom nodes leaves UZ as a mechanism.",
+    "zh": "上平联未连接到受支承的下弦节点时，UZ 方向形成机构。"
+   },
+   "detail": {
+    "en": "The 80 m through-truss template had top X-bracing but no member tying the top chord to the bottom chord nodes, so the solver reported a small pivot in UZ. Adding end portal diagonals between top and bottom chord nodes completed the load path; the model then ran with zero errors and zero warnings.",
+    "zh": "80 m 下承式桁架模板有上平联 X 支撑，但没有构件把上弦与下弦节点连接起来，求解器报 UZ 小主元。增加上下弦节点之间的端门架斜撑后传力路径闭合，模型以零错误零警告通过。"
+   },
+   "tags": [
+    "pitfall",
+    "stability",
+    "truss"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Small pivot in UZ, or a zero-frequency lateral mode.",
+    "zh": "UZ 小主元，或出现零频横向模态。"
+   },
+   "fix": {
+    "en": "Add end portal diagonals connecting top chord nodes to supported bottom chord nodes.",
+    "zh": "增加连接上弦节点与受支承下弦节点的端门架斜撑。"
+   },
+   "guard": "",
+   "pos": [
+    27.92,
+    -5.94,
+    20.44
+   ]
+  },
+  {
+   "id": "pit:suspension_nlgeom",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Suspension bridge without NLGEOM",
+    "zh": "悬索桥未开启几何非线性"
+   },
+   "summary": {
+    "en": "A straight-cable linear static solve of a flexible suspension system is meaningless: 4.97 m sag instead of 0.731 m.",
+    "zh": "柔性悬索体系用直索线弹性静力求解没有意义：下挠 4.97 m，而正确结果为 0.731 m。"
+   },
+   "detail": {
+    "en": "Cables carry load only after stretching and changing geometry. The verified template turns on NLGEOM,ON, requests NSUBST,20,100,10 and AUTOTS,ON, and converges to 0.731 m midspan deflection and 0.0917 m tower-top movement. Cable stiffness and initial geometry must be realistic before nonlinear analysis is attempted.",
+    "zh": "索只有在伸长与几何改变后才能承载。已验证模板开启 NLGEOM,ON，设置 NSUBST,20,100,10 与 AUTOTS,ON，收敛到跨中挠度 0.731 m、塔顶位移 0.0917 m。做非线性分析前，索刚度与初始几何必须合理。"
+   },
+   "tags": [
+    "pitfall",
+    "nonlinear",
+    "cable"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Metre-scale sag, or a linear solve that reports tension in only part of the cable system.",
+    "zh": "出现米级下挠，或线弹性解中只有部分索受拉。"
+   },
+   "fix": {
+    "en": "Use NLGEOM,ON with load stepping and automatic time stepping; check convergence.",
+    "zh": "使用 NLGEOM,ON 配合荷载步与自动时间步；检查收敛。"
+   },
+   "guard": "",
+   "pos": [
+    -22.55,
+    -26.68,
+    -5.27
+   ]
+  },
+  {
+   "id": "pit:pstres_nlgeom",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "PSTRES modal after NLGEOM static fails",
+    "zh": "NLGEOM 静力后直接做 PSTRES 模态失败"
+   },
+   "summary": {
+    "en": "ANSYS 18.0 does not allow a prestressed modal solve directly after a NLGEOM,ON static step.",
+    "zh": "ANSYS 18.0 不允许在 NLGEOM,ON 静力步之后直接做预应力模态。"
+   },
+   "detail": {
+    "en": "The suspension template failed when ANTYPE,MODAL with PSTRES,ON followed the nonlinear static solve. The fix was a separate linear static pass with NLGEOM,OFF and PSTRES,ON, followed by ANTYPE,MODAL with PSTRES,ON. The resulting first three frequencies were 0.173, 0.228 and 0.231 Hz.",
+    "zh": "悬索桥模板在非线性静力之后直接进入 ANTYPE,MODAL 加 PSTRES,ON 时报错。解决方法是先做一次 NLGEOM,OFF 加 PSTRES,ON 的线性静态分析，再做 ANTYPE,MODAL 加 PSTRES,ON。由此得到前三阶频率 0.173、0.228、0.231 Hz。"
+   },
+   "tags": [
+    "pitfall",
+    "modal",
+    "nonlinear",
+    "prestress"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Error about the .esav file or inconsistent stress state when the modal solve starts.",
+    "zh": "模态求解开始时出现关于 .esav 文件或应力状态不一致的错误。"
+   },
+   "fix": {
+    "en": "Insert a linear static PSTRES,ON pass with NLGEOM,OFF before the modal solve.",
+    "zh": "在模态求解前插入一次 NLGEOM,OFF 加 PSTRES,ON 的线性静态分析。"
+   },
+   "guard": "G034",
+   "pos": [
+    -15.64,
+    -27.57,
+    13.59
+   ]
+  },
+  {
+   "id": "pit:buckle_esav",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Buckling without a prestress pass",
+    "zh": "屈曲分析缺少预应力步"
+   },
+   "summary": {
+    "en": "ANTYPE,BUCKLE reads the stress stiffness from the .esav file written by a prior PSTRES,ON static solve.",
+    "zh": "ANTYPE,BUCKLE 从先前 PSTRES,ON 静力求解写出的 .esav 文件读取应力刚度。"
+   },
+   "detail": {
+    "en": "Calling ANTYPE,BUCKLE directly stopped with an error because no .esav existed. Adding ANTYPE,STATIC with PSTRES,ON and SOLVE produced a first buckling factor of 16.3288, matching the Euler estimate of 16.34 for the 30 m cantilever pier.",
+    "zh": "直接调用 ANTYPE,BUCKLE 因缺少 .esav 而报错。增加 ANTYPE,STATIC、PSTRES,ON 与 SOLVE 后得到第一屈曲因子 16.3288，与 30 m 悬臂墩的 Euler 估算 16.34 一致。"
+   },
+   "tags": [
+    "pitfall",
+    "buckling",
+    "prestress"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Error that the .esav file is missing when buckling starts.",
+    "zh": "屈曲求解开始时提示缺少 .esav 文件。"
+   },
+   "fix": {
+    "en": "Run a static PSTRES,ON pass before ANTYPE,BUCKLE.",
+    "zh": "在 ANTYPE,BUCKLE 之前先做静态 PSTRES,ON 分析。"
+   },
+   "guard": "G030",
+   "pos": [
+    12.61,
+    -21.0,
+    21.86
+   ]
+  },
+  {
+   "id": "pit:combin14_keyopt",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "COMBIN14 default is not a single-DOF spring",
+    "zh": "COMBIN14 默认不是单自由度弹簧"
+   },
+   "summary": {
+    "en": "KEYOPT(2)=0 is a longitudinal spring between two distinct nodes; a bearing at coincident nodes needs KEYOPT(2)=1, 2 or 3.",
+    "zh": "KEYOPT(2)=0 是连接两个不同节点的纵向弹簧；重合节点处的支座需要 KEYOPT(2)=1、2 或 3。"
+   },
+   "detail": {
+    "en": "The bearing template defines three COMBIN14 types, one per DOF, each with KEYOPT(2) set to 1, 2 or 3 and KEYOPT(3)=0, with real constants K_H, K_V, K_T. The verified run gave a bearing settlement of 0.234 mm for a 1.872 MN total reaction, matching W/(4*K_V).",
+    "zh": "支座模板定义了三个 COMBIN14 类型，每个对应一个自由度，KEYOPT(2) 分别取 1、2、3，KEYOPT(3)=0，实常数为 K_H、K_V、K_T。实测总反力 1.872 MN 时支座沉降 0.234 mm，与 W/(4*K_V) 一致。"
+   },
+   "tags": [
+    "pitfall",
+    "element",
+    "bearing"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Bearing provides no stiffness in the intended direction, or couples two nodes incorrectly.",
+    "zh": "支座在目标方向没有刚度，或错误地连接了两个节点。"
+   },
+   "fix": {
+    "en": "Define one element type per DOF with KEYOPT(2)=1/2/3 and KEYOPT(3)=0.",
+    "zh": "每个自由度定义一个单元类型，设 KEYOPT(2)=1/2/3 与 KEYOPT(3)=0。"
+   },
+   "guard": "G035",
+   "pos": [
+    10.51,
+    -25.49,
+    44.51
+   ]
+  },
+  {
+   "id": "pit:nummrg_order",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "NUMMRG before elements are created",
+    "zh": "在单元创建前执行 NUMMRG"
+   },
+   "summary": {
+    "en": "NUMMRG,NODE renumbers nodes, so it must run after all elements exist and before any command that uses old node numbers.",
+    "zh": "NUMMRG,NODE 会重新编号节点，必须在所有单元创建之后、任何依赖旧节点号的命令之前执行。"
+   },
+   "detail": {
+    "en": "The arch template merges coincident apex nodes created separately for the two arch ribs. Calling NUMMRG before creating the elements invalidated the node numbers used by later E commands. The working order is: create all nodes, create all elements, then NUMMRG,NODE, then supports and loads.",
+    "zh": "拱桥模板中两片拱肋分别生成节点，需要在拱顶合并。若在创建单元前调用 NUMMRG，后续 E 命令使用的节点号全部失效。正确顺序是：先生成全部节点，再创建全部单元，然后 NUMMRG,NODE，最后施加支座与荷载。"
+   },
+   "tags": [
+    "pitfall",
+    "geometry",
+    "numbering"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Elements connect the wrong nodes or reference missing nodes after a merge.",
+    "zh": "合并后单元连到错误节点或引用不存在的节点。"
+   },
+   "fix": {
+    "en": "Move NUMMRG,NODE after element creation; do not reuse old node ids afterwards.",
+    "zh": "把 NUMMRG,NODE 移到单元创建之后；之后不要复用旧节点号。"
+   },
+   "guard": "G033",
+   "pos": [
+    -14.42,
+    -15.27,
+    25.09
+   ]
+  },
+  {
+   "id": "pit:int_function",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "INT() does not exist in APDL",
+    "zh": "APDL 中不存在 INT() 函数"
+   },
+   "summary": {
+    "en": "INT(x) is not an APDL function; ANSYS 18.0 reports 'No dimensions set for parameter= INT'.",
+    "zh": "INT(x) 不是 APDL 函数；ANSYS 18.0 报 No dimensions set for parameter= INT。"
+   },
+   "detail": {
+    "en": "A rounding test with A=NINT(2.5), B=INT(2.5) produced two errors from the INT line. Use NINT(x) for rounding to nearest, or compute integer values outside APDL and write them as literals. The generator does index arithmetic in Python and emits explicit node ids where possible.",
+    "zh": "取整测试 A=NINT(2.5)、B=INT(2.5) 中 INT 一行产生两个错误。四舍五入用 NINT(x)，或把整数计算放在 APDL 之外并直接写入字面值。生成器在 Python 中完成索引运算，尽可能直接输出节点号。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax",
+    "function"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Error 'No dimensions set for parameter= INT' and a failed parameter line.",
+    "zh": "报错 No dimensions set for parameter= INT，参数行失效。"
+   },
+   "fix": {
+    "en": "Use NINT(x); avoid relying on APDL for integer bookkeeping.",
+    "zh": "使用 NINT(x)；不要依赖 APDL 做整数运算。"
+   },
+   "guard": "G028",
+   "pos": [
+    7.56,
+    -37.79,
+    35.32
+   ]
+  },
+  {
+   "id": "pit:float_division",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "APDL division is floating point",
+    "zh": "APDL 除法为浮点运算"
+   },
+   "summary": {
+    "en": "NG/2 with NG=5 gives 2.5, so a node id built from it is not an integer.",
+    "zh": "NG=5 时 NG/2 等于 2.5，用它计算节点号得到的不是整数。"
+   },
+   "detail": {
+    "en": "The generated five-girder model computed NMID = 1 + (NG/2)*(NSEG+1) + NSEG/2 = 39.5 and read node 40 instead of the middle girder midspan node 33, returning a deflection of exactly zero with no error. The fix uses NINT(0.5*(NG-1)) for the middle girder index. This class of bug is invisible in the solver log and must be caught by an expected-magnitude check.",
+    "zh": "生成器输出的五主梁模型按 NMID = 1 + (NG/2)*(NSEG+1) + NSEG/2 算出 39.5，读到 40 号节点而不是中梁跨中 33 号节点，结果挠度恰为零且没有任何报错。修正方法是中梁索引用 NINT(0.5*(NG-1))。这类错误在求解日志中不可见，必须靠量级合理性检查发现。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax",
+    "integer"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "A result that is exactly zero or suspiciously round, with a clean solver log.",
+    "zh": "结果恰为零或异常整齐，而求解日志干净。"
+   },
+   "fix": {
+    "en": "Use NINT() around index arithmetic, or compute indices outside APDL.",
+    "zh": "在索引运算外使用 NINT()，或在 APDL 之外计算索引。"
+   },
+   "guard": "",
+   "pos": [
+    -25.01,
+    0.37,
+    36.65
+   ]
+  },
+  {
+   "id": "pit:reaction_node",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Reactions are read at the constrained node",
+    "zh": "反力必须在受约束节点上提取"
+   },
+   "summary": {
+    "en": "RF is available only at constrained nodes; the spring model constrains the base nodes, not the girder ends.",
+    "zh": "RF 只在受约束节点上可得；弹簧模型约束的是底部节点而不是主梁端节点。"
+   },
+   "detail": {
+    "en": "The bearing template first read RF,FY at the girder end node above the spring and got an undefined value. Reactions belong to the fixed bottom nodes (27 to 30 in that model). After reading the correct nodes the sum matched the applied weight.",
+    "zh": "支座模板最初在弹簧上方的主梁端节点读取 RF,FY，得到未定义值。反力属于固定的底部节点（该模型为 27 至 30 号）。改读正确节点后总和与外荷载一致。"
+   },
+   "tags": [
+    "pitfall",
+    "post1",
+    "support"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Undefined or zero reaction at a node that is not constrained.",
+    "zh": "在未受约束的节点上得到未定义或零反力。"
+   },
+   "fix": {
+    "en": "Read RF at the fixed base nodes, or use the reaction of the constrained DOF.",
+    "zh": "在固定底部节点读取 RF，或提取受约束自由度的反力。"
+   },
+   "guard": "",
+   "pos": [
+    18.83,
+    13.6,
+    22.12
+   ]
+  },
+  {
+   "id": "pit:bare_if",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Bare IF is a parameter, not a command",
+    "zh": "裸 IF 是参数而不是命令"
+   },
+   "summary": {
+    "en": "APDL conditionals require *IF,Par,Op,Val,THEN; a bare IF(...) line is parsed as a parameter named IF.",
+    "zh": "APDL 条件语句必须写成 *IF,Par,Op,Val,THEN；裸 IF(...) 会被解析为名为 IF 的参数。"
+   },
+   "detail": {
+    "en": "The arch template used 'IF (II.NE.NSEG/2) THEN' and the solver treated IF as a parameter, so the branch never behaved as intended. The corrected form is *IF,II,NE,NSEG/2,THEN with *ELSE and *ENDIF. The same applies to *ELSEIF, which also ends with THEN.",
+    "zh": "拱桥模板写成 IF (II.NE.NSEG/2) THEN，求解器把 IF 当作参数，分支行为完全错误。正确形式是 *IF,II,NE,NSEG/2,THEN 配合 *ELSE 与 *ENDIF。*ELSEIF 同理，也以 THEN 结尾。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax",
+    "control"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Conditional branch ignored, or an unexpected parameter error.",
+    "zh": "条件分支未生效，或出现意外的参数错误。"
+   },
+   "fix": {
+    "en": "Use *IF,Par,Op,Val,THEN ... *ELSE ... *ENDIF.",
+    "zh": "使用 *IF,Par,Op,Val,THEN ... *ELSE ... *ENDIF。"
+   },
+   "guard": "G024",
+   "pos": [
+    -15.22,
+    -33.94,
+    45.13
+   ]
+  },
+  {
+   "id": "pit:invented_command",
+   "type": "pitfall",
+   "group": "pitfall",
+   "label": {
+    "en": "Invented or version-wrong commands",
+    "zh": "杜撰命令或版本不符的命令"
+   },
+   "summary": {
+    "en": "A command that does not exist, or whose field order changed between releases, fails silently or stops the run.",
+    "zh": "不存在的命令，或字段顺序随版本变化的命令，会静默出错或中止运行。"
+   },
+   "detail": {
+    "en": "The project keeps a list of commands verified for ANSYS 18.0 and flags anything outside it. Examples of release sensitivity: LINK180 takes area through R in 18.0 but through SECTYPE,LINK in newer releases; the COMBIN14 DOF is selected by KEYOPT(2), not by real constants. When in doubt, check the local Help for the installed release before adding a command to the cards.",
+    "zh": "项目维护一份在 ANSYS 18.0 中验证过的命令清单，清单之外的命令一律标记。版本敏感的例子：LINK180 在 18.0 中用 R 定义面积，新版本用 SECTYPE,LINK；COMBIN14 的自由度由 KEYOPT(2) 选择而不是实常数。有疑问时先查本机版本帮助，再决定是否把命令加入卡片。"
+   },
+   "tags": [
+    "pitfall",
+    "syntax",
+    "hallucination"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "symptom": {
+    "en": "Error 'unknown command', wrong field interpretation, or a model that runs but ignores a setting.",
+    "zh": "报 unknown command，字段被错误解释，或模型能运行但忽略了某项设置。"
+   },
+   "fix": {
+    "en": "Use only commands in references/08_command_cards.md or verify in the local Help; record the release.",
+    "zh": "只使用 references/08_command_cards.md 中的命令，或在本机帮助中核实，并记录版本。"
+   },
+   "guard": "G040",
+   "pos": [
+    -5.74,
+    -42.45,
+    31.41
+   ]
+  },
+  {
+   "id": "tpl:01",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "01 Simply supported T-girder grillage",
+    "zh": "01 简支 T 梁桥格栅模型"
+   },
+   "summary": {
+    "en": "4 BEAM188 girders, equivalent I-section, 3 diaphragm stations, simple bearings, static and modal.",
+    "zh": "4 片 BEAM188 主梁、等效工字形截面、3 道横隔梁、简支支座、静力与模态。"
+   },
+   "detail": {
+    "en": "30 m span, 4 girders at 2.5 m, 12 elements per girder, cubic BEAM188. The run completed with 0 errors and 0 warnings. Midspan deflection 27.209 mm, volume 108.1875 m3, total reaction 2,653,298 N equal to the self weight, first three frequencies 2.759, 3.251 and 3.570 Hz.",
+    "zh": "30 m 跨径、4 片主梁间距 2.5 m、每梁 12 个单元、三次 BEAM188。运行结果 0 错误 0 警告。跨中挠度 27.209 mm，体积 108.1875 m3，总反力 2,653,298 N 与自重一致，前三阶频率 2.759、3.251、3.570 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "01_simply_supported_grillage"
+   ],
+   "file": "assets/templates/01_simply_supported_grillage.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "midspan_uy_mm": -27.209,
+    "volume_m3": 108.1875,
+    "total_reaction_N": 2653298.4,
+    "freq_hz": [
+     2.759,
+     3.251,
+     3.57
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    9.69,
+    -9.72,
+    6.69
+   ]
+  },
+  {
+   "id": "tpl:02",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "02 Continuous box girder (shell)",
+    "zh": "02 连续箱梁壳模型"
+   },
+   "summary": {
+    "en": "Three-span single-cell box: top slab, cantilevers, webs, bottom slab and end diaphragms in SHELL181.",
+    "zh": "三跨单箱单室箱梁：顶板、悬臂板、腹板、底板与端横隔板，全部 SHELL181。"
+   },
+   "detail": {
+    "en": "Eight elements per span, supports at the bottom-slab web nodes, static plus modal. The run completed with 0 errors and 0 warnings. Midspan deflection of the centre span 3.395 mm, volume 720.48 m3, total reaction 17,669,772 N, first three frequencies 5.757, 8.017 and 9.535 Hz.",
+    "zh": "每跨 8 个单元，支座设在底板腹板节点，静力加模态。运行 0 错误 0 警告。中跨跨中挠度 3.395 mm，体积 720.48 m3，总反力 17,669,772 N，前三阶频率 5.757、8.017、9.535 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "02_continuous_box_girder_shell"
+   ],
+   "file": "assets/templates/02_continuous_box_girder_shell.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "midspan_uy_mm": -3.395,
+    "volume_m3": 720.48,
+    "total_reaction_N": 17669772.0,
+    "freq_hz": [
+     5.757,
+     8.017,
+     9.535
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    -9.94,
+    0.65,
+    -10.94
+   ]
+  },
+  {
+   "id": "tpl:03",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "03 Single-pylon cable-stayed bridge",
+    "zh": "03 单塔斜拉桥"
+   },
+   "summary": {
+    "en": "200 m deck, 65 m concrete tower, 8 LINK180 cables, 20 modes, cable forces extracted with ETABLE.",
+    "zh": "200 m 桥面、65 m 混凝土桥塔、8 根 LINK180 斜拉索、20 阶模态，用 ETABLE 提取索力。"
+   },
+   "detail": {
+    "en": "Spine deck with 20 beam elements, fixed tower base, deck restrained in UY and UZ at the tower. The run completed with 0 errors and 0 warnings. Deck deflection 50 m from the tower 53.56 mm, tower-top UX 0.94 mm, all eight cables in tension between 316.8 and 800.2 kN, frequencies 0.107 to 1.634 Hz, mode 5 laterally dominated with 99.98 percent Z effective mass.",
+    "zh": "单脊梁桥面 20 个梁单元，塔底固结，桥面在塔处约束 UY 与 UZ。运行 0 错误 0 警告。距塔 50 m 处桥面挠度 53.56 mm，塔顶 UX 0.94 mm，8 根索均为拉力，316.8 至 800.2 kN，频率 0.107 至 1.634 Hz，第 5 阶横向主导，Z 向有效质量 99.98%。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "03_cable_stayed_bridge"
+   ],
+   "file": "assets/templates/03_cable_stayed_bridge.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "deck_uy_mm": -53.56,
+    "tower_top_ux_mm": -0.94,
+    "cable_force_kN": [
+     316.8,
+     800.2
+    ],
+    "freq_hz": [
+     0.107,
+     1.634
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    18.48,
+    -24.51,
+    -9.17
+   ]
+  },
+  {
+   "id": "tpl:04",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "04 Twin-rib arch bridge",
+    "zh": "04 双肋拱桥"
+   },
+   "summary": {
+    "en": "100 m span, 20 m rise parabolic ribs, deck beams, spandrel columns, NUMMRG at the apex.",
+    "zh": "100 m 跨径、20 m 矢高抛物线拱肋、桥面梁、拱上立柱，拱顶用 NUMMRG 合并。"
+   },
+   "detail": {
+    "en": "Four fixed springings, two ribs, edge beams, cross beams and spandrel columns. The run completed with 0 errors and 0 warnings. Apex deflection 2.233 mm, quarter-point 9.544 mm, volume 583.205 m3, total reaction 14,303,108 N, first three frequencies 0.394, 0.846 and 1.462 Hz.",
+    "zh": "四个拱脚固结、双拱肋、边梁、横梁与拱上立柱。运行 0 错误 0 警告。拱顶挠度 2.233 mm，四分点 9.544 mm，体积 583.205 m3，总反力 14,303,108 N，前三阶频率 0.394、0.846、1.462 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "04_arch_bridge"
+   ],
+   "file": "assets/templates/04_arch_bridge.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "apex_uy_mm": -2.233,
+    "quarter_uy_mm": -9.544,
+    "volume_m3": 583.205,
+    "total_reaction_N": 14303108.0,
+    "freq_hz": [
+     0.394,
+     0.846,
+     1.462
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    1.06,
+    -26.99,
+    -0.82
+   ]
+  },
+  {
+   "id": "tpl:05",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "05 Three-span suspension bridge",
+    "zh": "05 三跨悬索桥"
+   },
+   "summary": {
+    "en": "200 m main span plus two 60 m side spans, two cable planes, hangers, portal towers, NLGEOM and prestressed modal.",
+    "zh": "200 m 主跨加两侧 60 m 边跨、两片主缆、吊杆、门式塔、几何非线性与预应力模态。"
+   },
+   "detail": {
+    "en": "Static with NLGEOM,ON, NSUBST,20,100,10 and AUTOTS,ON; prestressed modal through a separate linear static PSTRES pass. The run completed with 0 errors and 0 warnings. Midspan deflection 0.731 m, quarter-point 0.395 m, tower-top UX 0.0917 m, total reaction 228,023,873 N, first three frequencies 0.173, 0.228 and 0.231 Hz.",
+    "zh": "静力用 NLGEOM,ON、NSUBST,20,100,10 与 AUTOTS,ON；预应力模态先做独立线性静态 PSTRES 步。运行 0 错误 0 警告。跨中挠度 0.731 m，四分点 0.395 m，塔顶 UX 0.0917 m，总反力 228,023,873 N，前三阶频率 0.173、0.228、0.231 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "05_suspension_bridge"
+   ],
+   "file": "assets/templates/05_suspension_bridge.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "midspan_uy_m": -0.731,
+    "quarter_uy_m": -0.395,
+    "tower_top_ux_m": 0.0917,
+    "total_reaction_N": 228023873.0,
+    "freq_hz": [
+     0.173,
+     0.228,
+     0.231
+    ]
+   },
+   "analysis_types": [
+    "static (NLGEOM)",
+    "prestressed modal"
+   ],
+   "pos": [
+    -10.59,
+    -32.16,
+    -11.75
+   ]
+  },
+  {
+   "id": "tpl:06",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "06 Through-truss bridge",
+    "zh": "06 下承式钢桁架桥"
+   },
+   "summary": {
+    "en": "80 m simply supported truss, two planes, chords, verticals, diagonals, lateral bracing and end portal frames.",
+    "zh": "80 m 简支桁架，两片平面，弦杆、竖杆、斜杆、平联与端门架。"
+   },
+   "detail": {
+    "en": "LINK180 members with real-constant areas, self weight plus 1 MN midspan load. The run completed with 0 errors and 0 warnings. Midspan deflection 82.60 mm, volume 12.0619 m3, total reaction 1,928,873 N equal to self weight plus the point load, first three frequencies 1.949, 3.168 and 4.164 Hz.",
+    "zh": "LINK180 杆件用实常数定义面积，自重加 1 MN 跨中荷载。运行 0 错误 0 警告。跨中挠度 82.60 mm，体积 12.0619 m3，总反力 1,928,873 N 等于自重加集中荷载，前三阶频率 1.949、3.168、4.164 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "06_truss_bridge"
+   ],
+   "file": "assets/templates/06_truss_bridge.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "midspan_uy_mm": -82.6,
+    "volume_m3": 12.0619,
+    "total_reaction_N": 1928873.0,
+    "freq_hz": [
+     1.949,
+     3.168,
+     4.164
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    24.8,
+    -18.93,
+    -0.98
+   ]
+  },
+  {
+   "id": "tpl:07",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "07 Elastomeric bearing springs",
+    "zh": "07 板式橡胶支座弹簧模型"
+   },
+   "summary": {
+    "en": "Two girders on four bearings, each bearing three coincident-node COMBIN14 springs for UX, UY and UZ.",
+    "zh": "两片主梁、四个支座，每个支座用三个重合节点 COMBIN14 弹簧分别模拟 UX、UY、UZ。"
+   },
+   "detail": {
+    "en": "Real constants K_H = 2e7, K_V = 2e9 and K_T = 2e7 N/m, base nodes fixed. The run completed with 0 errors and 0 warnings. Midspan deflection 50.41 mm, bearing settlement 0.2340 mm, total reaction 1,872,174 N; the settlement matches W/(4*K_V). First three frequencies 2.563, 3.216 and 3.681 Hz.",
+    "zh": "实常数 K_H = 2e7、K_V = 2e9、K_T = 2e7 N/m，底部节点固定。运行 0 错误 0 警告。跨中挠度 50.41 mm，支座沉降 0.2340 mm，总反力 1,872,174 N；沉降符合 W/(4*K_V)。前三阶频率 2.563、3.216、3.681 Hz。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "07_elastomeric_bearing_springs"
+   ],
+   "file": "assets/templates/07_elastomeric_bearing_springs.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "midspan_uy_mm": -50.41,
+    "bearing_uy_mm": -0.234,
+    "total_reaction_N": 1872174.0,
+    "freq_hz": [
+     2.563,
+     3.216,
+     3.681
+    ]
+   },
+   "analysis_types": [
+    "static",
+    "modal"
+   ],
+   "pos": [
+    11.63,
+    -35.79,
+    -1.66
+   ]
+  },
+  {
+   "id": "tpl:08",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "08 Pier eigenvalue buckling",
+    "zh": "08 桥墩特征值屈曲"
+   },
+   "summary": {
+    "en": "30 m cantilever pier, 1.2 m square concrete section, static PSTRES pass then ANTYPE,BUCKLE with a 1 MN reference load.",
+    "zh": "30 m 悬臂墩、1.2 m 方形混凝土截面，先做静态 PSTRES 步，再以 1 MN 参考荷载做 ANTYPE,BUCKLE。"
+   },
+   "detail": {
+    "en": "The run completed with 0 errors and 0 warnings. First buckling factor 16.3288 against the Euler estimate of 16.34; the second factor is equal because of square-section symmetry. This is an eigenvalue upper bound: imperfections and material nonlinearity are not included.",
+    "zh": "运行 0 错误 0 警告。第一屈曲因子 16.3288，Euler 估算 16.34；因方形截面对称，第二屈曲因子相同。该结果是特征值上限，不包含缺陷与材料非线性。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "08_pier_buckling"
+   ],
+   "file": "assets/templates/08_pier_buckling.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "buckling_factor": [
+     16.3288,
+     16.3288
+    ],
+    "euler_estimate": 16.34
+   },
+   "analysis_types": [
+    "buckling"
+   ],
+   "pos": [
+    24.77,
+    -26.95,
+    11.27
+   ]
+  },
+  {
+   "id": "tpl:09",
+   "type": "template",
+   "group": "template",
+   "label": {
+    "en": "09 Moving load influence line",
+    "zh": "09 移动荷载影响线"
+   },
+   "summary": {
+    "en": "20 m simply supported beam, 21 unit-load positions, per-step extraction of midspan deflection and left reaction, CSV export.",
+    "zh": "20 m 简支梁、21 个单位荷载位置，逐步提取跨中挠度与左支座反力，导出 CSV。"
+   },
+   "detail": {
+    "en": "The run completed with 0 errors and 0 warnings. Peak midspan deflection 0.04673 m for a 1 MN unit load against the Euler-Bernoulli value of 0.04650 m (0.49 percent difference); the left reaction falls linearly from 1.0 MN to zero. The CSV has 22 lines: header plus 21 positions.",
+    "zh": "运行 0 错误 0 警告。1 MN 单位荷载下峰值跨中挠度 0.04673 m，Euler-Bernoulli 解 0.04650 m，相差 0.49%；左支座反力从 1.0 MN 线性降至 0。CSV 共 22 行：表头加 21 个位置。"
+   },
+   "tags": [
+    "template",
+    "verified"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [
+    "09_moving_load_influence"
+   ],
+   "file": "assets/templates/09_moving_load_influence.inp",
+   "verified": true,
+   "ansys_release": "18.0",
+   "results": {
+    "peak_defl_m": -0.04673,
+    "euler_defl_m": -0.0465,
+    "error_percent": 0.49,
+    "csv_lines": 22
+   },
+   "analysis_types": [
+    "static (21 steps)",
+    "influence line"
+   ],
+   "pos": [
+    3.2,
+    -45.64,
+    -9.3
+   ]
+  },
+  {
+   "id": "SKILL.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Skill entry point",
+    "zh": "技能入口说明"
+   },
+   "summary": {
+    "en": "Project document: SKILL.md",
+    "zh": "项目文档：SKILL.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at SKILL.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 SKILL.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "SKILL.md"
+   ],
+   "templates": [],
+   "pos": [
+    -7.6,
+    36.72,
+    56.88
+   ]
+  },
+  {
+   "id": "assets/schemas/bridge_spec.example.json",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "bridge_spec.example.json - worked example",
+    "zh": "bridge_spec.example.json - 示例参数表"
+   },
+   "summary": {
+    "en": "Project document: assets/schemas/bridge_spec.example.json",
+    "zh": "项目文档：assets/schemas/bridge_spec.example.json"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at assets/schemas/bridge_spec.example.json. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 assets/schemas/bridge_spec.example.json。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "assets/schemas/bridge_spec.example.json"
+   ],
+   "templates": [],
+   "pos": [
+    5.5,
+    66.23,
+    34.21
+   ]
+  },
+  {
+   "id": "references/01_workflow_and_drawing_intake.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Workflow and drawing intake",
+    "zh": "工作流与图纸读取"
+   },
+   "summary": {
+    "en": "Project document: references/01_workflow_and_drawing_intake.md",
+    "zh": "项目文档：references/01_workflow_and_drawing_intake.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/01_workflow_and_drawing_intake.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/01_workflow_and_drawing_intake.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/01_workflow_and_drawing_intake.md"
+   ],
+   "templates": [],
+   "pos": [
+    -13.82,
+    48.08,
+    22.47
+   ]
+  },
+  {
+   "id": "references/03_elements_and_sections.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Elements, sections and materials",
+    "zh": "单元、截面与材料"
+   },
+   "summary": {
+    "en": "Project document: references/03_elements_and_sections.md",
+    "zh": "项目文档：references/03_elements_and_sections.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/03_elements_and_sections.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/03_elements_and_sections.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/03_elements_and_sections.md"
+   ],
+   "templates": [],
+   "pos": [
+    8.85,
+    36.51,
+    -35.09
+   ]
+  },
+  {
+   "id": "references/04_bridge_typologies.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Bridge typologies",
+    "zh": "桥型建模配方"
+   },
+   "summary": {
+    "en": "Project document: references/04_bridge_typologies.md",
+    "zh": "项目文档：references/04_bridge_typologies.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/04_bridge_typologies.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/04_bridge_typologies.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/04_bridge_typologies.md"
+   ],
+   "templates": [],
+   "pos": [
+    5.65,
+    17.14,
+    -17.05
+   ]
+  },
+  {
+   "id": "references/05_loads_analysis_fields.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Loads, analysis types and fields",
+    "zh": "荷载、分析类型与物理场"
+   },
+   "summary": {
+    "en": "Project document: references/05_loads_analysis_fields.md",
+    "zh": "项目文档：references/05_loads_analysis_fields.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/05_loads_analysis_fields.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/05_loads_analysis_fields.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/05_loads_analysis_fields.md"
+   ],
+   "templates": [],
+   "pos": [
+    9.26,
+    -6.43,
+    -37.6
+   ]
+  },
+  {
+   "id": "references/06_connections_bearings_boundaries.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Connections, bearings and boundaries",
+    "zh": "连接、支座与边界"
+   },
+   "summary": {
+    "en": "Project document: references/06_connections_bearings_boundaries.md",
+    "zh": "项目文档：references/06_connections_bearings_boundaries.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/06_connections_bearings_boundaries.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/06_connections_bearings_boundaries.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/06_connections_bearings_boundaries.md"
+   ],
+   "templates": [],
+   "pos": [
+    43.93,
+    25.95,
+    -8.0
+   ]
+  },
+  {
+   "id": "references/07_verification_and_pitfalls.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Verification and pitfalls",
+    "zh": "验证与坑点"
+   },
+   "summary": {
+    "en": "Project document: references/07_verification_and_pitfalls.md",
+    "zh": "项目文档：references/07_verification_and_pitfalls.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/07_verification_and_pitfalls.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/07_verification_and_pitfalls.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/07_verification_and_pitfalls.md"
+   ],
+   "templates": [],
+   "pos": [
+    -2.74,
+    -16.69,
+    16.05
+   ]
+  },
+  {
+   "id": "references/08_command_cards.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Verified command cards",
+    "zh": "已验证命令卡片"
+   },
+   "summary": {
+    "en": "Project document: references/08_command_cards.md",
+    "zh": "项目文档：references/08_command_cards.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/08_command_cards.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/08_command_cards.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/08_command_cards.md"
+   ],
+   "templates": [],
+   "pos": [
+    18.95,
+    37.34,
+    -23.38
+   ]
+  },
+  {
+   "id": "references/09_evidence_and_sources.md",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "Evidence and sources",
+    "zh": "证据与文献来源"
+   },
+   "summary": {
+    "en": "Project document: references/09_evidence_and_sources.md",
+    "zh": "项目文档：references/09_evidence_and_sources.md"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at references/09_evidence_and_sources.md. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 references/09_evidence_and_sources.md。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "references/09_evidence_and_sources.md"
+   ],
+   "templates": [],
+   "pos": [
+    -56.18,
+    -5.73,
+    5.26
+   ]
+  },
+  {
+   "id": "scripts/apdl_guard.py",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "scripts/apdl_guard.py - static APDL linter",
+    "zh": "scripts/apdl_guard.py - APDL 静态检查器"
+   },
+   "summary": {
+    "en": "Project document: scripts/apdl_guard.py",
+    "zh": "项目文档：scripts/apdl_guard.py"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at scripts/apdl_guard.py. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 scripts/apdl_guard.py。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "scripts/apdl_guard.py"
+   ],
+   "templates": [],
+   "pos": [
+    13.01,
+    -8.84,
+    60.58
+   ]
+  },
+  {
+   "id": "scripts/model_qa.py",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "scripts/model_qa.py - BridgeSpec QA gate",
+    "zh": "scripts/model_qa.py - BridgeSpec 质量门"
+   },
+   "summary": {
+    "en": "Project document: scripts/model_qa.py",
+    "zh": "项目文档：scripts/model_qa.py"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at scripts/model_qa.py. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 scripts/model_qa.py。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "scripts/model_qa.py"
+   ],
+   "templates": [],
+   "pos": [
+    -27.78,
+    45.46,
+    35.19
+   ]
+  },
+  {
+   "id": "scripts/run_ansys_check.py",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "scripts/run_ansys_check.py - solver verification",
+    "zh": "scripts/run_ansys_check.py - 求解器验证脚本"
+   },
+   "summary": {
+    "en": "Project document: scripts/run_ansys_check.py",
+    "zh": "项目文档：scripts/run_ansys_check.py"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at scripts/run_ansys_check.py. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 scripts/run_ansys_check.py。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "scripts/run_ansys_check.py"
+   ],
+   "templates": [],
+   "pos": [
+    16.62,
+    19.85,
+    61.01
+   ]
+  },
+  {
+   "id": "sources/source_stats.json",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "source_stats.json - bibliography statistics",
+    "zh": "source_stats.json - 文献统计"
+   },
+   "summary": {
+    "en": "Project document: sources/source_stats.json",
+    "zh": "项目文档：sources/source_stats.json"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at sources/source_stats.json. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 sources/source_stats.json。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "sources/source_stats.json"
+   ],
+   "templates": [],
+   "pos": [
+    -71.93,
+    15.21,
+    18.96
+   ]
+  },
+  {
+   "id": "sources/sources.bib",
+   "type": "reference",
+   "group": "domain",
+   "label": {
+    "en": "sources.bib - BibTeX bibliography",
+    "zh": "sources.bib - BibTeX 书目"
+   },
+   "summary": {
+    "en": "Project document: sources/sources.bib",
+    "zh": "项目文档：sources/sources.bib"
+   },
+   "detail": {
+    "en": "Source document shipped in the skill package at sources/sources.bib. The graph links every concept that cites it.",
+    "zh": "随技能包发布的源文档，路径为 sources/sources.bib。图谱把所有引用它的概念节点连接到本节点。"
+   },
+   "tags": [
+    "reference"
+   ],
+   "refs": [
+    "sources/sources.bib"
+   ],
+   "templates": [],
+   "pos": [
+    -68.18,
+    -25.44,
+    -16.53
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "domain:overview",
+   "target": "wf:drawing_intake",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:bridgespec",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:idealisation",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:qa_gate",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:apdl_guard",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:solver_check",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:report",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "wf:verification_levels",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:drawing_intake",
+   "target": "wf:bridgespec",
+   "type": "links_to",
+   "note": {
+    "en": "dimensions become spec fields",
+    "zh": "尺寸整理为 spec 字段"
+   }
+  },
+  {
+   "source": "wf:bridgespec",
+   "target": "wf:qa_gate",
+   "type": "links_to",
+   "note": {
+    "en": "checked by",
+    "zh": "由质量门检查"
+   }
+  },
+  {
+   "source": "wf:bridgespec",
+   "target": "wf:idealisation",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:apdl_guard",
+   "target": "wf:solver_check",
+   "type": "links_to",
+   "note": {
+    "en": "lint before solve",
+    "zh": "先静态检查再求解"
+   }
+  },
+  {
+   "source": "wf:solver_check",
+   "target": "wf:report",
+   "type": "links_to",
+   "note": {
+    "en": "produces the Verified block",
+    "zh": "产出已验证部分"
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "wf:report",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "ev:openalex",
+   "type": "supported_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "ev:ansys_docs",
+   "type": "supported_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "ev:books_standards",
+   "type": "supported_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:openalex",
+   "target": "ev:limits",
+   "type": "links_to",
+   "note": {
+    "en": "scope and caveats",
+    "zh": "覆盖范围与局限"
+   }
+  },
+  {
+   "source": "ev:bibliography",
+   "target": "ev:openalex",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:ansys_docs",
+   "target": "el:beam188",
+   "type": "supported_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:ansys_docs",
+   "target": "el:shell181",
+   "type": "supported_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:combin14",
+   "target": "comp:bearing_elastomeric",
+   "type": "links_to",
+   "note": {
+    "en": "implements",
+    "zh": "实现支座"
+   }
+  },
+  {
+   "source": "el:combin39",
+   "target": "comp:bearing_elastomeric",
+   "type": "alternative_to",
+   "note": {
+    "en": "for uplift and nonlinear bearings",
+    "zh": "用于抗拔与非线性支座"
+   }
+  },
+  {
+   "source": "el:mpc184",
+   "target": "el:cerig",
+   "type": "alternative_to",
+   "note": {
+    "en": "large rotations",
+    "zh": "大转动时替代"
+   }
+  },
+  {
+   "source": "el:cp_ce",
+   "target": "el:cerig",
+   "type": "alternative_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:link180",
+   "target": "comp:cable_anchor",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:diaphragm",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bracing",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bearing_elastomeric",
+   "target": "el:combin14",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:pier_abutment",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:foundation_soil",
+   "target": "el:combin14",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:foundation_soil",
+   "target": "el:cp_ce",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:beam_i",
+   "target": "el:beam188",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:beam_rect",
+   "target": "el:beam188",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:shell_thick",
+   "target": "el:shell181",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:equiv_section",
+   "target": "sec:beam_i",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:orientation",
+   "target": "sec:beam_rect",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:concrete_elastic",
+   "target": "mat:concrete_nonlinear",
+   "type": "contrasts_with",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:rubber_damping",
+   "target": "comp:bearing_elastomeric",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:prestress",
+   "target": "el:link180",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "sec:beam_i",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "sec:beam_rect",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "comp:diaphragm",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "comp:bearing_fixed",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "wf:bridgespec",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "wf:qa_gate",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "tpl:01",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "pit:acel_sign",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "pit:section_axis",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "pit:reaction_node",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:continuous",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:continuous",
+   "target": "el:shell181",
+   "type": "uses",
+   "note": {
+    "en": "for box sections",
+    "zh": "箱梁时使用"
+   }
+  },
+  {
+   "source": "typ:continuous",
+   "target": "tpl:02",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:continuous",
+   "target": "pit:spine_torsion",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:slab",
+   "target": "el:shell181",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:slab",
+   "target": "el:solid185",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:slab",
+   "target": "el:surf154",
+   "type": "uses",
+   "note": {
+    "en": "wheel patch load",
+    "zh": "车轮局部荷载"
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "el:shell181",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "el:shell281",
+   "type": "alternative_to",
+   "note": {
+    "en": "higher accuracy",
+    "zh": "更高精度"
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "sec:shell_thick",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "tpl:02",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "wf:idealisation",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "el:shell181",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "el:cp_ce",
+   "type": "uses",
+   "note": {
+    "en": "full composite action",
+    "zh": "完全组合作用"
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "el:contact",
+   "type": "uses",
+   "note": {
+    "en": "partial interaction",
+    "zh": "部分组合"
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "an:staged",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "comp:bracing",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "tpl:06",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "pit:truss_uz",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "for pin-jointed ribs",
+    "zh": "铰接拱肋时使用"
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "tpl:04",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "pit:nummrg_order",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "an:buckling",
+   "type": "requires",
+   "note": {
+    "en": "out-of-plane stability",
+    "zh": "面外稳定"
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "comp:cable_anchor",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "comp:tower_deck",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "tpl:03",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "tpl:05",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "an:nlgeom_contact",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "an:prestressed_modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "pit:suspension_nlgeom",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "pit:pstres_nlgeom",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:rigid_frame",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:rigid_frame",
+   "target": "comp:pier_abutment",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:rigid_frame",
+   "target": "an:thermal",
+   "type": "requires",
+   "note": {
+    "en": "temperature and shrinkage",
+    "zh": "温度与收缩"
+   }
+  },
+  {
+   "source": "typ:curved_skew",
+   "target": "el:shell181",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:curved_skew",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "curved grillage",
+    "zh": "曲线梁格"
+   }
+  },
+  {
+   "source": "typ:curved_skew",
+   "target": "pit:section_axis",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:railway",
+   "target": "an:moving_load",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:railway",
+   "target": "an:transient",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:railway",
+   "target": "el:mass21",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pedestrian",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pedestrian",
+   "target": "el:mass21",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pedestrian",
+   "target": "an:harmonic",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:prestressed",
+   "target": "mat:prestress",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:prestressed",
+   "target": "el:link180",
+   "type": "uses",
+   "note": {
+    "en": "tendons",
+    "zh": "预应力筋"
+   }
+  },
+  {
+   "source": "typ:prestressed",
+   "target": "an:prestressed_modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "el:beam188",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "comp:foundation_soil",
+   "type": "uses",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "an:buckling",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "tpl:08",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "pit:buckle_esav",
+   "type": "has_pitfall",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:static",
+   "target": "wf:qa_gate",
+   "type": "requires",
+   "note": {
+    "en": "equilibrium check",
+    "zh": "平衡校核"
+   }
+  },
+  {
+   "source": "an:static",
+   "target": "el:beam188",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:modal",
+   "target": "el:mass21",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:prestressed_modal",
+   "target": "an:static",
+   "type": "requires",
+   "note": {
+    "en": "linear PSTRES pass",
+    "zh": "线性预应力静力步"
+   }
+  },
+  {
+   "source": "an:prestressed_modal",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:buckling",
+   "target": "an:static",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:buckling",
+   "target": "pit:buckle_esav",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:moving_load",
+   "target": "an:static",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:transient",
+   "target": "an:moving_load",
+   "type": "links_to",
+   "note": {
+    "en": "time-domain counterpart",
+    "zh": "时域对应"
+   }
+  },
+  {
+   "source": "an:response_spectrum",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:harmonic",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:nlgeom_contact",
+   "target": "an:static",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:staged",
+   "target": "an:nlgeom_contact",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:ssi",
+   "target": "comp:foundation_soil",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:thermal",
+   "target": "mat:concrete_elastic",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:wind",
+   "target": "el:surf154",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:fatigue",
+   "target": "wf:idealisation",
+   "type": "links_to",
+   "note": {
+    "en": "needs a local submodel",
+    "zh": "需要局部子模型"
+   }
+  },
+  {
+   "source": "an:model_updating",
+   "target": "an:modal",
+   "type": "requires",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:loop_index",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G021",
+    "zh": "规则 G021"
+   }
+  },
+  {
+   "source": "pit:get_node0",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G025",
+    "zh": "规则 G025"
+   }
+  },
+  {
+   "source": "pit:cfopen_ext",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G026",
+    "zh": "规则 G026"
+   }
+  },
+  {
+   "source": "pit:vwrite_loop",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G032",
+    "zh": "规则 G032"
+   }
+  },
+  {
+   "source": "pit:int_function",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G028",
+    "zh": "规则 G028"
+   }
+  },
+  {
+   "source": "pit:bare_if",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G024",
+    "zh": "规则 G024"
+   }
+  },
+  {
+   "source": "pit:invented_command",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G040",
+    "zh": "规则 G040"
+   }
+  },
+  {
+   "source": "pit:buckle_esav",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G030",
+    "zh": "规则 G030"
+   }
+  },
+  {
+   "source": "pit:batch_first",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G001",
+    "zh": "规则 G001"
+   }
+  },
+  {
+   "source": "pit:combin14_keyopt",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G035",
+    "zh": "规则 G035"
+   }
+  },
+  {
+   "source": "pit:pstres_nlgeom",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G034",
+    "zh": "规则 G034"
+   }
+  },
+  {
+   "source": "pit:nummrg_order",
+   "target": "wf:apdl_guard",
+   "type": "mitigated_by",
+   "note": {
+    "en": "rule G033",
+    "zh": "规则 G033"
+   }
+  },
+  {
+   "source": "pit:float_division",
+   "target": "wf:qa_gate",
+   "type": "mitigated_by",
+   "note": {
+    "en": "caught by magnitude checks",
+    "zh": "由量级校核发现"
+   }
+  },
+  {
+   "source": "pit:beam_linear",
+   "target": "el:beam188",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:section_axis",
+   "target": "sec:orientation",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:spine_torsion",
+   "target": "typ:grillage",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:suspension_nlgeom",
+   "target": "an:nlgeom_contact",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:truss_uz",
+   "target": "comp:bracing",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:reaction_node",
+   "target": "comp:bearing_elastomeric",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:acel_sign",
+   "target": "an:static",
+   "type": "links_to",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:01",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "0 errors / 0 warnings",
+    "zh": "0 错误 0 警告"
+   }
+  },
+  {
+   "source": "tpl:01",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:02",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:02",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:03",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:03",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:04",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:04",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:05",
+   "target": "an:nlgeom_contact",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:05",
+   "target": "an:prestressed_modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:06",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:06",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:07",
+   "target": "an:static",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:07",
+   "target": "an:modal",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:08",
+   "target": "an:buckling",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:09",
+   "target": "an:moving_load",
+   "type": "verified_by",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:01",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:02",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:03",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:04",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:05",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:06",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:07",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:08",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "tpl:09",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "domain:overview",
+   "target": "SKILL.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:drawing_intake",
+   "target": "references/01_workflow_and_drawing_intake.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:bridgespec",
+   "target": "references/01_workflow_and_drawing_intake.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:bridgespec",
+   "target": "assets/schemas/bridge_spec.example.json",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:idealisation",
+   "target": "references/01_workflow_and_drawing_intake.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:idealisation",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:qa_gate",
+   "target": "references/01_workflow_and_drawing_intake.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:qa_gate",
+   "target": "scripts/model_qa.py",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:apdl_guard",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:apdl_guard",
+   "target": "scripts/apdl_guard.py",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:solver_check",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:solver_check",
+   "target": "scripts/run_ansys_check.py",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:report",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "wf:verification_levels",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:openalex",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:openalex",
+   "target": "sources/source_stats.json",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:ansys_docs",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:books_standards",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:limits",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:bibliography",
+   "target": "references/09_evidence_and_sources.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "ev:bibliography",
+   "target": "sources/sources.bib",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:beam_i",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:beam_i",
+   "target": "references/08_command_cards.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:beam_rect",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:shell_thick",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:equiv_section",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:equiv_section",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "sec:orientation",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:concrete_elastic",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:concrete_elastic",
+   "target": "references/08_command_cards.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:steel",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:concrete_nonlinear",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:concrete_nonlinear",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:prestress",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:prestress",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "mat:rubber_damping",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bearing_fixed",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bearing_elastomeric",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:diaphragm",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:diaphragm",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bracing",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:bracing",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:cable_anchor",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:cable_anchor",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:tower_deck",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:tower_deck",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:expansion_joint",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:pier_abutment",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:pier_abutment",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:foundation_soil",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "comp:foundation_soil",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:beam188",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:beam188",
+   "target": "references/08_command_cards.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:beam189",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:shell181",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:shell281",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:solid185",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:solid186",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:link180",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:link180",
+   "target": "references/08_command_cards.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:combin14",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:combin14",
+   "target": "references/08_command_cards.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:combin39",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:mass21",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:mass21",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:surf154",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:surf154",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:contact",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:contact",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:mpc184",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:cerig",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "el:cp_ce",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:grillage",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:continuous",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:slab",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:box_shell",
+   "target": "references/03_elements_and_sections.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:composite",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:truss",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:arch",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:cable_stayed",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:suspension",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:rigid_frame",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:curved_skew",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:railway",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:railway",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pedestrian",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pedestrian",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:prestressed",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:prestressed",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "typ:pier_foundation",
+   "target": "references/04_bridge_typologies.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:static",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:static",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:modal",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:modal",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:prestressed_modal",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:prestressed_modal",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:buckling",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:buckling",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:moving_load",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:harmonic",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:response_spectrum",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:transient",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:thermal",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:nlgeom_contact",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:staged",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:ssi",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:ssi",
+   "target": "references/06_connections_bearings_boundaries.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:wind",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:fatigue",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "an:model_updating",
+   "target": "references/05_loads_analysis_fields.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:batch_first",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:loop_index",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:get_node0",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:cfopen_ext",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:vwrite_loop",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:acel_sign",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:beam_linear",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:section_axis",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:spine_torsion",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:truss_uz",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:suspension_nlgeom",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:pstres_nlgeom",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:buckle_esav",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:combin14_keyopt",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:nummrg_order",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:int_function",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:float_division",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:reaction_node",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:bare_if",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  },
+  {
+   "source": "pit:invented_command",
+   "target": "references/07_verification_and_pitfalls.md",
+   "type": "documents",
+   "note": {
+    "en": "",
+    "zh": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "model_report/1.0",
+  "generated_at": "2026-12-31T10:36:14",
+  "project": "Example - 35 m five-girder simply supported T-girder bridge",
+  "family": "grillage",
+  "given": {
+    "spans_m": [
+      35.0
+    ],
+    "deck_width_m": 12.0,
+    "girders": {
+      "count": 5,
+      "spacing_m": 2.5,
+      "edge_overhang_m": 1.0,
+      "depth_m": 1.6,
+      "web_thickness_m": 0.25,
+      "bottom_flange_width_m": 0.6,
+      "bottom_flange_thickness_m": 0.2,
+      "top_flange_width_m": 2.5,
+      "top_flange_thickness_m": 0.18,
+      "section_area_m2": null,
+      "second_moment_m4": null
+    },
+    "materials": [
+      {
+        "part": "girder and slab",
+        "name": "C50 concrete",
+        "E_Pa": 34500000000.0,
+        "nu": 0.2,
+        "density_kg_m3": 2500.0,
+        "source": "GB 50010-2010 Table 4.1.5 (E = 3.45e4 MPa)"
+      }
+    ],
+    "supports": {
+      "scheme": "simple",
+      "bearing_type": "elastomeric",
+      "bearings_per_support_line": 5,
+      "vertical_stiffness_N_m": null,
+      "restraints": [
+        "UY",
+        "UZ"
+      ],
+      "longitudinal_fixed_count": 1
+    },
+    "analysis": {
+      "static": true,
+      "modal": {
+        "modes": 10
+      },
+      "buckling": null,
+      "moving_load": null
+    }
+  },
+  "assumed": [],
+  "open_items": [
+    "Bearing pad stiffness not given; supports are modelled as rigid vertical restraints. Add COMBIN14 springs (see template 07) if settlement matters.",
+    "Effective flange width assumed equal to girder spacing; check against the code effective-width rule.",
+    "Haunch, cross-fall and pavement load are not included."
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "derived": {
+      "unit_set": "SI (m, N, kg, Pa, m/s2)",
+      "span_sum_m": 35.0,
+      "edge_overhang_from_width_m": 1.0,
+      "span_depth_ratio": 21.88,
+      "section": {
+        "area_m2": 0.875,
+        "centroid_from_bottom_m": 1.0726,
+        "Iyy_m4": 0.26009,
+        "Izz_m4": 0.23956,
+        "web_depth_m": 1.22
+      },
+      "self_weight": {
+        "per_girder_N_m": 21459.4,
+        "total_girders_N": 3755390.6,
+        "support_line_reaction_N": 1877695.3,
+        "note": "Girder self-weight only; diaphragms, slab outside the top flange, pavement and barriers are additional."
+      }
+    }
+  },
+  "status": "generated, not verified: run scripts/apdl_guard.py and scripts/run_ansys_check.py"
+}

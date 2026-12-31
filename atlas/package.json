@@ -1,0 +1,17 @@
+{
+  "name": "apdl-bridge-atlas",
+  "productName": "APDL Bridge Atlas",
+  "version": "1.0.0",
+  "description": "Offline 3D knowledge graph and evidence library for ANSYS APDL bridge modelling",
+  "main": "electron/main.js",
+  "author": "ANSYS APDL Bridge Modeling Skill contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "package": "node electron/build.js"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}

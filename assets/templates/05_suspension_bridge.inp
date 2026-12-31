@@ -1,0 +1,310 @@
+/BATCH
+! ============================================================================
+! 05_suspension_bridge.inp
+! Three-span suspension bridge: 3D beam / link verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = bridge axis, Y = vertical up, Z = transverse
+! Idealisation: two main cable planes (parabolic main span, straight side
+!               spans), vertical hangers, two edge girders + cross beams,
+!               two portal towers fixed at base, deck supported at towers.
+! Scope: global static / modal behaviour. Cables are linear LINK180 members;
+!        slackening, cable sag modes and wind flutter are outside this model.
+! ============================================================================
+/TITLE, THREE-SPAN SUSPENSION BRIDGE - BEAM-LINK MODEL
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+L_MAIN  = 200.0         ! main span between towers (m)
+L_SIDE  = 60.0          ! side span (m)
+X_ANCH  = 0.5*L_MAIN + L_SIDE
+DX      = 10.0          ! station spacing (m)
+NS      = 32            ! 2*NS + 1 = 33 stations from -160 to +160
+Z_CAB   = 6.0           ! cable plane offset (m)
+Y_DECK  = 20.0
+Y_TOWER = 80.0
+F_SAG   = 20.0          ! main cable sag (m)
+Y_ANCH  = 10.0          ! anchorage elevation (m)
+A_CABLE = 0.200         ! main cable area (m2)
+A_HANG  = 0.0150        ! hanger area (m2)
+
+D_EDGE  = 1.4           ! edge girder depth (m)
+B_EDGE  = 0.5           ! edge girder width (m)
+D_XB    = 0.9           ! cross beam depth (m)
+B_XB    = 0.35           ! cross beam width (m)
+D_LEG   = 5.0           ! tower leg depth (m)
+B_LEG   = 4.0           ! tower leg width (m)
+D_TB    = 3.5           ! tower cross beam depth (m)
+B_TB    = 3.0           ! tower cross beam width (m)
+
+E_STEEL = 2.10E11
+NU_S    = 0.30
+RHO_S   = 7850.0
+E_CAB   = 1.95E11
+NU_CAB  = 0.30
+RHO_CAB = 7850.0
+E_CONC  = 3.45E10
+NU_C    = 0.20
+RHO_C   = 2500.0
+GRAV    = 9.81
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3
+SECTYPE,1,BEAM,RECT      ! deck edge girder
+SECDATA,D_EDGE,B_EDGE
+SECTYPE,2,BEAM,RECT      ! deck cross beam
+SECDATA,D_XB,B_XB
+SECTYPE,3,BEAM,RECT      ! tower leg
+SECDATA,D_LEG,B_LEG
+SECTYPE,4,BEAM,RECT      ! tower cross beam
+SECDATA,D_TB,B_TB
+ET,2,LINK180             ! main cables and hangers (ANSYS 18.0: area via R)
+R,10,A_CABLE
+R,11,A_HANG
+
+MP,EX,1,E_STEEL
+MP,PRXY,1,NU_S
+MP,DENS,1,RHO_S
+MP,EX,2,E_CAB
+MP,PRXY,2,NU_CAB
+MP,DENS,2,RHO_CAB
+MP,EX,3,E_CONC
+MP,PRXY,3,NU_C
+MP,DENS,3,RHO_C
+
+! ---------------------------- 3. Cable nodes -------------------------------
+! Node (P,K) = (P-1)*33 + K + 1, P=1 left plane z=-Z_CAB, P=2 right plane.
+! K=0..32 -> x = -160 + 10*K. K=6 and K=26 are tower tops (x=-/+100).
+*DO,P,1,2
+  ZC = -Z_CAB
+  *IF,P,EQ,2,THEN
+    ZC = Z_CAB
+  *ENDIF
+  *DO,K,0,NS
+    X = -X_ANCH + K*DX
+    *IF,K,LE,6,THEN
+      YC = Y_TOWER - (Y_TOWER-Y_ANCH)*((ABS(X)-100.0)/L_SIDE)
+    *ELSEIF,K,GE,26,THEN
+      YC = Y_TOWER - (Y_TOWER-Y_ANCH)*((ABS(X)-100.0)/L_SIDE)
+    *ELSE
+      YC = (Y_TOWER-F_SAG) + F_SAG*(X/100.0)**2
+    *ENDIF
+    N, (P-1)*33+K+1, X, YC, ZC
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 4. Tower lower nodes -------------------------
+! Tower legs: 67..82 at y=0,20,40,60; top nodes are cable nodes 7,40,27,60.
+*DO,TT,1,2
+  XT = -100.0
+  *IF,TT,EQ,2,THEN
+    XT = 100.0
+  *ENDIF
+  *DO,P,1,2
+    ZT = -Z_CAB
+    *IF,P,EQ,2,THEN
+      ZT = Z_CAB
+    *ENDIF
+    NB = 67 + (TT-1)*8 + (P-1)*4
+    N, NB+0, XT, 0.0,  ZT
+    N, NB+1, XT, 20.0, ZT
+    N, NB+2, XT, 40.0, ZT
+    N, NB+3, XT, 60.0, ZT
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 5. Deck nodes --------------------------------
+! Left edge 83..115, right edge 116..148 (33 stations each).
+*DO,P,1,2
+  ZD = -Z_CAB
+  *IF,P,EQ,2,THEN
+    ZD = Z_CAB
+  *ENDIF
+  *DO,K,0,NS
+    N, 83+(P-1)*33+K, -X_ANCH+K*DX, Y_DECK, ZD
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 6. Main cables -------------------------------
+TYPE,2
+MAT,2
+REAL,10
+*DO,P,1,2
+  *DO,K,0,NS-1
+    NC1 = (P-1)*33+K+1
+    NC2 = NC1+1
+    E, NC1, NC2
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 7. Hangers -----------------------------------
+! Vertical hangers at every station except tower stations K=6 and K=26.
+REAL,11
+*DO,P,1,2
+  *DO,K,1,NS-1
+    *IF,K,NE,6,THEN
+      *IF,K,NE,26,THEN
+        NC = (P-1)*33+K+1
+        ND = 83+(P-1)*33+K
+        E, NC, ND
+      *ENDIF
+    *ENDIF
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 8. Deck elements -----------------------------
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,P,1,2
+  *DO,K,0,NS-1
+    ND1 = 83+(P-1)*33+K
+    ND2 = ND1+1
+    E, ND1, ND2
+  *ENDDO
+*ENDDO
+SECNUM,2
+*DO,K,0,NS
+  E, 83+K, 116+K
+*ENDDO
+
+! ---------------------------- 9. Towers ------------------------------------
+MAT,3
+SECNUM,3
+! Tower 1 (x=-100): left leg 67-68-69-70-7, right leg 71-72-73-74-40.
+E, 67, 68
+E, 68, 69
+E, 69, 70
+E, 70, 7
+E, 71, 72
+E, 72, 73
+E, 73, 74
+E, 74, 40
+! Tower 2 (x=+100): left leg 75-76-77-78-27, right leg 79-80-81-82-60.
+E, 75, 76
+E, 76, 77
+E, 77, 78
+E, 78, 27
+E, 79, 80
+E, 80, 81
+E, 81, 82
+E, 82, 60
+! Tower cross beams at y=40 and y=80.
+SECNUM,4
+E, 69, 73
+E, 77, 81
+E, 7, 40
+E, 27, 60
+
+! ---------------------------- 10. Supports --------------------------------
+! Anchorages fixed.
+D,1,ALL,0
+D,33,ALL,0
+D,34,ALL,0
+D,66,ALL,0
+! Tower bases fixed.
+D,67,ALL,0
+D,71,ALL,0
+D,75,ALL,0
+D,79,ALL,0
+! Deck supported vertically and transversely at both towers (K=6, K=26).
+! Nodes: left edge 89,109; right edge 122,142. UX fixed at left tower only.
+D,89,UY,0
+D,89,UZ,0
+D,89,UX,0
+D,122,UY,0
+D,122,UZ,0
+D,122,UX,0
+D,109,UY,0
+D,109,UZ,0
+D,142,UY,0
+D,142,UZ,0
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 11. Static solution --------------------------
+/SOLU
+ANTYPE,STATIC
+NLGEOM,ON               ! cable sag / stress stiffening requires large deflection
+NSUBST,20,100,10
+AUTOTS,ON
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+*GET,UY_MID_L,NODE,99,U,Y       ! left edge girder at x=0
+*GET,UY_MID_R,NODE,132,U,Y      ! right edge girder at x=0
+*GET,UY_QTR,NODE,94,U,Y         ! left edge girder at x=-50
+*GET,UX_TOP,NODE,7,U,X          ! tower 1 top longitudinal movement
+*GET,UX_TOP2,NODE,27,U,X        ! tower 2 top longitudinal movement
+! Sum vertical reactions at 12 restrained nodes.
+RY_SUM = 0
+*GET,RFY,NODE,1,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,33,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,34,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,66,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,67,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,71,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,75,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,79,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,89,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,122,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,109,RF,FY
+RY_SUM = RY_SUM + RFY
+*GET,RFY,NODE,142,RF,FY
+RY_SUM = RY_SUM + RFY
+! Cable and hanger axial forces (LINK180 SMISC 1; positive = tension).
+ETABLE,CAX,SMISC,1
+ESEL,S,ENAME,,180
+PRETAB,CAX
+ALLSEL,ALL
+*STATUS,UY_MID_L
+*STATUS,UY_MID_R
+*STATUS,UY_QTR
+*STATUS,UX_TOP
+*STATUS,RY_SUM
+FINISH
+
+! ---------------------------- 12. Prestress pass for modal -----------------
+! A prestressed modal solve is not allowed directly after NLGEOM,ON in ANSYS
+! 18.0. Re-solve a linear static case with PSTRES,ON to store the stress
+! stiffness, then run the prestressed modal analysis.
+/SOLU
+ANTYPE,STATIC
+NLGEOM,OFF
+PSTRES,ON
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+! ---------------------------- 13. Modal solution ---------------------------
+/SOLU
+ANTYPE,MODAL
+PSTRES,ON               ! prestressed modal: cable tension stiffens lateral DOFs
+MODOPT,LANB,12
+MXPAND,12,,,YES
+ACEL,0,0,0
+SOLVE
+FINISH
+
+/POST1
+*DO,MM,1,3
+  SET,1,MM
+  *GET,FREQ,MODE,MM,FREQ
+  *STATUS,FREQ
+*ENDDO
+FINISH
+! End of 05_suspension_bridge.inp

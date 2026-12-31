@@ -1,0 +1,160 @@
+/BATCH
+! ============================================================================
+! 04_arch_bridge.inp
+! Two-rib deck arch bridge: 3D beam verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! Idealisation: parabolic concrete arch ribs at z = +/-4 m, spandrel columns,
+!               two deck edge girders with cross beams, pinned springings.
+! Scope: global static / modal behaviour; not a buckling or local stress model.
+! ============================================================================
+/TITLE, TWO-RIB DECK ARCH BRIDGE - BEAM MODEL
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+L       = 100.0         ! clear span (m)
+F_RISE  = 20.0          ! arch rise (m)
+NSEG    = 20            ! arch segments
+Z_RIB   = 4.0           ! rib / edge girder offset from centreline (m)
+H_ARCH  = 1.2           ! arch rib in-plane depth (m)
+B_ARCH  = 1.0           ! arch rib out-of-plane width (m)
+D_DECK  = 1.0           ! deck edge girder depth (m)
+B_DECK  = 0.6           ! deck edge girder width (m)
+D_XB    = 0.8           ! cross beam depth (m)
+B_XB    = 0.4           ! cross beam width (m)
+D_COL   = 0.8           ! spandrel column size (m)
+EC      = 3.45E10
+NUC     = 0.20
+RHOC    = 2500.0
+GRAV    = 9.81
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3
+SECTYPE,1,BEAM,RECT      ! arch rib: local y in plane of arch -> depth
+SECDATA,H_ARCH,B_ARCH
+SECTYPE,2,BEAM,RECT      ! deck edge girder: local y vertical
+SECDATA,D_DECK,B_DECK
+SECTYPE,3,BEAM,RECT      ! cross beam: local y vertical
+SECDATA,D_XB,B_XB
+SECTYPE,4,BEAM,RECT      ! spandrel column (square)
+SECDATA,D_COL,D_COL
+MP,EX,1,EC
+MP,PRXY,1,NUC
+MP,DENS,1,RHOC
+
+! ---------------------------- 3. Nodes -------------------------------------
+DX = L/NSEG
+! Arch ribs: left 1..21, right 22..42. Deck edges: left 43..63, right 64..84.
+*DO,II,0,NSEG
+  XI = II*DX
+  YA = -F_RISE + 4*F_RISE*(XI/L)*(1-XI/L)
+  N, 1+II,  XI, YA, -Z_RIB
+  N, 22+II, XI, YA,  Z_RIB
+  N, 43+II, XI, 0,  -Z_RIB
+  N, 64+II, XI, 0,   Z_RIB
+*ENDDO
+
+! ---------------------------- 4. Arch ribs ---------------------------------
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,II,1,NSEG
+  E, II, II+1
+  E, 22+II-1, 22+II
+*ENDDO
+
+! ---------------------------- 5. Deck and cross beams ----------------------
+SECNUM,2
+*DO,II,1,NSEG
+  E, 43+II-1, 43+II
+  E, 64+II-1, 64+II
+*ENDDO
+SECNUM,3
+*DO,II,0,NSEG
+  E, 43+II, 64+II
+*ENDDO
+
+! ---------------------------- 6. Spandrel columns --------------------------
+! Skip abutments (II=0,20) and crown (II=10, nodes already merged).
+SECNUM,4
+*DO,II,1,NSEG-1
+  *IF,II,NE,NSEG/2,THEN
+    E, 1+II, 43+II
+    E, 22+II, 64+II
+  *ENDIF
+*ENDDO
+
+! Merge arch crown nodes with deck nodes after element creation.
+NUMMRG,NODE,1.0E-4
+
+! ---------------------------- 7. Supports -----------------------------------
+! Pinned arch springings.
+D,1,ALL,0
+D,21,ALL,0
+D,22,ALL,0
+D,42,ALL,0
+! Deck end bearings: vertical + transverse at all four corners; UX at one end.
+D,43,UY,0
+D,43,UZ,0
+D,43,UX,0
+D,63,UY,0
+D,63,UZ,0
+D,64,UY,0
+D,64,UZ,0
+D,84,UY,0
+D,84,UZ,0
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 8. Static solution ---------------------------
+/SOLU
+ANTYPE,STATIC
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+! After NUMCMP, deck/arch nodes are renumbered; locate by coordinates.
+NWORK = NODE(0.5*L,0,0)
+*GET,UY_CROWN,NODE,NWORK,U,Y
+NQ = NODE(0.25*L,0,-Z_RIB)
+*GET,UY_QUART,NODE,NQ,U,Y
+! Sum vertical reactions at the eight support nodes.
+*GET,RY1,NODE,1,RF,FY
+*GET,RY2,NODE,21,RF,FY
+*GET,RY3,NODE,22,RF,FY
+*GET,RY4,NODE,42,RF,FY
+*GET,RY5,NODE,43,RF,FY
+*GET,RY6,NODE,63,RF,FY
+*GET,RY7,NODE,64,RF,FY
+*GET,RY8,NODE,84,RF,FY
+RY_SUM = RY1+RY2+RY3+RY4+RY5+RY6+RY7+RY8
+ETABLE,EVOL,VOLU
+SSUM
+*GET,TVOL,SSUM,0,ITEM,EVOL
+*STATUS,UY_CROWN
+*STATUS,UY_QUART
+*STATUS,RY_SUM
+*STATUS,TVOL
+FINISH
+
+! ---------------------------- 9. Modal solution ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,10
+MXPAND,10,,,YES
+ACEL,0,0,0
+SOLVE
+FINISH
+
+/POST1
+*DO,MM,1,3
+  SET,1,MM
+  *GET,FREQ,MODE,MM,FREQ
+  *STATUS,FREQ
+*ENDDO
+FINISH
+! End of 04_arch_bridge.inp

@@ -1,0 +1,1139 @@
+
+ ANSYS Multiphysics                                
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *            ANSYS Release 18.0     LEGAL NOTICES             *
+ ***************************************************************
+ *                                                             *
+ * Copyright 2016 SAS IP, Inc.  All rights reserved.           *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of ANSYS, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the ANSYS, Inc. online documentation or the ANSYS, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * ANSYS, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * ANSYS, Inc. is a UL registered                              *
+ * ISO 9001:2008 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the ANSYS, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the ANSYS, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ Release 18.0
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. Products Release 18.0   
+ ANSYS Mechanical Products Release 18.0  
+ ANSYS Autodyn Release 18.0  
+ ANSYS LS-DYNA Release 18.0  
+ ANSYS AIM Release 18.0  
+ ANSYS CFX (includes ANSYS CFD-Post) Release 18.0
+ ANSYS Fluent (includes ANSYS CFD-Post) Release 18.0 
+ ANSYS TurboGrid Release 18.0
+ ANSYS FENSAP-ICE Release 18.0   
+ ANSYS Polyflow (includes ANSYS CFD-Post) Release 18.0   
+ ANSYS Forte Release 18.0
+ ANSYS Chemkin Release 18.0  
+ ANSYS ICEM CFD Release 18.0 
+ ANSYS Aqwa Release 18.0 
+ ANSYS Icepak (includes ANSYS CFD-Post) Release 18.0 
+ AutoCAD Release 18.0
+ ACIS Release 18.0   
+ Catia, Version 4 Release 18.0   
+ Catia, Version 6 Release 18.0   
+ Creo Elements/Direct Modeling Release 18.0  
+ Inventor Release 18.0   
+ JTOpen Release 18.0 
+ NX Release 18.0 
+ Parasolid Release 18.0  
+ Creo Parametric (formerly Pro/ENGINEER) Release 18.0
+ Solid Edge Release 18.0 
+ SolidWorks Release 18.0 
+ ANSYS, Inc. License Manager Release 18.0
+
+
+          *****  ANSYS COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = 01_simply_supported_grillage                                                                                                                                                                                                                            
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+
+ RELEASE= Release 18.0         BUILD= 18.0      UP20161219   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=01_simply_supported_grillage  10:43:09  DEC 31, 2026 CP=      0.125
+
+     1  /BATCH  
+     2  ! ============================================================================  
+     3  ! 01_simply_supported_grillage.inp  
+     4  ! Simply supported precast T-girder bridge: 3D grillage verification model  
+     5  ! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified) 
+     6  ! Axes: X = span, Y = vertical up, Z = transverse   
+     7  ! Idealisation: 4 longitudinal BEAM188 girders with an effective slab flange,   
+     8  !               transverse diaphragms at supports and midspan, simple bearings. 
+     9  ! Scope: global static / modal behaviour. Not a local stress or design model.   
+    10  ! Verified 2026-12-31 with ANSYS 18.0: 0 errors, 0 warnings.
+    11  ! ============================================================================  
+    12  /TITLE, SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS   
+    13  /PREP7  
+    14  *AFUN,DEG   
+    15      
+    16  ! ---------------------------- 1. Parameters --------------------------------   
+    17  L       = 30.0          ! span (m)  
+    18  NG      = 4             ! number of girders 
+    19  S_G     = 2.5           ! girder spacing (m)
+    20  NSEG    = 12            ! longitudinal elements per girder (must be even)   
+    21  D_G     = 1.50          ! girder total depth (m)
+    22  B_BOT   = 0.60          ! bottom flange width (m)   
+    23  T_BOT   = 0.20          ! bottom flange thickness (m)   
+    24  B_TOP   = 2.50          ! top flange = effective slab width per girder (m)  
+    25  T_TOP   = 0.18          ! top flange / slab thickness (m)   
+    26  T_WEB   = 0.25          ! web thickness (m) 
+    27  D_DIA   = 1.10          ! diaphragm depth (m)   
+    28  B_DIA   = 0.25          ! diaphragm thickness (m)   
+    29      
+    30  EC      = 3.45E10       ! concrete modulus (Pa) 
+    31  NUC     = 0.20          ! Poisson ratio 
+    32  RHOC    = 2500.0        ! concrete density (kg/m3)  
+    33  GRAV    = 9.81          ! gravity (m/s2)
+    34      
+    35  ! ---------------------------- 2. Attributes --------------------------------   
+    36  ET,1,BEAM188
+    37  KEYOPT,1,3,3            ! cubic interpolation: accurate with few elements   
+    38  SECTYPE,1,BEAM,I        ! composite T-girder idealised as I with slab flange
+    39  SECDATA,B_BOT,B_TOP,D_G,T_BOT,T_TOP,T_WEB   
+    40  SECTYPE,2,BEAM,RECT     ! diaphragm; local y = vertical, so B = depth, H = width
+    41  SECDATA,D_DIA,B_DIA 
+    42  MP,EX,1,EC  
+    43  MP,PRXY,1,NUC   
+    44  MP,DENS,1,RHOC  
+    45      
+    46  ! ---------------------------- 3. Nodes -------------------------------------   
+    47  ! Avoid I, J, K as *DO indices: they can collide with APDL internal parameters. 
+    48  Z0 = -0.5*(NG-1)*S_G
+    49  DX = L/NSEG 
+    50  *DO,JJ,1,NG 
+    51    ZG = Z0 + (JJ-1)*S_G  
+    52    *DO,II,0,NSEG 
+    53      N, (JJ-1)*(NSEG+1)+II+1, II*DX, 0, ZG   
+    54    *ENDDO
+    55  *ENDDO  
+    56      
+    57  ! ---------------------------- 4. Girders -----------------------------------   
+    58  TYPE,1  
+    59  MAT,1   
+    60  SECNUM,1
+    61  *DO,JJ,1,NG 
+    62    *DO,II,0,NSEG-1   
+    63      N1 = (JJ-1)*(NSEG+1)+II+1   
+    64      N2 = N1 + 1 
+    65      E, N1, N2   
+    66    *ENDDO
+    67  *ENDDO  
+    68      
+    69  ! ---------------------------- 5. Diaphragms --------------------------------   
+    70  SECNUM,2
+    71  *DO,JJ,1,NG-1   
+    72    *DO,KK,0,2
+    73      IDX = KK*NSEG/2 
+    74      N1 = (JJ-1)*(NSEG+1)+IDX+1  
+    75      N2 = N1 + (NSEG+1)  
+    76      E, N1, N2   
+    77    *ENDDO
+    78  *ENDDO  
+    79      
+    80  ! ---------------------------- 6. Bearings ----------------------------------   
+    81  ! Simply supported: one fixed bearing (girder 1 at x=0), all others sliding.
+    82  ! Every girder restrains UY and UZ at both ends; only one restrains UX. 
+    83  *DO,JJ,1,NG 
+    84    NLEFT  = (JJ-1)*(NSEG+1)+1
+    85    NRIGHT = (JJ-1)*(NSEG+1)+NSEG+1   
+    86    D,NLEFT,UY,0  
+    87    D,NLEFT,UZ,0  
+    88    D,NRIGHT,UY,0 
+    89    D,NRIGHT,UZ,0 
+    90  *ENDDO  
+    91  D,1,UX,0
+    92      
+    93  ALLSEL,ALL  
+    94  FINISH  
+    95      
+    96  ! ---------------------------- 7. Static solution ---------------------------   
+    97  /SOLU   
+    98  ANTYPE,STATIC   
+    99  ! ANSYS body force = -rho*a. With Y up, +Y acceleration loads downward. 
+   100  ACEL,0,GRAV,0   
+   101  SOLVE   
+   102  FINISH  
+   103      
+   104  /POST1  
+   105  SET,LAST
+   106  NMID = 1 + (NG/2)*(NSEG+1) + NSEG/2 
+   107  *GET,UY_MID,NODE,NMID,U,Y   
+   108  ! Sum vertical reactions explicitly.
+   109  RY_LEFT = 0 
+   110  RY_RIGHT = 0
+   111  *DO,JJ,1,NG 
+   112    NLEFT  = (JJ-1)*(NSEG+1)+1
+   113    NRIGHT = (JJ-1)*(NSEG+1)+NSEG+1   
+   114    *GET,RFY,NODE,NLEFT,RF,FY 
+   115    RY_LEFT = RY_LEFT + RFY   
+   116    *GET,RFY,NODE,NRIGHT,RF,FY
+   117    RY_RIGHT = RY_RIGHT + RFY 
+   118  *ENDDO  
+   119  ETABLE,EVOL,VOLU
+   120  SSUM
+   121  *GET,TVOL,SSUM,0,ITEM,EVOL  
+   122  *STATUS,UY_MID  
+   123  *STATUS,RY_LEFT 
+   124  *STATUS,RY_RIGHT
+   125  *STATUS,TVOL
+   126  FINISH  
+   127      
+   128  ! ---------------------------- 8. Modal solution ----------------------------   
+   129  /SOLU   
+   130  ANTYPE,MODAL
+   131  MODOPT,LANB,10  
+   132  MXPAND,10,,,YES 
+   133  ACEL,0,0,0  
+   134  SOLVE   
+   135  FINISH  
+   136      
+   137  /POST1  
+   138  SET,1,1 
+   139  *GET,F1,MODE,1,FREQ 
+   140  SET,1,2 
+   141  *GET,F2,MODE,2,FREQ 
+   142  SET,1,3 
+   143  *GET,F3,MODE,3,FREQ 
+   144  *STATUS,F1  
+   145  *STATUS,F2  
+   146  *STATUS,F3  
+   147  FINISH  
+   148  ! End of 01_simply_supported_grillage.inp   
+
+ RUN SETUP PROCEDURE FROM FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\software\installed_files\ANSYS 18.0\ANSYS Inc\v180\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.141
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+          ***** ANSYS ANALYSIS DEFINITION (PREP7) *****
+
+ ANGULAR FUNCTION UNITS SET TO DEGREES
+
+ PARAMETER L =     30.00000000    
+
+ PARAMETER NG =     4.000000000    
+
+ PARAMETER S_G =     2.500000000    
+
+ PARAMETER NSEG =     12.00000000    
+
+ PARAMETER D_G =     1.500000000    
+
+ PARAMETER B_BOT =    0.6000000000    
+
+ PARAMETER T_BOT =    0.2000000000    
+
+ PARAMETER B_TOP =     2.500000000    
+
+ PARAMETER T_TOP =    0.1800000000    
+
+ PARAMETER T_WEB =    0.2500000000    
+
+ PARAMETER D_DIA =     1.100000000    
+
+ PARAMETER B_DIA =    0.2500000000    
+
+ PARAMETER EC =    0.3450000000E+11
+
+ PARAMETER NUC =    0.2000000000    
+
+ PARAMETER RHOC =     2500.000000    
+
+ PARAMETER GRAV =     9.810000000    
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+                                   
+   INPUT SECTION ID NUMBER                1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         I Section       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         1
+   BEAM SECTION TYPE IS:     I Section       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.85000    
+    Iyy                  = 0.21976    
+    Iyz                  =-0.12143E-16
+    Izz                  = 0.23943    
+    Warping Constant     = 0.69220E-02
+    Torsion Constant     = 0.13570E-01
+    Centroid Y           = 0.81634E-17
+    Centroid Z           =  1.0109    
+    Shear Center Y       = 0.28121E-13
+    Shear Center Z       =  1.3746    
+    Shear Correction-yy  = 0.49417    
+    Shear Correction-yz  =-0.20627E-13
+    Shear Correction-zz  = 0.33765    
+                 
+    Beam Section is offset to CENTROID of cross section
+                                   
+   INPUT SECTION ID NUMBER                2
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Rectangle       
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:         2
+   BEAM SECTION TYPE IS:     Rectangle       
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.27500    
+    Iyy                  = 0.14323E-02
+    Iyz                  =-0.16263E-18
+    Izz                  = 0.27729E-01
+    Warping Constant     = 0.11542E-03
+    Torsion Constant     = 0.50838E-02
+    Centroid Y           =  0.0000    
+    Centroid Z           =-0.31540E-17
+    Shear Center Y       = 0.26967E-15
+    Shear Center Z       =-0.50414E-15
+    Shear Correction-yy  = 0.84211    
+    Shear Correction-yz  = 0.56726E-14
+    Shear Correction-zz  = 0.84211    
+                 
+    Beam Section is offset to CENTROID of cross section
+
+ MATERIAL         1     EX   =  0.3450000E+11  
+
+ MATERIAL         1     PRXY =  0.2000000      
+
+ MATERIAL         1     DENS =   2500.000      
+
+ PARAMETER Z0 =    -3.750000000    
+
+ PARAMETER DX =     2.500000000    
+
+ *DO LOOP ON PARAMETER= JJ FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER ZG =    -3.750000000    
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  12.000     BY  1.0000    
+
+ NODE         1  KCS=      0  X,Y,Z=  0.0000       0.0000      -3.7500     
+
+ *ENDDO  INDEX= II                              
+
+ *ENDDO  INDEX= JJ                              
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= JJ FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  11.000     BY  1.0000    
+
+ PARAMETER N1 =     1.000000000    
+
+ PARAMETER N2 =     2.000000000    
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= II                              
+
+ *ENDDO  INDEX= JJ                              
+
+ SECTION ID NUMBER=        2
+
+ *DO LOOP ON PARAMETER= JJ FROM  1.0000     TO  3.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= KK FROM  0.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER IDX =     0.000000000    
+
+ PARAMETER N1 =     1.000000000    
+
+ PARAMETER N2 =     14.00000000    
+
+ ELEMENT     49       1     14      0
+
+ *ENDDO  INDEX= KK                              
+
+ *ENDDO  INDEX= JJ                              
+
+ *DO LOOP ON PARAMETER= JJ FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NLEFT =     1.000000000    
+
+ PARAMETER NRIGHT =     13.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           13 TO          13 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES           13 TO          13 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ *ENDDO  INDEX= JJ                              
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.141
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ ACEL=    0.0000      9.8100      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.141
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:09
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:09
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.141   TIME= 10:43:09
+ Internal nodes from 53 to 166 are created.                              
+ 114 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      9.8100      0.0000    
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= 01_simply_supported_grillage.mntr                                                                                                                                                                                                                                   
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:09
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.27047E+06    0.0000        0.0000     |     0.0000       0.54570E-10    0.0000    
+         0.0000       0.27047E+06    0.0000     |   -0.47294E-10    0.0000       0.40570E+07
+         0.0000        0.0000       0.27047E+06 |     0.0000      -0.40570E+07    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.22040E+07  -0.91480E-14  -0.11642E-09
+                                                |   -0.91480E-14   0.84431E+08   0.36429E-11
+                                                |   -0.11642E-09   0.36429E-11   0.82374E+08
+
+   TOTAL MASS = 0.27047E+06
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    15.000        0.0000       0.20176E-15
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.22040E+07  -0.91480E-14   0.59299E-09
+       -0.91480E-14   0.23576E+08   0.36429E-11
+        0.59299E-09   0.36429E-11   0.21519E+08
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   270469.    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.26684E+11 at element 47.                                    
+ Minimum = 4.0986E+10 at element 54.                                     
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.15625.                 
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         979,    Maximum wavefront =     72
+  Memory allocated for solver              =     0.908 MB
+  Memory required for in-core solution     =     0.880 MB
+  Memory required for out-of-core solution =     0.656 MB
+
+ *** NOTE ***                            CP =       0.156   TIME= 10:43:09
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 2.346E+10 at node 37 UX.                   
+ Sparse solver minimum pivot= 55134554.1 at node 44 ROTX.                
+ Sparse solver minimum pivot in absolute value= 55134554.1 at node 44    
+ ROTX.                                                                   
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.188 MB WRITTEN ON ASSEMBLED MATRIX FILE: 01_simply_supported_grillage.full
+        0.500 MB WRITTEN ON RESULTS FILE: 01_simply_supported_grillage.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.188
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.219
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:09
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                          
+
+ PARAMETER NMID =     33.00000000    
+
+ *GET  UY_MID    FROM  NODE     33  ITEM=U    Y     VALUE=-0.272092528E-01
+
+ PARAMETER RY_LEFT =     0.000000000    
+
+ PARAMETER RY_RIGHT =     0.000000000    
+
+ *DO LOOP ON PARAMETER= JJ FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NLEFT =     1.000000000    
+
+ PARAMETER NRIGHT =     13.00000000    
+
+ *GET  RFY       FROM  NODE       1  ITEM=RF   FY    VALUE=  314645.507     
+
+ PARAMETER RY_LEFT =     314645.5075    
+
+ *GET  RFY       FROM  NODE      13  ITEM=RF   FY    VALUE=  314645.507     
+
+ PARAMETER RY_RIGHT =     314645.5075    
+
+ *ENDDO  INDEX= JJ                              
+
+ STORE EVOL     FROM ITEM=VOLU  FOR ALL SELECTED ELEMENTS
+
+ SUM ALL THE ACTIVE ENTRIES IN THE ELEMENT TABLE 
+
+ TABLE LABEL     TOTAL
+ EVOL       108.188    
+
+ *GET  TVOL      FROM  SSUM  ITEM=ITEM EVOL      VALUE=  108.187500    
+
+ PARAMETER STATUS- UY_MID  (     35 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UY_MID                          -2.720925282E-002             SCALAR
+
+ PARAMETER STATUS- RY_LEFT  (     35 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RY_LEFT                           1326649.22                  SCALAR
+
+ PARAMETER STATUS- RY_RIGHT  (     35 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RY_RIGHT                          1326649.22                  SCALAR
+
+ PARAMETER STATUS- TVOL  (     35 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ TVOL                              108.187500                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.219
+
+
+
+ *****  ANSYS SOLUTION ROUTINE  *****
+
+
+ PERFORM A MODAL ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:09
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+
+ USE SYM. BLOCK LANCZOS MODE EXTRACTION METHOD
+  EXTRACT   10 MODES
+  NORMALIZE THE MODE SHAPES TO THE MASS MATRIX
+
+
+ NUMBER OF MODES TO EXPAND=    10
+  CALCULATE ELEMENT RESULTS AND NODAL DOF SOLUTION
+
+ ACEL=    0.0000      0.0000      0.0000    
+
+ *****  ANSYS SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(1)=1 IS SUGGESTED FOR NON-CIRCULAR CROSS
+ SECTIONS AND KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE    1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.219
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .MODAL                
+      EXTRACTION METHOD. . . . . . . . . . . . . .BLOCK LANCZOS
+   NUMBER OF MODES TO EXTRACT. . . . . . . . . . .    10
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+   NUMBER OF MODES TO EXPAND . . . . . . . . . . .    10
+   ELEMENT RESULTS CALCULATION . . . . . . . . . .ON 
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:09
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       0.219   TIME= 10:43:09
+ Internal nodes from 53 to 166 are created.                              
+ 114 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   THERMAL STRAINS INCLUDED IN THE LOAD VECTOR . .   YES
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.27047E+06    0.0000        0.0000     |     0.0000       0.54570E-10    0.0000    
+         0.0000       0.27047E+06    0.0000     |   -0.47294E-10    0.0000       0.40570E+07
+         0.0000        0.0000       0.27047E+06 |     0.0000      -0.40570E+07    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.22040E+07  -0.91480E-14  -0.11642E-09
+                                                |   -0.91480E-14   0.84431E+08   0.36429E-11
+                                                |   -0.11642E-09   0.36429E-11   0.82374E+08
+
+   TOTAL MASS = 0.27047E+06
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    15.000        0.0000       0.20176E-15
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.22040E+07  -0.91480E-14   0.59299E-09
+       -0.91480E-14   0.23576E+08   0.36429E-11
+        0.59299E-09   0.36429E-11   0.21519E+08
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   270469.    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.26684E+11 at element 47.                                    
+ Minimum = 4.0986E+10 at element 54.                                     
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.21875.                 
+
+  BLOCK LANCZOS CALCULATION OF UP TO   10 EIGENVECTORS.
+  NUMBER OF EQUATIONS              =          979
+  MAXIMUM WAVEFRONT                =           72
+  MAXIMUM MODES STORED             =           10
+  MINIMUM EIGENVALUE               =  0.00000E+00
+  MAXIMUM EIGENVALUE               =  0.10000E+31
+
+  Memory allocated for solver =          15.259 MB
+  Memory required for in-core =           0.331 MB
+  Memory required for out-of-core =       0.154 MB
+
+
+ *** NOTE ***                            CP =       0.266   TIME= 10:43:09
+ The Block Lanczos solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.281
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+ *** FREQUENCIES FROM BLOCK LANCZOS ITERATION ***
+
+  MODE    FREQUENCY (HERTZ)      
+
+
+    1     2.758681485329    
+    2     3.251185654106    
+    3     3.569861963229    
+    4     3.725916050124    
+    5     7.829138507022    
+    6     8.991253421620    
+    7     10.60738629290    
+    8     10.62040444040    
+    9     10.66540508931    
+   10     10.70815351300    
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.062   0.001096
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        57  BEAM188       0.000   0.000000
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.312
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  X  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249        435.23        1.000000     189426.        0.918986        0.700363    
+     2     3.25119       0.30758        0.0000        0.000000     0.00000        0.918986         0.00000    
+     3     3.56986       0.28012        2.3712        0.005448     5.62259        0.919013        0.207883E-04
+     4     3.72592       0.26839        0.0000        0.000000     0.00000        0.919013         0.00000    
+     5     7.82914       0.12773        129.20        0.296861     16693.5         1.00000        0.617206E-01
+     6     8.99125       0.11122        0.0000        0.000000     0.00000         1.00000         0.00000    
+     7     10.6074       0.94274E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     8     10.6204       0.94158E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     9     10.6654       0.93761E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+    10     10.7082       0.93387E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             206125.                        0.762104    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Y  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     3.25119       0.30758        424.74        1.000000     180401.        0.853756        0.666995    
+     3     3.56986       0.28012        0.0000        0.000000     0.00000        0.853756         0.00000    
+     4     3.72592       0.26839        175.77        0.413835     30895.4        0.999969        0.114229    
+     5     7.82914       0.12773        0.0000        0.000000     0.00000        0.999969         0.00000    
+     6     8.99125       0.11122        2.5508        0.006006     6.50662         1.00000        0.240568E-04
+     7     10.6074       0.94274E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     8     10.6204       0.94158E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     9     10.6654       0.93761E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+    10     10.7082       0.93387E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             211303.                        0.781248    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Z  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249       -3.6236        0.007921     13.1302        0.627431E-04    0.485463E-04
+     2     3.25119       0.30758        0.0000        0.000000     0.00000        0.627431E-04     0.00000    
+     3     3.56986       0.28012        457.45        1.000000     209256.        0.999997        0.773680    
+     4     3.72592       0.26839        0.0000        0.000000     0.00000        0.999997         0.00000    
+     5     7.82914       0.12773       0.84671        0.001851    0.716917         1.00000        0.265065E-05
+     6     8.99125       0.11122        0.0000        0.000000     0.00000         1.00000         0.00000    
+     7     10.6074       0.94274E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     8     10.6204       0.94158E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     9     10.6654       0.93761E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+    10     10.7082       0.93387E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                             209270.                        0.773731    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTX DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     3.25119       0.30758        503.46        0.413031     253474.        0.145632        0.115006    
+     3     3.56986       0.28012        0.0000        0.000000     0.00000        0.145632         0.00000    
+     4     3.72592       0.26839       -1218.9        1.000000    0.148583E+07    0.999306        0.674146    
+     5     7.82914       0.12773        0.0000        0.000000     0.00000        0.999306         0.00000    
+     6     8.99125       0.11122       -34.765        0.028521     1208.63         1.00000        0.548377E-03
+     7     10.6074       0.94274E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     8     10.6204       0.94158E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     9     10.6654       0.93761E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+    10     10.7082       0.93387E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.174051E+07                    0.789700    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTY DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249        748.79        0.109277     560689.        0.116934E-01    0.664076E-02
+     2     3.25119       0.30758        0.0000        0.000000     0.00000        0.116934E-01     0.00000    
+     3     3.56986       0.28012       -6852.2        1.000000    0.469532E+08    0.990921        0.556110    
+     4     3.72592       0.26839        0.0000        0.000000     0.00000        0.990921         0.00000    
+     5     7.82914       0.12773       -659.81        0.096291     435349.         1.00000        0.515624E-02
+     6     8.99125       0.11122        0.0000        0.000000     0.00000         1.00000         0.00000    
+     7     10.6074       0.94274E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     8     10.6204       0.94158E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+     9     10.6654       0.93761E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+    10     10.7082       0.93387E-01    0.0000        0.000000     0.00000         1.00000         0.00000    
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.479492E+08                    0.567907    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTZ DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     2.75868       0.36249        0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     3.25119       0.30758        6371.1        1.000000    0.405903E+08    0.738062        0.492755    
+     3     3.56986       0.28012        0.0000        0.000000     0.00000        0.738062         0.00000    
+     4     3.72592       0.26839        2636.6        0.413835    0.695146E+07    0.864462        0.843888E-01
+     5     7.82914       0.12773        0.0000        0.000000     0.00000        0.864462         0.00000    
+     6     8.99125       0.11122        38.262        0.006006     1463.99        0.864489        0.177724E-04
+     7     10.6074       0.94274E-01    2704.2        0.424447    0.731256E+07    0.997455        0.887724E-01
+     8     10.6204       0.94158E-01    1.4542        0.000228     2.11483        0.997455        0.256734E-07
+     9     10.6654       0.93761E-01   -374.12        0.058722     139966.         1.00000        0.169915E-02
+    10     10.7082       0.93387E-01  -0.80846        0.000127    0.653609         1.00000        0.793463E-08
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.549957E+08                    0.667633    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+ *** ANSYS BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.250 MB WRITTEN ON ASSEMBLED MATRIX FILE: 01_simply_supported_grillage.full
+        0.125 MB WRITTEN ON MODAL MATRIX FILE: 01_simply_supported_grillage.mode
+        2.375 MB WRITTEN ON RESULTS FILE: 01_simply_supported_grillage.rst
+
+ FINISH SOLUTION PROCESSING
+
+ RESULTS WRITTEN TO FILE: 01_simply_supported_grillage.mode
+    TOTAL SIZE =        1.375 MB
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.344
+
+
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 18.0     18.0     ***
+ ANSYS Multiphysics                                
+ 00000000  VERSION=WINDOWS x64   10:43:09  DEC 31, 2026 CP=      0.344
+
+  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                                
+
+
+
+          ***** ANSYS RESULTS INTERPRETATION (POST1) *****
+
+
+ USE LOAD STEP     1  SUBSTEP     1  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  2.7587    
+ TITLE=  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                          
+
+ *GET  F1        FROM  MODE      1  ITEM=FREQ       VALUE=  2.75868149    
+
+
+ USE LOAD STEP     1  SUBSTEP     2  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     2  CUMULATIVE ITERATION=     2
+   TIME/FREQUENCY=  3.2512    
+ TITLE=  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                          
+
+ *GET  F2        FROM  MODE      2  ITEM=FREQ       VALUE=  3.25118565    
+
+
+ USE LOAD STEP     1  SUBSTEP     3  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     3  CUMULATIVE ITERATION=     3
+   TIME/FREQUENCY=  3.5699    
+ TITLE=  SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS                          
+
+ *GET  F3        FROM  MODE      3  ITEM=FREQ       VALUE=  3.56986196    
+
+ PARAMETER STATUS- F1  (     38 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ F1                                2.75868149                  SCALAR
+
+ PARAMETER STATUS- F2  (     38 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ F2                                3.25118565                  SCALAR
+
+ PARAMETER STATUS- F3  (     38 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ F3                                3.56986196                  SCALAR
+
+ EXIT THE ANSYS POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.344
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT ANSYS DATA WRITTEN TO FILE NAME= 01_simply_supported_grillage.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- A N S Y S   S T A T I S T I C S ------------------------+
+
+Release: Release 18.0       Build: 18.0       Update: UP20161219   Platform: WINDOWS x64 
+Date Run: 12/31/2026   Time: 10:43     Process ID: 24492
+Operating System: Windows 10  (Build: 26200)
+
+Processor Model: Intel(R) Core(TM) Ultra 7 270K Plus
+
+Compiler: Intel(R) FORTRAN Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) C/C++ Compiler Version 15.0.7  (Build: 20160518)
+          Intel(R) Math Kernel Library Version 11.3.3 Product Build 20160413
+
+Number of machines requested            :    1
+Total number of cores available         :   24
+Number of physical cores available      :   24
+Number of processes requested           :    1
+Number of threads per process requested :    2
+Total number of cores requested         :    2 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: 01_simply_supported_grillage
+Working Directory: D:\personally_developed_program\ANSYS_skill\tools\_ansys_probe\01_simply_supported_grillage
+
+Total CPU time for main thread                    :        0.3 seconds
+Total CPU time summed for all threads             :        0.7 seconds
+
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.1 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Eigensolver used                                  :            Block Lanczos
+Equation solver computational rate                :      183.9 Mflops
+
+Maximum total memory used                         :       25.0 MB
+Maximum total memory allocated                    :     2112.0 MB
+Total physical memory available                   :         63 GB
+
++------------------ E N D   A N S Y S   S T A T I S T I C S -------------------+
+
+
+ *---------------------------------------------------------------------------*
+ |                                                                           |
+ |                            ANSYS RUN COMPLETED                            |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Ansys Release 18.0          Build 18.0         UP20161219     WINDOWS x64 |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ | Database Requested(-db)  1024 MB    Scratch Memory Requested      1024 MB |
+ | Maximum Database Used       1 MB    Maximum Scratch Memory Used     24 MB |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+ |                                                                           |
+ |        CP Time      (sec) =          0.688       Time  =  10:43:10        |
+ |        Elapsed Time (sec) =          7.000       Date  =  12/31/2026      |
+ |                                                                           |
+ *---------------------------------------------------------------------------*

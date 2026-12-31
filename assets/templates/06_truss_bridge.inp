@@ -1,0 +1,173 @@
+/BATCH
+! ============================================================================
+! 06_truss_bridge.inp
+! Simply supported through-truss bridge: 3D pin-jointed verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! Idealisation: two Pratt-type trusses at z = +/-4 m, LINK180 members, top and
+!               bottom lateral X-bracing, pin/roller bearings, self-weight plus
+!               a 1 MN midspan live-load patch.
+! Scope: global static / modal behaviour; gusset plates and member buckling
+!        are not modelled (use beam/shell submodels for connection checks).
+! ============================================================================
+/TITLE, SIMPLY SUPPORTED THROUGH-TRUSS BRIDGE - LINK180 MODEL
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+L       = 80.0          ! span (m)
+NPANEL  = 8             ! number of panels
+DX      = L/NPANEL      ! panel length (m)
+H_TRUSS = 8.0           ! truss depth (m)
+Z_TRUSS = 4.0           ! truss plane offset (m)
+A_CHORD = 0.020         ! chord area (m2)
+A_WEB   = 0.012         ! diagonal / vertical area (m2)
+A_BRACE = 0.005         ! lateral bracing area (m2)
+P_LIVE  = 5.0E5         ! midspan patch load per truss (N)
+
+E_STEEL = 2.10E11
+NU_S    = 0.30
+RHO_S   = 7850.0
+GRAV    = 9.81
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,LINK180
+R,1,A_CHORD
+R,2,A_WEB
+R,3,A_BRACE
+MP,EX,1,E_STEEL
+MP,PRXY,1,NU_S
+MP,DENS,1,RHO_S
+
+! ---------------------------- 3. Nodes -------------------------------------
+! BL(i)=1+i, BR(i)=10+i for i=0..8; TL(i)=19+i, TR(i)=27+i for i=1..7.
+*DO,II,0,NPANEL
+  X = II*DX
+  N, 1+II,  X, 0, -Z_TRUSS
+  N, 10+II, X, 0,  Z_TRUSS
+*ENDDO
+*DO,II,1,NPANEL-1
+  X = II*DX
+  N, 19+II, X, H_TRUSS, -Z_TRUSS
+  N, 27+II, X, H_TRUSS,  Z_TRUSS
+*ENDDO
+
+! ---------------------------- 4. Chords ------------------------------------
+TYPE,1
+MAT,1
+REAL,1
+*DO,II,0,NPANEL-1
+  E, 1+II, 2+II
+  E, 10+II, 11+II
+*ENDDO
+*DO,II,1,NPANEL-2
+  E, 19+II, 20+II
+  E, 27+II, 28+II
+*ENDDO
+
+! ---------------------------- 5. Verticals and diagonals -------------------
+REAL,2
+*DO,II,1,NPANEL-1
+  E, 1+II, 19+II
+  E, 10+II, 27+II
+*ENDDO
+! End diagonals
+E, 1, 20
+E, 10, 28
+E, 26, 9
+E, 34, 18
+! Interior diagonals (left half slopes down toward midspan, right half mirrors)
+*DO,II,1,3
+  E, 19+II, 2+II
+  E, 27+II, 11+II
+*ENDDO
+*DO,II,4,6
+  E, 1+II, 19+II+1
+  E, 10+II, 27+II+1
+*ENDDO
+
+! ---------------------------- 6. Lateral bracing ---------------------------
+REAL,3
+! Bottom struts and X-bracing
+*DO,II,0,NPANEL
+  E, 1+II, 10+II
+*ENDDO
+*DO,II,0,NPANEL-1
+  E, 1+II, 11+II
+  E, 10+II, 2+II
+*ENDDO
+! Top struts and X-bracing
+*DO,II,1,NPANEL-1
+  E, 19+II, 27+II
+*ENDDO
+*DO,II,1,NPANEL-2
+  E, 19+II, 28+II
+  E, 27+II, 20+II
+*ENDDO
+! End portal diagonals: tie the top lateral system to the bottom chord level.
+E, 20, 11
+E, 28, 2
+E, 26, 17
+E, 34, 8
+
+! ---------------------------- 7. Supports and load -------------------------
+! Left end: node 1 pinned; node 10 transverse/vertical roller.
+D,1,UX,0
+D,1,UY,0
+D,1,UZ,0
+D,10,UY,0
+D,10,UZ,0
+! Right end: both trusses on transverse/vertical rollers.
+D,9,UY,0
+D,9,UZ,0
+D,18,UY,0
+D,18,UZ,0
+! Midspan patch load (1 MN total) at bottom chord nodes x=40 m.
+F,5,FY,-P_LIVE
+F,14,FY,-P_LIVE
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 8. Static solution ---------------------------
+/SOLU
+ANTYPE,STATIC
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+*GET,UY_MID,NODE,5,U,Y
+*GET,UY_QTR,NODE,3,U,Y
+*GET,RFY1,NODE,1,RF,FY
+*GET,RFY2,NODE,10,RF,FY
+*GET,RFY3,NODE,9,RF,FY
+*GET,RFY4,NODE,18,RF,FY
+RY_SUM = RFY1+RFY2+RFY3+RFY4
+ETABLE,EVOL,VOLU
+SSUM
+*GET,TVOL,SSUM,0,ITEM,EVOL
+*STATUS,UY_MID
+*STATUS,UY_QTR
+*STATUS,RY_SUM
+*STATUS,TVOL
+FINISH
+
+! ---------------------------- 9. Modal solution ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,10
+MXPAND,10,,,YES
+ACEL,0,0,0
+FDELE,ALL,ALL
+SOLVE
+FINISH
+
+/POST1
+*DO,MM,1,3
+  SET,1,MM
+  *GET,FREQ,MODE,MM,FREQ
+  *STATUS,FREQ
+*ENDDO
+FINISH
+! End of 06_truss_bridge.inp

@@ -1,0 +1,43 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:31",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\07_elastomeric_bearing_springs.inp",
+  "sha256": "6ef72284bbc91428850a28d4ae123f639112f7e3729b6994107a74acb0e87826",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "07_elastomeric_bearing_springs",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_MID": [
+        "-5.040859243E-002"
+      ],
+      "UY_BEAR": [
+        "-2.340217187E-004"
+      ],
+      "UX_BEAR": [
+        "9.792960135E-017"
+      ],
+      "RY_SUM": [
+        "1872173.75"
+      ],
+      "TVOL": [
+        "55.9499999"
+      ],
+      "FREQ": [
+        "2.56327274",
+        "3.21563702",
+        "3.68057205"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

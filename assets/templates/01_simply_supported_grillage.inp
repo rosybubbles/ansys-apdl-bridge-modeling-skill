@@ -1,0 +1,148 @@
+/BATCH
+! ============================================================================
+! 01_simply_supported_grillage.inp
+! Simply supported precast T-girder bridge: 3D grillage verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! Idealisation: 4 longitudinal BEAM188 girders with an effective slab flange,
+!               transverse diaphragms at supports and midspan, simple bearings.
+! Scope: global static / modal behaviour. Not a local stress or design model.
+! Verified 2026-12-31 with ANSYS 18.0: 0 errors, 0 warnings.
+! ============================================================================
+/TITLE, SIMPLY SUPPORTED T-GIRDER GRILLAGE - SI UNITS
+/PREP7
+*AFUN,DEG
+
+! ---------------------------- 1. Parameters --------------------------------
+L       = 30.0          ! span (m)
+NG      = 4             ! number of girders
+S_G     = 2.5           ! girder spacing (m)
+NSEG    = 12            ! longitudinal elements per girder (must be even)
+D_G     = 1.50          ! girder total depth (m)
+B_BOT   = 0.60          ! bottom flange width (m)
+T_BOT   = 0.20          ! bottom flange thickness (m)
+B_TOP   = 2.50          ! top flange = effective slab width per girder (m)
+T_TOP   = 0.18          ! top flange / slab thickness (m)
+T_WEB   = 0.25          ! web thickness (m)
+D_DIA   = 1.10          ! diaphragm depth (m)
+B_DIA   = 0.25          ! diaphragm thickness (m)
+
+EC      = 3.45E10       ! concrete modulus (Pa)
+NUC     = 0.20          ! Poisson ratio
+RHOC    = 2500.0        ! concrete density (kg/m3)
+GRAV    = 9.81          ! gravity (m/s2)
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3            ! cubic interpolation: accurate with few elements
+SECTYPE,1,BEAM,I        ! composite T-girder idealised as I with slab flange
+SECDATA,B_BOT,B_TOP,D_G,T_BOT,T_TOP,T_WEB
+SECTYPE,2,BEAM,RECT     ! diaphragm; local y = vertical, so B = depth, H = width
+SECDATA,D_DIA,B_DIA
+MP,EX,1,EC
+MP,PRXY,1,NUC
+MP,DENS,1,RHOC
+
+! ---------------------------- 3. Nodes -------------------------------------
+! Avoid I, J, K as *DO indices: they can collide with APDL internal parameters.
+Z0 = -0.5*(NG-1)*S_G
+DX = L/NSEG
+*DO,JJ,1,NG
+  ZG = Z0 + (JJ-1)*S_G
+  *DO,II,0,NSEG
+    N, (JJ-1)*(NSEG+1)+II+1, II*DX, 0, ZG
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 4. Girders -----------------------------------
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,JJ,1,NG
+  *DO,II,0,NSEG-1
+    N1 = (JJ-1)*(NSEG+1)+II+1
+    N2 = N1 + 1
+    E, N1, N2
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 5. Diaphragms --------------------------------
+SECNUM,2
+*DO,JJ,1,NG-1
+  *DO,KK,0,2
+    IDX = KK*NSEG/2
+    N1 = (JJ-1)*(NSEG+1)+IDX+1
+    N2 = N1 + (NSEG+1)
+    E, N1, N2
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 6. Bearings ----------------------------------
+! Simply supported: one fixed bearing (girder 1 at x=0), all others sliding.
+! Every girder restrains UY and UZ at both ends; only one restrains UX.
+*DO,JJ,1,NG
+  NLEFT  = (JJ-1)*(NSEG+1)+1
+  NRIGHT = (JJ-1)*(NSEG+1)+NSEG+1
+  D,NLEFT,UY,0
+  D,NLEFT,UZ,0
+  D,NRIGHT,UY,0
+  D,NRIGHT,UZ,0
+*ENDDO
+D,1,UX,0
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 7. Static solution ---------------------------
+/SOLU
+ANTYPE,STATIC
+! ANSYS body force = -rho*a. With Y up, +Y acceleration loads downward.
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+NMID = 1 + (NG/2)*(NSEG+1) + NSEG/2
+*GET,UY_MID,NODE,NMID,U,Y
+! Sum vertical reactions explicitly.
+RY_LEFT = 0
+RY_RIGHT = 0
+*DO,JJ,1,NG
+  NLEFT  = (JJ-1)*(NSEG+1)+1
+  NRIGHT = (JJ-1)*(NSEG+1)+NSEG+1
+  *GET,RFY,NODE,NLEFT,RF,FY
+  RY_LEFT = RY_LEFT + RFY
+  *GET,RFY,NODE,NRIGHT,RF,FY
+  RY_RIGHT = RY_RIGHT + RFY
+*ENDDO
+ETABLE,EVOL,VOLU
+SSUM
+*GET,TVOL,SSUM,0,ITEM,EVOL
+*STATUS,UY_MID
+*STATUS,RY_LEFT
+*STATUS,RY_RIGHT
+*STATUS,TVOL
+FINISH
+
+! ---------------------------- 8. Modal solution ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,10
+MXPAND,10,,,YES
+ACEL,0,0,0
+SOLVE
+FINISH
+
+/POST1
+SET,1,1
+*GET,F1,MODE,1,FREQ
+SET,1,2
+*GET,F2,MODE,2,FREQ
+SET,1,3
+*GET,F3,MODE,3,FREQ
+*STATUS,F1
+*STATUS,F2
+*STATUS,F3
+FINISH
+! End of 01_simply_supported_grillage.inp

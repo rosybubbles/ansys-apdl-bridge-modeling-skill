@@ -1,0 +1,40 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:18",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\04_arch_bridge.inp",
+  "sha256": "ec33cc2a593be0b23062789c3878bd1c3d1b658f4e233a831c6e212aab7f0b98",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "04_arch_bridge",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "UY_CROWN": [
+        "-2.233328079E-003"
+      ],
+      "UY_QUART": [
+        "-9.544009841E-003"
+      ],
+      "RY_SUM": [
+        "14303108.4"
+      ],
+      "TVOL": [
+        "583.205234"
+      ],
+      "FREQ": [
+        "0.394144609",
+        "0.845961331",
+        "1.46198959"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

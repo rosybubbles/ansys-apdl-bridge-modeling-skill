@@ -1,0 +1,29 @@
+{
+  "schema": "verification/1.0",
+  "checked_at": "2026-12-31T10:43:35",
+  "input": "D:\\personally_developed_program\\ANSYS_skill\\assets\\templates\\08_pier_buckling.inp",
+  "sha256": "f1333c5b122b0f54085095109fc9459b6ef852265542bdfa46a9a2b9bc274027",
+  "mapdl": "D:\\software\\installed_files\\ANSYS 18.0\\ANSYS Inc\\v180\\ANSYS\\bin\\winx64\\MAPDL.exe",
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "solver": {
+    "template": "08_pier_buckling",
+    "exit_code": 0,
+    "completed": true,
+    "warnings": 0,
+    "errors": 0,
+    "parameters": {
+      "BUCK1": [
+        "16.3287542"
+      ],
+      "BUCK2": [
+        "16.3287542"
+      ]
+    },
+    "error_samples": []
+  },
+  "status": "verified"
+}

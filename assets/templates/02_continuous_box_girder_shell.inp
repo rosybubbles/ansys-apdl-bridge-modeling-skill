@@ -1,0 +1,173 @@
+/BATCH
+! ============================================================================
+! 02_continuous_box_girder_shell.inp
+! Three-span continuous single-cell box girder bridge: shell verification model
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! Idealisation: SHELL181 top slab + cantilevers, webs, bottom slab and end
+!               diaphragms; 8 shell elements per span; bearings at webs.
+! Scope: global static / modal behaviour and load-path sanity check.
+! ============================================================================
+/TITLE, THREE-SPAN CONTINUOUS BOX GIRDER - SHELL MODEL
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+NSPAN   = 3
+NSEG    = 8             ! elements per span
+*DIM,SPL,ARRAY,3
+SPL(1)  = 30.0          ! span 1 (m)
+SPL(2)  = 36.0          ! span 2 (m)
+SPL(3)  = 30.0          ! span 3 (m)
+
+B_TOP   = 12.0          ! top slab total width (m)
+B_BOT   = 6.0           ! bottom slab width = web centre spacing (m)
+H_BOX   = 2.8           ! box depth (m)
+T_TOP   = 0.28          ! top slab thickness (m)
+T_BOT   = 0.30          ! bottom slab thickness (m)
+T_WEB   = 0.40          ! web thickness (m)
+T_DIA   = 0.30          ! end diaphragm thickness (m)
+
+EC      = 3.45E10       ! concrete modulus (Pa)
+NUC     = 0.20
+RHOC    = 2500.0
+GRAV    = 9.81
+
+NSTA    = NSPAN*NSEG + 1
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,SHELL181
+SECTYPE,1,SHELL
+SECDATA,T_TOP
+SECTYPE,2,SHELL
+SECDATA,T_WEB
+SECTYPE,3,SHELL
+SECDATA,T_BOT
+SECTYPE,4,SHELL
+SECDATA,T_DIA
+MP,EX,1,EC
+MP,PRXY,1,NUC
+MP,DENS,1,RHOC
+
+! ---------------------------- 3. Longitudinal stations ---------------------
+*DIM,XS,ARRAY,NSTA
+XS(1) = 0
+IST = 1
+*DO,SP,1,NSPAN
+  *DO,II,1,NSEG
+    IST = IST + 1
+    XS(IST) = XS(IST-1) + SPL(SP)/NSEG
+  *ENDDO
+*ENDDO
+
+! ---------------------------- 4. Nodes -------------------------------------
+! Six nodes per station: 1 top-left tip, 2 top-left web, 3 top-right web,
+! 4 top-right tip, 5 bottom-left web, 6 bottom-right web.
+ZTL = -B_TOP/2
+ZWL = -B_BOT/2
+ZWR =  B_BOT/2
+ZTR =  B_TOP/2
+*DO,SS,1,NSTA
+  NB = (SS-1)*6
+  X  = XS(SS)
+  N, NB+1, X,  0,   ZTL
+  N, NB+2, X,  0,   ZWL
+  N, NB+3, X,  0,   ZWR
+  N, NB+4, X,  0,   ZTR
+  N, NB+5, X, -H_BOX, ZWL
+  N, NB+6, X, -H_BOX, ZWR
+*ENDDO
+
+! ---------------------------- 5. Shell elements ----------------------------
+TYPE,1
+MAT,1
+*DO,SS,1,NSTA-1
+  B1 = (SS-1)*6
+  B2 =  SS*6
+  ! top slab and cantilevers (normal +Y)
+  SECNUM,1
+  E, B1+1, B1+2, B2+2, B2+1
+  E, B1+2, B1+3, B2+3, B2+2
+  E, B1+3, B1+4, B2+4, B2+3
+  ! webs
+  SECNUM,2
+  E, B1+2, B2+2, B2+5, B1+5     ! left web, normal -Z
+  E, B1+6, B2+6, B2+3, B1+3     ! right web, normal +Z
+  ! bottom slab (normal -Y)
+  SECNUM,3
+  E, B1+5, B2+5, B2+6, B1+6
+*ENDDO
+
+! End diaphragms at both abutments (share shell nodes).
+SECNUM,4
+E, 2, 5, 6, 3                 ! x = 0, normal -X
+B1 = (NSTA-1)*6
+E, B1+2, B1+3, B1+6, B1+5     ! x = L, normal +X
+
+! ---------------------------- 6. Bearings ----------------------------------
+! Support stations: 1, 1+NSEG, 1+2*NSEG, 1+3*NSEG.
+! Both bottom web nodes restrain UY and UZ; pier 2 is the longitudinal fixity.
+*DO,SP,1,NSPAN+1
+  ST = 1 + (SP-1)*NSEG
+  NB = (ST-1)*6
+  D, NB+5, UY, 0
+  D, NB+6, UY, 0
+  D, NB+5, UZ, 0
+  D, NB+6, UZ, 0
+*ENDDO
+ST = 1 + NSEG
+NB = (ST-1)*6
+D, NB+5, UX, 0
+D, NB+6, UX, 0
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 7. Static solution ---------------------------
+/SOLU
+ANTYPE,STATIC
+ACEL,0,GRAV,0
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+! Midspan of the 36 m central span is station 1+12 = 13, bottom-left web node.
+NMID = (13-1)*6 + 5
+*GET,UY_MID,NODE,NMID,U,Y
+*GET,UX_MID,NODE,NMID,U,X
+! Sum vertical reactions.
+RY_SUM = 0
+*DO,SP,1,NSPAN+1
+  ST = 1 + (SP-1)*NSEG
+  NB = (ST-1)*6
+  *GET,RFY,NODE,NB+5,RF,FY
+  RY_SUM = RY_SUM + RFY
+  *GET,RFY,NODE,NB+6,RF,FY
+  RY_SUM = RY_SUM + RFY
+*ENDDO
+ETABLE,EVOL,VOLU
+SSUM
+*GET,TVOL,SSUM,0,ITEM,EVOL
+*STATUS,UY_MID
+*STATUS,UX_MID
+*STATUS,RY_SUM
+*STATUS,TVOL
+FINISH
+
+! ---------------------------- 8. Modal solution ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,8
+MXPAND,8,,,YES
+ACEL,0,0,0
+SOLVE
+FINISH
+
+/POST1
+*DO,MM,1,3
+  SET,1,MM
+  *GET,FREQ, MODE,MM,FREQ
+  *STATUS,FREQ
+*ENDDO
+FINISH
+! End of 02_continuous_box_girder_shell.inp

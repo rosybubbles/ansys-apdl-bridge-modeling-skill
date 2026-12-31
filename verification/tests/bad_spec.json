@@ -1,0 +1,92 @@
+{
+  "schema": "bridge_spec/1.0",
+  "project": "Example - 35 m five-girder simply supported T-girder bridge",
+  "source": {
+    "type": "drawing",
+    "reference": "S-01 general arrangement, S-02 typical girder section",
+    "note": "Worked example used in the documentation. Replace every value with project data before use."
+  },
+  "units": {
+    "length": "m",
+    "force": "N",
+    "mass": "kg",
+    "stress": "Pa",
+    "acceleration": "m/s2"
+  },
+  "typology": {
+    "family": "grillage",
+    "template": "01_simply_supported_grillage",
+    "description": "Simply supported precast T-girder bridge with cast-in-place slab, idealised as an equivalent I-section grillage",
+    "spans_m": [
+      35.0
+    ],
+    "total_length_m": 30.0,
+    "deck_width_m": 12.0,
+    "skew_deg": 0.0,
+    "curvature_radius_m": null
+  },
+  "girders": {
+    "count": 6,
+    "spacing_m": 2.5,
+    "edge_overhang_m": 1.0,
+    "depth_m": 1.6,
+    "web_thickness_m": 0.25,
+    "bottom_flange_width_m": 0.6,
+    "bottom_flange_thickness_m": 0.2,
+    "top_flange_width_m": 2.5,
+    "top_flange_thickness_m": 0.18,
+    "section_area_m2": null,
+    "second_moment_m4": null
+  },
+  "diaphragms": {
+    "count_per_span": 3,
+    "depth_m": 1.2,
+    "thickness_m": 0.25
+  },
+  "materials": [
+    {
+      "part": "girder and slab",
+      "name": "C50 concrete",
+      "E_Pa": 34500,
+      "nu": 0.2,
+      "density_kg_m3": 2500.0,
+      "source": "GB 50010-2010 Table 4.1.5 (E = 3.45e4 MPa)"
+    }
+  ],
+  "supports": {
+    "scheme": "simple",
+    "bearing_type": "elastomeric",
+    "bearings_per_support_line": 5,
+    "vertical_stiffness_N_m": null,
+    "restraints": [
+      "UZ"
+    ],
+    "longitudinal_fixed_count": 1
+  },
+  "connections": {
+    "diaphragm_to_girder": "rigid, shared nodes",
+    "slab_to_girder": "composite, shared nodes with equivalent T-section"
+  },
+  "loads": {
+    "self_weight": true,
+    "gravity_m_s2": 9.81,
+    "additional_dead_load_N_m": 0.0,
+    "point_loads": []
+  },
+  "analysis": {
+    "static": true,
+    "modal": {
+      "modes": 10
+    },
+    "buckling": null,
+    "moving_load": null
+  },
+  "mesh": {
+    "elements_per_span": 12
+  },
+  "open_items": [
+    "Bearing pad stiffness not given; supports are modelled as rigid vertical restraints. Add COMBIN14 springs (see template 07) if settlement matters.",
+    "Effective flange width assumed equal to girder spacing; check against the code effective-width rule.",
+    "Haunch, cross-fall and pavement load are not included."
+  ]
+}

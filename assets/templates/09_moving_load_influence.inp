@@ -1,0 +1,94 @@
+/BATCH
+! ============================================================================
+! 09_moving_load_influence.inp
+! Moving unit load on a simply supported beam: influence-line verification
+! Units: m, N, Pa, kg, s          ANSYS Mechanical APDL 18.0 (verified)
+! Axes: X = span, Y = vertical up, Z = transverse
+! A 1 MN downward load is moved node by node across a 20 m simply supported
+! steel beam. Midspan deflection and left reaction are written to
+! influence_lines.csv. Elastic influence lines are valid for linear analysis.
+! ============================================================================
+/TITLE, MOVING LOAD INFLUENCE LINE - SIMPLY SUPPORTED BEAM
+/PREP7
+
+! ---------------------------- 1. Parameters --------------------------------
+L       = 20.0
+NSEG    = 20
+DX      = L/NSEG
+D_BEAM  = 0.8           ! section depth, local y (m)
+B_BEAM  = 0.4           ! section width, local z (m)
+E_STEEL = 2.10E11
+NU_S    = 0.30
+RHO_S   = 7850.0
+P_UNIT  = 1.0E6         ! unit load magnitude (N)
+
+! ---------------------------- 2. Attributes --------------------------------
+ET,1,BEAM188
+KEYOPT,1,3,3
+SECTYPE,1,BEAM,RECT
+SECDATA,D_BEAM,B_BEAM
+MP,EX,1,E_STEEL
+MP,PRXY,1,NU_S
+MP,DENS,1,RHO_S
+
+! ---------------------------- 3. Nodes and elements ------------------------
+*DO,II,0,NSEG
+  N, II+1, II*DX, 0, 0
+*ENDDO
+TYPE,1
+MAT,1
+SECNUM,1
+*DO,II,1,NSEG
+  E, II, II+1
+*ENDDO
+
+! ---------------------------- 4. Supports ----------------------------------
+D,1,UX,0
+D,1,UY,0
+D,1,UZ,0
+D,NSEG+1,UY,0
+D,NSEG+1,UZ,0
+! A single line beam has no torsional restraint from its supports; restrain
+! ROTX at both ends to remove the rigid twist mode (no effect on bending).
+D,1,ROTX,0
+D,NSEG+1,ROTX,0
+
+ALLSEL,ALL
+FINISH
+
+! ---------------------------- 5. Moving load steps -------------------------
+/SOLU
+ANTYPE,STATIC
+*DO,II,1,NSEG+1
+  FDELE,ALL,ALL
+  F,II,FY,-P_UNIT
+  SOLVE
+*ENDDO
+FINISH
+
+! ---------------------------- 6. Extract influence ordinates ----------------
+/POST1
+*DIM,XPOS,ARRAY,NSEG+1
+*DIM,DEFL,ARRAY,NSEG+1
+*DIM,REAC,ARRAY,NSEG+1
+NMID = NSEG/2 + 1
+*DO,II,1,NSEG+1
+  SET,II,1
+  XPOS(II) = (II-1)*DX
+  *GET,DEFL(II),NODE,NMID,U,Y
+  *GET,REAC(II),NODE,1,RF,FY
+*ENDDO
+*STATUS,DEFL(NMID)
+*STATUS,REAC(NMID)
+*STATUS,DEFL(1)
+*STATUS,REAC(NSEG+1)
+
+! Write a compact CSV (header + one row per load position).
+*CFOPEN,influence_lines_csv,csv
+*VWRITE
+('x_m,midspan_defl_m,left_reaction_N')
+*VWRITE,XPOS(1),DEFL(1),REAC(1)
+(F10.3,',',E14.6,',',E14.6)
+*CFCLOS
+FINISH
+! End of 09_moving_load_influence.inp

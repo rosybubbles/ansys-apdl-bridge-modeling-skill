@@ -1,0 +1,39 @@
+{
+  "spec": "assets\\schemas\\bridge_spec.example.json",
+  "ok": true,
+  "errors": 0,
+  "warnings": 0,
+  "derived": {
+    "unit_set": "SI (m, N, kg, Pa, m/s2)",
+    "span_sum_m": 35.0,
+    "edge_overhang_from_width_m": 1.0,
+    "span_depth_ratio": 21.88,
+    "section": {
+      "area_m2": 0.875,
+      "centroid_from_bottom_m": 1.0726,
+      "Iyy_m4": 0.26009,
+      "Izz_m4": 0.23956,
+      "web_depth_m": 1.22
+    },
+    "self_weight": {
+      "per_girder_N_m": 21459.4,
+      "total_girders_N": 3755390.6,
+      "support_line_reaction_N": 1877695.3,
+      "note": "Girder self-weight only; diaphragms, slab outside the top flange, pavement and barriers are additional."
+    }
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "Q078",
+      "path": "supports.longitudinal_fixed_count",
+      "message": "1 fixed bearing(s) over 2 support lines; all remaining bearings must be free in X (sliding)."
+    },
+    {
+      "severity": "info",
+      "code": "Q082",
+      "path": "supports.bearing_type",
+      "message": "Elastomeric bearings modelled as rigid restraints. If bearing deformation matters, switch to the spring scheme (template 07)."
+    }
+  ]
+}
